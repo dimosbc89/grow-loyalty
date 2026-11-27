@@ -364,5 +364,13 @@
   "messages.none": "Δεν έχει σταλεί ακόμα κανένα μήνυμα.",
   "messages.colDate": "Ημερομηνία",
   "messages.colMessage": "Μήνυμα",
-  "messages.colRecipients": "Μέλη"
+  "messages.colRecipients": "Μέλη",
+  "rewards.fieldPoints": "Πόντοι (προαιρετικό)",
+  "rewards.pointsHint": "Άδειο: οι πόντοι βγαίνουν από την τιμή. Αν γράψεις πόντους, μένουν ίδιοι κι όταν αλλάξει η τιμή. Τα ανώτερα επίπεδα παίρνουν πάντα την έκπτωσή τους.",
+  "rewards.pointsInvalid": "Οι πόντοι είναι ακέραιος αριθμός από 1 έως 100000, ή άφησέ το κενό.",
+  "rewards.fieldIcon": "Εικονίδιο στην εφαρμογή (προαιρετικό)",
+  "rewards.iconHint": "Το όνομα της εικόνας, π.χ. pie ή tote-bag. Άδειο: ανάλογα με την κατηγορία.",
+  "rewards.iconInvalid": "Το εικονίδιο γράφεται με λατινικά πεζά, αριθμούς και παύλες, π.χ. tote-bag.",
+  "rewards.categoryHint": "Διάλεξε μία ή γράψε νέα, με λατινικά πεζά, π.χ. merch.",
+  "rewards.categoryInvalid": "Η κατηγορία γράφεται με λατινικά πεζά, π.χ. coffee ή merch."
 }

@@ -1,4 +1,4 @@
-import { defaultConfig, rewardBaseCost } from '@grow-loyalty/core';
+import { defaultConfig, rewardBaseCost, rewardCostForTier } from '@grow-loyalty/core';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createReward, createStore, parseOpeningHours, updateReward, updateStore } from '../src/index.js';
 import { type TestDatabase, createTestDatabase } from './helpers/db.js';
@@ -160,6 +160,42 @@ describe('createReward / updateReward (rewards/*)', () => {
     // Back to how the other tests expect it.
     expect(await updateReward(db.server, { callerUserId: ids.hq, rewardId: ids.croissant, shelfPriceCents: 350, minTier: null })).toMatchObject({ ok: true });
     await db.admin`update public.rewards set base_cost = ${before!.base_cost} where id = ${ids.croissant}`;
+  });
+
+  it('points typed in stay when the price changes; clearing them goes back to the price', async () => {
+    const created = await createReward(db.server, {
+      callerUserId: ids.hq,
+      brandId: ids.brand,
+      nameEl: 'Τσάντα',
+      nameEn: 'Tote bag',
+      category: 'merch',
+      shelfPriceCents: 1200,
+      points: 1300,
+      icon: 'tote-bag',
+      idempotencyKey: key(),
+      now: NOW,
+    });
+    expect(created).toMatchObject({ ok: true, reward: { baseCost: 1300, fixedCost: true, icon: 'tote-bag' } });
+    if (!created.ok) return;
+    const id = created.reward.id;
+    // A new shelf price keeps the typed points.
+    expect(await updateReward(db.server, { callerUserId: ids.hq, rewardId: id, shelfPriceCents: 1500 })).toMatchObject({
+      ok: true,
+      reward: { shelfPriceCents: 1500, baseCost: 1300, fixedCost: true },
+    });
+    // The tier discount still applies: what Gold pays comes from the typed points.
+    const [row] = await db.admin<{ base_cost: number }[]>`select base_cost from public.rewards where id = ${id}`;
+    expect(rewardCostForTier(row!.base_cost, 'gold', defaultConfig)).toBe(1040);
+    // Clearing the points works them out from the price again.
+    expect(await updateReward(db.server, { callerUserId: ids.hq, rewardId: id, points: null })).toMatchObject({
+      ok: true,
+      reward: { baseCost: rewardBaseCost(1500, defaultConfig), fixedCost: false },
+    });
+    for (const points of [0, 12.5, 200_000]) {
+      expect(await updateReward(db.server, { callerUserId: ids.hq, rewardId: id, points })).toMatchObject({ ok: false, code: 'invalid_input' });
+    }
+    expect(await updateReward(db.server, { callerUserId: ids.hq, rewardId: id, icon: 'Tote Bag!' })).toMatchObject({ ok: false, code: 'invalid_input' });
+    await db.admin`update public.rewards set active = false where id = ${id}`;
   });
 
   it('the welcome gift cannot be switched off; other rewards can, and come back', async () => {

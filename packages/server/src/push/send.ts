@@ -25,7 +25,7 @@ export type ExpoPushTicket =
 export interface PushBrand {
   /** The title of every service message, e.g. "Koala Club". */
   programName: string;
-  /** The brand's own tier names ("Koala", "Eucalyptus"). */
+  /** The brand's own tier names ("Local", "Legend"). */
   tiers: Record<TierId, Record<PushLocale, string>>;
 }
 

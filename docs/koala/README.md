@@ -13,21 +13,26 @@ Second brand on the platform. Dimos decided on 11 Nov 2026 to build it for launc
 
 ## Programme
 
-Same rules as Overoll (`packages/core` defaults): 10 points per €1; tiers Joey (classic) 0 / Koala (gold) 1.500 / Eucalyptus (club) 4.000 points in 12 months, ×1.00 / ×1.25 / ×1.50, rewards −0 / −20 / −30 %; codes valid 15 minutes; minimum age 15; points expire 12 months after the last purchase. Welcome gift: cinnamon roll, 30 days.
+Same rules as Overoll (`packages/core` defaults): 10 points per €1; tiers **Regular** (classic) 0 / **Local** (gold) 1.500 / **Legend** (club) 4.000 points in 12 months, ×1.00 / ×1.25 / ×1.50, rewards −0 / −20 / −30 %; codes valid 15 minutes; minimum age 15; points expire 12 months after the last purchase. Welcome gift: a handmade pastry (Χειροποίητες ζύμες), 30 days (`supabase/migrations/20261127151000_koala_welcome_gift.sql`).
 
-Reward catalog (draft, efood prices of 11 Nov 2026, costs from `packages/core`):
+Tier names Regular · Local · Legend chosen by Dimos on 26 Nov 2026 (in place of Joey · Koala · Eucalyptus): `apps/mobile/src/brand/koala.*.json` (app, Wallet, push) and `apps/admin/src/lib/brand.ts`.
 
-| Reward | Shelf price | Joey | Koala | Eucalyptus |
+Reward catalog: Koala's Excel of 27 Nov 2026 (`data/koala/rewards.json`). The Regular points are Koala's, typed in by hand (`rewards.base_cost_fixed`); Local and Legend get our tier discount, not the numbers in the Excel (Dimos, 27 Nov 2026). Shelf price = the top of Koala's price range, for reports.
+
+| Reward | Shelf price | Regular | Local | Legend |
 | --- | ---: | ---: | ---: | ---: |
-| Espresso ή ελληνικός | €2.20 | 300 | 240 | 210 |
-| Καφές της επιλογής σου | €2.80 | 400 | 320 | 280 |
-| Χειροποίητη πίτα | €3.10 | 450 | 360 | 320 |
-| Cookie ή muffin | €3.30 | 450 | 360 | 320 |
-| Κρουασάν με πραλίνα | €3.40 | 500 | 400 | 350 |
-| Cinnamon roll (welcome gift) | €4.00 | 550 | 440 | 390 |
-| Sandwich ή τορτίγια | €5.10 | 700 | 560 | 490 |
-| Κέικ ή yogurt bowl | €5.30 | 750 | 600 | 530 |
-| Καφές + χειροποίητη πίτα | €5.90 | 850 | 680 | 600 |
+| Καφές της επιλογής σου | €3.50 | 400 | 320 | 280 |
+| Χειροποίητες ζύμες (welcome gift) | €3.30 | 450 | 360 | 320 |
+| Μπάρα δημητριακών ή cookie | €3.40 | 450 | 360 | 320 |
+| Πεϊνιρλί ή κρουασάν με πραλίνα | €3.60 | 500 | 400 | 350 |
+| Sandwich ή τορτίγια | €5.10 | 650 | 520 | 460 |
+| Yogurt bowl ή κέικ | €5.30 | 650 | 520 | 460 |
+| Καφές + χειροποίητη ζύμη (όχι πεϊνιρλί) | €6.10 | 850 | 680 | 600 |
+| Καφές + babka | €6.70 | 850 | 680 | 600 |
+| Tote bag Koala | €12.00 | 1300 | 1040 | 910 |
+| Παγούρι θερμός ή T-shirt | €15.00 | 1500 | 1200 | 1050 |
+
+Out of the catalog since 27 Nov 2026: Espresso ή ελληνικός, Cinnamon roll (switched off in the back office, kept for history).
 
 ## Status of the Supabase project
 
@@ -58,9 +63,10 @@ What the app collects, checked in the code: email, first name, account/member ID
 ## Before launch: needed from Koala
 
 - [x] Reward catalog and in-store prices (efood prices) approved by Dimos, 13 Nov 2026.
-- [ ] Confirm the welcome gift (cinnamon roll is on efood only for Αργυρούπολη).
+- [x] Welcome gift: the handmade pastry (Dimos, 27 Nov 2026).
 - [x] Opening hours, from Google Maps as Dimos asked (13 Nov 2026): every day 06:00–21:00 in Άγιος Δημήτριος, 06:00–22:00 in Αργυρούπολη (`data/koala/stores.json`, with Google's coordinates). Typed into the back office (Καταστήματα → Αλλαγή); stores change them there.
-- [ ] Programme and tier names (Koala Club, Joey, Koala, Eucalyptus).
+- [x] Tier names Regular · Local · Legend (Dimos, 26 Nov 2026). [ ] Koala confirms the programme name Koala Club.
+- [x] Reward catalog from Koala's Excel (27 Nov 2026); Koala still confirms what each reward covers and that both stores have it.
 - [x] Domain: `koalacoffee.gr` (12 Nov 2026, Cloudflare in GROW's account): `club.` and `admin.`, sign-in emails from `app@koalacoffee.gr` (`docs/koala/dns-records.md`). Resend verified 12 Nov; sign-in emails go through Resend SMTP (key in the GitHub secret `RESEND_API_KEY_KOALA`).
 - [x] Legal entity (Dimos, 13 Nov 2026): ΔΗΜΟΓΕΡΟΝΤΑΣ ΝΙΚΟΛΑΣ, Αγίου Δημητρίου 159, 173 43 Άγιος Δημήτριος, ΑΦΜ / VAT EL143354407. In `apps/mobile/src/brand/koala.ts`; the terms and privacy policy name it and no longer show the draft notice. Still worth a lawyer's read. (vrisko lists "KOALA - ΔΗΜΟΓΕΡΟΝΤΑ ΕΕ" for Αργυρούπολη: the programme is run by the entity above for both stores.)
 - [ ] Official wordmark (we have the koala mark only).

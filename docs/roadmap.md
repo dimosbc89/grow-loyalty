@@ -132,7 +132,8 @@ Legend: **D** = Dimos · **C** = Claude · ☐ open · ☑ done
 - ☑ C: CI deploys the API, Auth settings and scheduled jobs to `koala-club`; checked (11 Nov)
 - ☑ C: Cloudflare Pages `koala-club` (https://koala-club.pages.dev) and `koala-club-admin` (https://koala-club-admin.pages.dev), built from `main`
 - ☐ D + C: end-to-end test with a real sign-in: ~~Dimos signs in to the Koala back office once, Claude gives that account the platform role~~ (done 12 Nov; sign-in code arrived through Resend), then a till device and a cashier from the Staff page; join, points at the till, reward code
-- ☐ D: answers from Koala: still names, welcome gift, wordmark, authorization letter (catalog and prices, hours, domain, legal entity, efood (no points), till devices (tablets and phones) done 13 Nov)
+- ☐ D: answers from Koala: still the programme name, wordmark, authorization letter (catalog and prices, hours, domain, legal entity, efood (no points), till devices (tablets and phones) done 13 Nov; tier names Regular · Local · Legend 26 Nov; Koala's Excel catalog and the handmade pastry as welcome gift 27 Nov)
+- ☑ C: reward points typed in the back office (v0.9, `rewards.base_cost_fixed`), with category and picture; Koala's new catalog entered there (27 Nov)
 - ☑ C + D: EAS project `koala-club` on GROW AGENCY LP's Expo account, GitHub secret `EXPO_TOKEN`, build workflow (`.github/workflows/native.yml`); first Android test APK built 12 Nov
 - ☐ D: test the store builds on phones: iOS 1.0.0 (10) from TestFlight, Android 1.0.0 (5) from Play internal testing (sign-in, card and QR, rewards, push after a scan, Add to Apple Wallet, counter QR deep link `koalaclub://join`)
 - ☑ D + C: iOS: App Store Connect API key on EAS; TestFlight builds from `eas/koala/ios/store` + `submit` (1.0.0 (10) on 13 Nov)

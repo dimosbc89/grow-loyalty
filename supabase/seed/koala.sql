@@ -4,14 +4,14 @@
 
 -- Reward ids are md5 of a stable name, so re-running updates instead of duplicating.
 
--- The welcome gift is the cinnamon-roll reward (data/koala/rewards.json welcome_reward):
+-- The welcome gift is the handmade-pie reward (data/koala/rewards.json welcome_reward):
 -- config.welcome.rewardId. Re-running sets it again and keeps every other setting.
 insert into public.brands (slug, name, default_locale, time_zone, config)
-values ('koala', 'Koala Coffee', 'el', 'Europe/Athens', jsonb_build_object('welcome', jsonb_build_object('rewardId', md5('koala:reward:cinnamon-roll')::uuid::text)))
+values ('koala', 'Koala Coffee', 'el', 'Europe/Athens', jsonb_build_object('welcome', jsonb_build_object('rewardId', md5('koala:reward:handmade-pie')::uuid::text)))
 on conflict (slug) do update set
   name = excluded.name,
   config = public.brands.config || jsonb_build_object(
-    'welcome', coalesce(public.brands.config -> 'welcome', '{}'::jsonb) || jsonb_build_object('rewardId', md5('koala:reward:cinnamon-roll')::uuid::text));
+    'welcome', coalesce(public.brands.config -> 'welcome', '{}'::jsonb) || jsonb_build_object('rewardId', md5('koala:reward:handmade-pie')::uuid::text));
 
 -- name / address are Greek; name_en / address_en English (apps fall back to Greek).
 insert into public.stores (brand_id, code, name, name_en, address, address_en, city, country, latitude, longitude, phone, opening_hours)
@@ -24,20 +24,22 @@ on conflict (brand_id, code) do update set
   latitude = excluded.latitude, longitude = excluded.longitude, phone = excluded.phone,
   opening_hours = excluded.opening_hours;
 
-insert into public.rewards (id, brand_id, name_el, name_en, description_el, description_en, category, shelf_price_cents, base_cost, min_tier, sort_order, icon)
+insert into public.rewards (id, brand_id, name_el, name_en, description_el, description_en, category, shelf_price_cents, base_cost, base_cost_fixed, min_tier, sort_order, icon)
 values
-  (md5('koala:reward:espresso')::uuid, (select id from public.brands where slug = 'koala'), 'Espresso ή ελληνικός', 'Espresso or Greek coffee', 'Ένας espresso ή ένας ελληνικός καφές.', 'One espresso or one Greek coffee.', 'coffee', 220, 300, null, 10, 'espresso'),
-  (md5('koala:reward:any-coffee')::uuid, (select id from public.brands where slug = 'koala'), 'Καφές της επιλογής σου', 'Coffee of your choice', 'Freddo, cappuccino, frappe, φίλτρου ή όποιον καφέ θες από τον βασικό κατάλογο.', 'Freddo, cappuccino, frappe, filter or any coffee from the main list.', 'coffee', 280, 400, null, 20, 'freddo-espresso'),
-  (md5('koala:reward:handmade-pie')::uuid, (select id from public.brands where slug = 'koala'), 'Χειροποίητη πίτα', 'Handmade pie', 'Τυρόπιτα, κασερόπιτα, ζαμπονοτυρόπιτα ή κουρού, φρέσκια από τον φούρνο μας.', 'Cheese, kasseri, ham-and-cheese or kourou pie, fresh from our oven.', 'pies', 310, 450, null, 30, 'pie'),
-  (md5('koala:reward:cookie-muffin')::uuid, (select id from public.brands where slug = 'koala'), 'Cookie ή muffin', 'Cookie or muffin', 'Ένα cookie 100 g ή ένα muffin, όποια γεύση θες.', 'One 100 g cookie or one muffin, any flavour.', 'sweets', 330, 450, null, 40, 'muffin'),
-  (md5('koala:reward:praline-croissant')::uuid, (select id from public.brands where slug = 'koala'), 'Κρουασάν με πραλίνα', 'Praline croissant', 'Κρουασάν με πραλίνα φουντουκιού ή φυστικιού.', 'Croissant with hazelnut or pistachio praline.', 'sweets', 340, 500, null, 50, 'croissant'),
-  (md5('koala:reward:cinnamon-roll')::uuid, (select id from public.brands where slug = 'koala'), 'Cinnamon roll', 'Cinnamon roll', 'Το cinnamon roll μας, φρέσκο κάθε πρωί.', 'Our cinnamon roll, fresh every morning.', 'sweets', 400, 550, null, 60, 'cinnamon-roll'),
-  (md5('koala:reward:sandwich')::uuid, (select id from public.brands where slug = 'koala'), 'Sandwich ή τορτίγια', 'Sandwich or tortilla', 'Όποιο sandwich ή τορτίγια θες από τη βιτρίνα.', 'Any sandwich or tortilla from the counter.', 'food', 510, 700, null, 70, 'toastie'),
-  (md5('koala:reward:cake-bowl')::uuid, (select id from public.brands where slug = 'koala'), 'Κέικ ή yogurt bowl', 'Cake or yogurt bowl', 'Ένα κομμάτι red velvet ή carrot cake, ή ένα yogurt bowl.', 'A slice of red velvet or carrot cake, or a yogurt bowl.', 'sweets', 530, 750, null, 80, 'cake'),
-  (md5('koala:reward:coffee-and-pie')::uuid, (select id from public.brands where slug = 'koala'), 'Καφές + χειροποίητη πίτα', 'Coffee + handmade pie', 'Ο καφές της επιλογής σου μαζί με μια χειροποίητη πίτα.', 'Your coffee of choice with a handmade pie.', 'combos', 590, 850, null, 90, 'takeaway-cup')
+  (md5('koala:reward:any-coffee')::uuid, (select id from public.brands where slug = 'koala'), 'Καφές της επιλογής σου', 'Coffee of your choice', 'Freddo, cappuccino, frappe, φίλτρου ή όποιον καφέ θες από τον βασικό κατάλογο.', 'Freddo, cappuccino, frappe, filter or any coffee from the main list.', 'coffee', 350, 400, true, null, 10, 'freddo-espresso'),
+  (md5('koala:reward:handmade-pie')::uuid, (select id from public.brands where slug = 'koala'), 'Χειροποίητες ζύμες', 'Handmade pastry', 'Τυρόπιτα, κασερόπιτα, ζαμπονοτυρόπιτα, λουκανικόπιτα ή κουρού, φρέσκια από τον φούρνο μας.', 'Cheese, kasseri, ham-and-cheese or sausage pie, or kourou, fresh from our oven.', 'pies', 330, 450, true, null, 20, 'pie'),
+  (md5('koala:reward:cereal-bar-cookie')::uuid, (select id from public.brands where slug = 'koala'), 'Μπάρα δημητριακών ή cookie', 'Cereal bar or cookie', 'Μια χειροποίητη μπάρα δημητριακών ή ένα cookie 100 g.', 'A handmade cereal bar or a 100 g cookie.', 'sweets', 340, 450, true, null, 30, 'cookie'),
+  (md5('koala:reward:peinirli-croissant')::uuid, (select id from public.brands where slug = 'koala'), 'Πεϊνιρλί ή κρουασάν με πραλίνα', 'Peinirli or praline croissant', 'Ένα παραδοσιακό πεϊνιρλί ή ένα κρουασάν με πραλίνα φυστικιού ή φουντουκιού.', 'A traditional peinirli, or a croissant with pistachio or hazelnut praline.', 'pies', 360, 500, true, null, 40, 'croissant'),
+  (md5('koala:reward:sandwich')::uuid, (select id from public.brands where slug = 'koala'), 'Sandwich ή τορτίγια', 'Sandwich or tortilla', 'Όποιο sandwich ή τορτίγια θες από τη βιτρίνα.', 'Any sandwich or tortilla from the counter.', 'food', 510, 650, true, null, 50, 'toastie'),
+  (md5('koala:reward:bowl-cake')::uuid, (select id from public.brands where slug = 'koala'), 'Yogurt bowl ή κέικ', 'Yogurt bowl or cake', 'Ένα yogurt bowl ή ένα κομμάτι carrot cake ή red velvet.', 'A yogurt bowl, or a slice of carrot cake or red velvet.', 'sweets', 530, 650, true, null, 60, 'cake'),
+  (md5('koala:reward:coffee-and-pie')::uuid, (select id from public.brands where slug = 'koala'), 'Καφές + χειροποίητη ζύμη', 'Coffee + handmade pastry', 'Ο καφές της επιλογής σου μαζί με μια χειροποίητη ζύμη (όχι πεϊνιρλί).', 'Your coffee of choice with a handmade pastry (not peinirli).', 'combos', 610, 850, true, null, 70, 'takeaway-cup'),
+  (md5('koala:reward:coffee-and-babka')::uuid, (select id from public.brands where slug = 'koala'), 'Καφές + babka', 'Coffee + babka', 'Ο καφές της επιλογής σου μαζί με ένα κομμάτι babka.', 'Your coffee of choice with a slice of babka.', 'combos', 670, 850, true, null, 80, 'takeaway-cup'),
+  (md5('koala:reward:tote-bag')::uuid, (select id from public.brands where slug = 'koala'), 'Tote bag Koala', 'Koala tote bag', 'Η υφασμάτινη τσάντα του Koala.', 'The Koala fabric tote bag.', 'merch', 1200, 1300, true, null, 90, 'tote-bag'),
+  (md5('koala:reward:thermos-tshirt')::uuid, (select id from public.brands where slug = 'koala'), 'Παγούρι θερμός ή T-shirt', 'Thermos flask or T-shirt', 'Ένα παγούρι θερμός ή ένα T-shirt του Koala.', 'A Koala thermos flask or T-shirt.', 'merch', 1500, 1500, true, null, 100, 'thermos')
 on conflict (id) do update set
   name_el = excluded.name_el, name_en = excluded.name_en,
   description_el = excluded.description_el, description_en = excluded.description_en,
   category = excluded.category, shelf_price_cents = excluded.shelf_price_cents,
-  base_cost = excluded.base_cost, min_tier = excluded.min_tier, sort_order = excluded.sort_order,
+  base_cost = excluded.base_cost, base_cost_fixed = excluded.base_cost_fixed, min_tier = excluded.min_tier,
+  sort_order = excluded.sort_order,
   icon = excluded.icon;

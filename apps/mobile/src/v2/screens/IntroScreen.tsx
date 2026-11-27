@@ -133,7 +133,7 @@ export function IntroScreen({ notConfigured }: { notConfigured?: boolean }) {
   );
 }
 
-/** Four rewards of the catalog with their Joey price. */
+/** Four rewards of the catalog with their first-tier price. */
 function IntroRewards() {
   const { t: tr, locale } = useI18n();
   const { state, reload } = useRemote(fetchRewards);

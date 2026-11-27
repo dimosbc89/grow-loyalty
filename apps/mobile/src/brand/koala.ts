@@ -91,7 +91,7 @@ export const koala: BrandDefinition = {
       club: { color: 'brand', icon: 'leaf' },
     },
     art: {
-      byCategory: { coffee: 'takeaway-cup', pies: 'pie', sweets: 'cinnamon-roll', food: 'toastie', combos: 'takeaway-cup' },
+      byCategory: { coffee: 'takeaway-cup', pies: 'pie', sweets: 'cake', food: 'toastie', combos: 'takeaway-cup', merch: 'tote-bag' },
       fallback: 'mug',
       tile: {
         espresso: 'sun',
@@ -105,8 +105,11 @@ export const koala: BrandDefinition = {
         cake: 'sun',
         'takeaway-cup': 'berry',
         mug: 'cream',
+        cookie: 'coral',
+        thermos: 'sun',
+        'tote-bag': 'mint',
       },
-      gift: 'cinnamon-roll',
+      gift: 'pie',
     },
   },
   copy: { el: koalaEl, en: koalaEn },

@@ -248,9 +248,13 @@ export interface CatalogReward {
   category: string;
   shelfPriceCents: number;
   baseCost: number;
+  /** true: the points were typed in and stay when the price changes. */
+  fixedCost: boolean;
   minTier: TierName | null;
   active: boolean;
   sortOrder: number;
+  /** Illustration in the member app; null = by category. */
+  icon: string | null;
 }
 
 export interface RewardInput {
@@ -260,8 +264,11 @@ export interface RewardInput {
   descriptionEn?: string | null;
   category?: string;
   shelfPriceCents?: number;
+  /** Base points typed in; null = from the price. */
+  points?: number | null;
   minTier?: TierName | null;
   sortOrder?: number;
+  icon?: string | null;
 }
 
 /** Every store of the brand, closed ones too (HQ reads them through row-level security). */
@@ -291,7 +298,9 @@ export async function loadCatalogStores(client: SupabaseClient, brandId: string)
 export async function loadCatalogRewards(client: SupabaseClient, brandId: string): Promise<CatalogReward[]> {
   const { data, error } = await client
     .from('rewards')
-    .select('id, brand_id, name_el, name_en, description_el, description_en, category, shelf_price_cents, base_cost, min_tier, active, sort_order')
+    .select(
+      'id, brand_id, name_el, name_en, description_el, description_en, category, shelf_price_cents, base_cost, base_cost_fixed, min_tier, active, sort_order, icon',
+    )
     .eq('brand_id', brandId)
     .order('sort_order')
     .order('base_cost');
@@ -306,9 +315,11 @@ export async function loadCatalogRewards(client: SupabaseClient, brandId: string
     category: r.category,
     shelfPriceCents: r.shelf_price_cents,
     baseCost: r.base_cost,
+    fixedCost: r.base_cost_fixed === true,
     minTier: r.min_tier ?? null,
     active: r.active,
     sortOrder: r.sort_order,
+    icon: r.icon ?? null,
   }));
 }
 

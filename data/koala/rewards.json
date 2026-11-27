@@ -1,32 +1,18 @@
 {
   "brand": "koala",
-  "status": "DRAFT for Koala's approval: built from the efood prices on 11 Nov 2026, same rules as Overoll (packages/core). Koala confirms the catalog, the in-store prices and the welcome gift before launch.",
+  "status": "Koala's catalog (Excel from Koala, 27 Nov 2026): Regular points as Koala set them; Local and Legend get the tier discount (packages/core), as Dimos asked. Shelf prices are the top of Koala's price range for each reward.",
   "notes": [
-    "Point costs are not written here: scripts/generate-seed.ts computes them with packages/core rewardBaseCost().",
-    "shelf_price_cents comes from data/koala/menu.json (efood prices). A 'choose any' reward is priced at the most expensive item it covers; the coffee + pie combo at the dearest coffee plus the dearest pie.",
-    "The cinnamon roll is listed on efood only for Αργυρούπολη today: Koala confirms both stores have it, since it is the welcome gift."
+    "points: the Regular (base) points Koala chose, typed in by hand (rewards.base_cost_fixed). A reward without points gets them from shelf_price_cents with packages/core rewardBaseCost().",
+    "shelf_price_cents: the dearest item each reward covers (Koala's range), used for reports. Merch prices are Koala's estimate (12 € and 15 €).",
+    "The live catalog is kept in the back office; this file is the record and seeds a new project. Rewards added in the back office get their own ids there."
   ],
   "welcome_reward": {
-    "reward": "cinnamon-roll",
+    "reward": "handmade-pie",
     "unlocks": "after the first purchase",
     "limit": "once per member",
     "counts_toward_tier": false
   },
   "rewards": [
-    {
-      "id": "espresso",
-      "category": "coffee",
-      "icon": "espresso",
-      "name_el": "Espresso ή ελληνικός",
-      "name_en": "Espresso or Greek coffee",
-      "description_el": "Ένας espresso ή ένας ελληνικός καφές.",
-      "description_en": "One espresso or one Greek coffee.",
-      "covers": [
-        "espresso",
-        "ellinikos"
-      ],
-      "shelf_price_cents": 220
-    },
     {
       "id": "any-coffee",
       "category": "coffee",
@@ -46,16 +32,17 @@
         "frappe",
         "filtrou"
       ],
-      "shelf_price_cents": 280
+      "shelf_price_cents": 350,
+      "points": 400
     },
     {
       "id": "handmade-pie",
       "category": "pies",
       "icon": "pie",
-      "name_el": "Χειροποίητη πίτα",
-      "name_en": "Handmade pie",
-      "description_el": "Τυρόπιτα, κασερόπιτα, ζαμπονοτυρόπιτα ή κουρού, φρέσκια από τον φούρνο μας.",
-      "description_en": "Cheese, kasseri, ham-and-cheese or kourou pie, fresh from our oven.",
+      "name_el": "Χειροποίητες ζύμες",
+      "name_en": "Handmade pastry",
+      "description_el": "Τυρόπιτα, κασερόπιτα, ζαμπονοτυρόπιτα, λουκανικόπιτα ή κουρού, φρέσκια από τον φούρνο μας.",
+      "description_en": "Cheese, kasseri, ham-and-cheese or sausage pie, or kourou, fresh from our oven.",
       "covers": [
         "tiropita",
         "tiropita-kourou",
@@ -64,50 +51,39 @@
         "loukanikopita",
         "kourou-polyspori"
       ],
-      "shelf_price_cents": 310
+      "shelf_price_cents": 330,
+      "points": 450
     },
     {
-      "id": "cookie-muffin",
+      "id": "cereal-bar-cookie",
       "category": "sweets",
-      "icon": "muffin",
-      "name_el": "Cookie ή muffin",
-      "name_en": "Cookie or muffin",
-      "description_el": "Ένα cookie 100 g ή ένα muffin, όποια γεύση θες.",
-      "description_en": "One 100 g cookie or one muffin, any flavour.",
+      "icon": "cookie",
+      "name_el": "Μπάρα δημητριακών ή cookie",
+      "name_en": "Cereal bar or cookie",
+      "description_el": "Μια χειροποίητη μπάρα δημητριακών ή ένα cookie 100 g.",
+      "description_en": "A handmade cereal bar or a 100 g cookie.",
       "covers": [
-        "cookie",
-        "muffin",
-        "babka-chocolate"
+        "cereal-bar",
+        "cookie"
       ],
-      "shelf_price_cents": 330
+      "shelf_price_cents": 340,
+      "points": 450
     },
     {
-      "id": "praline-croissant",
-      "category": "sweets",
+      "id": "peinirli-croissant",
+      "category": "pies",
       "icon": "croissant",
-      "name_el": "Κρουασάν με πραλίνα",
-      "name_en": "Praline croissant",
-      "description_el": "Κρουασάν με πραλίνα φουντουκιού ή φυστικιού.",
-      "description_en": "Croissant with hazelnut or pistachio praline.",
+      "name_el": "Πεϊνιρλί ή κρουασάν με πραλίνα",
+      "name_en": "Peinirli or praline croissant",
+      "description_el": "Ένα παραδοσιακό πεϊνιρλί ή ένα κρουασάν με πραλίνα φυστικιού ή φουντουκιού.",
+      "description_en": "A traditional peinirli, or a croissant with pistachio or hazelnut praline.",
       "covers": [
+        "peinirli",
         "croissant-praline-hazelnut",
-        "croissant-pistachio",
-        "croissant-strawberry-oreo"
+        "croissant-pistachio"
       ],
-      "shelf_price_cents": 340
-    },
-    {
-      "id": "cinnamon-roll",
-      "category": "sweets",
-      "icon": "cinnamon-roll",
-      "name_el": "Cinnamon roll",
-      "name_en": "Cinnamon roll",
-      "description_el": "Το cinnamon roll μας, φρέσκο κάθε πρωί.",
-      "description_en": "Our cinnamon roll, fresh every morning.",
-      "covers": [
-        "cinnamon-roll"
-      ],
-      "shelf_price_cents": 400
+      "shelf_price_cents": 360,
+      "points": 500
     },
     {
       "id": "sandwich",
@@ -128,31 +104,33 @@
         "koulouri-turkey",
         "mini-brioche-turkey"
       ],
-      "shelf_price_cents": 510
+      "shelf_price_cents": 510,
+      "points": 650
     },
     {
-      "id": "cake-bowl",
+      "id": "bowl-cake",
       "category": "sweets",
       "icon": "cake",
-      "name_el": "Κέικ ή yogurt bowl",
-      "name_en": "Cake or yogurt bowl",
-      "description_el": "Ένα κομμάτι red velvet ή carrot cake, ή ένα yogurt bowl.",
-      "description_en": "A slice of red velvet or carrot cake, or a yogurt bowl.",
+      "name_el": "Yogurt bowl ή κέικ",
+      "name_en": "Yogurt bowl or cake",
+      "description_el": "Ένα yogurt bowl ή ένα κομμάτι carrot cake ή red velvet.",
+      "description_en": "A yogurt bowl, or a slice of carrot cake or red velvet.",
       "covers": [
-        "red-velvet-cake",
+        "yogurt-bowl",
         "carrot-cake",
-        "yogurt-bowl"
+        "red-velvet-cake"
       ],
-      "shelf_price_cents": 530
+      "shelf_price_cents": 530,
+      "points": 650
     },
     {
       "id": "coffee-and-pie",
       "category": "combos",
       "icon": "takeaway-cup",
-      "name_el": "Καφές + χειροποίητη πίτα",
-      "name_en": "Coffee + handmade pie",
-      "description_el": "Ο καφές της επιλογής σου μαζί με μια χειροποίητη πίτα.",
-      "description_en": "Your coffee of choice with a handmade pie.",
+      "name_el": "Καφές + χειροποίητη ζύμη",
+      "name_en": "Coffee + handmade pastry",
+      "description_el": "Ο καφές της επιλογής σου μαζί με μια χειροποίητη ζύμη (όχι πεϊνιρλί).",
+      "description_en": "Your coffee of choice with a handmade pastry (not peinirli).",
       "covers": [
         "freddo-espresso",
         "cappuccino",
@@ -170,7 +148,55 @@
         "loukanikopita",
         "kourou-polyspori"
       ],
-      "shelf_price_cents": 590
+      "shelf_price_cents": 610,
+      "points": 850
+    },
+    {
+      "id": "coffee-and-babka",
+      "category": "combos",
+      "icon": "takeaway-cup",
+      "name_el": "Καφές + babka",
+      "name_en": "Coffee + babka",
+      "description_el": "Ο καφές της επιλογής σου μαζί με ένα κομμάτι babka.",
+      "description_en": "Your coffee of choice with a slice of babka.",
+      "covers": [
+        "freddo-espresso",
+        "cappuccino",
+        "freddo-cappuccino",
+        "espresso-lungo",
+        "espresso-americano",
+        "espresso-macchiato",
+        "nes",
+        "frappe",
+        "filtrou",
+        "babka-chocolate"
+      ],
+      "shelf_price_cents": 670,
+      "points": 850
+    },
+    {
+      "id": "tote-bag",
+      "category": "merch",
+      "icon": "tote-bag",
+      "name_el": "Tote bag Koala",
+      "name_en": "Koala tote bag",
+      "description_el": "Η υφασμάτινη τσάντα του Koala.",
+      "description_en": "The Koala fabric tote bag.",
+      "covers": [],
+      "shelf_price_cents": 1200,
+      "points": 1300
+    },
+    {
+      "id": "thermos-tshirt",
+      "category": "merch",
+      "icon": "thermos",
+      "name_el": "Παγούρι θερμός ή T-shirt",
+      "name_en": "Thermos flask or T-shirt",
+      "description_el": "Ένα παγούρι θερμός ή ένα T-shirt του Koala.",
+      "description_en": "A Koala thermos flask or T-shirt.",
+      "covers": [],
+      "shelf_price_cents": 1500,
+      "points": 1500
     }
   ]
 }

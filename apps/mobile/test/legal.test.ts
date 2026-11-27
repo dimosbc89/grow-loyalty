@@ -54,8 +54,8 @@ describe('privacy policy and terms', () => {
     const el = fillLegal(terms.el, values('koala', 'el')).replace(/\u00a0/g, ' ');
     expect(el).toContain('10 πόντους για κάθε 1 €');
     expect(el).toContain('έως 80 € ανά απόδειξη, έως 5 αγορές');
-    expect(el).toContain('Koala: με 1.500 πόντους μέσα σε 12 μήνες. 25% περισσότεροι');
-    expect(el).toContain('Eucalyptus: με 4.000 πόντους');
+    expect(el).toContain('Local: με 1.500 πόντους μέσα σε 12 μήνες. 25% περισσότεροι');
+    expect(el).toContain('Legend: με 4.000 πόντους');
     expect(el).toContain('υπενθύμιση 30 και 7 μέρες πριν');
     expect(el).toContain('ισχύει 15 λεπτά');
     const changed = resolveConfig({ pointsPerEuro: 12, expiryMonths: 18 });

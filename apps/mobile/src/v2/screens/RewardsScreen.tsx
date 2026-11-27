@@ -25,7 +25,7 @@ function name(reward: RewardRow, locale: 'el' | 'en'): string {
   return locale === 'el' ? reward.name_el : reward.name_en;
 }
 
-/** "Koala 240 · Eucalyptus 210": what the other tiers pay. */
+/** "Local 240 · Legend 210": what the other tiers pay. */
 function tierPrices(reward: RewardRow, mine: TierId, config: MemberBundle['brand']['config'], t: Translate, locale: 'el' | 'en'): string {
   return tiers
     .filter((x) => x !== mine)

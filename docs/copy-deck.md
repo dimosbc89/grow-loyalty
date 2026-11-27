@@ -975,8 +975,9 @@ Texts of the v2 screens (`apps/mobile/src/v2`), first used by Koala Club from 13
 
 Koala Club overrides:
 
-- `v2.gift.ready.title`: «Το cinnamon roll σου σε περιμένει!» / “Your cinnamon roll is waiting!”
-- `v2.gift.locked.title`: «Πρώτη αγορά; Cinnamon roll κερασμένο!» / “First purchase? A cinnamon roll on us!”
+- `v2.gift.ready.title`: «Η χειροποίητη ζύμη σου σε περιμένει!» / “Your handmade pastry is waiting!”
+- `v2.gift.locked.title`: «Πρώτη αγορά; Χειροποίητη ζύμη κερασμένη!» / “First purchase? A handmade pastry on us!”
+- Tier names (`tiers.*.name`, 26 Nov 2026): Regular · Local · Legend, the same in both languages. The welcome-gift lines (`join.welcome.croissant`, `card.welcome.*`, `rewards.welcome.*`, `join.hero.gift`, `landing.how.3.body`) name the handmade pastry (27 Nov 2026).
 - `v2.stores.intro`: «Οι πόντοι σου μετράνε και στα δύο Koala. Μάζευε στο ένα, κεράσου στο άλλο.» / “Your points count at both Koalas. Collect at one, treat yourself at the other.”
 - `v2.stores.signoff`: «Πέρνα για καφέ, έχουμε φρέσκα bakes κάθε πρωί.» / “Drop by for a coffee, we have fresh bakes every morning.”
 - `v2.welcome.title`: «Ο καφές σου μόλις έγινε πιο γλυκός.» / “Your coffee just got sweeter.”

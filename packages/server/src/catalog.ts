@@ -104,6 +104,24 @@ function minTier(value: unknown): TierId | null {
   return value as TierId;
 }
 
+/** Base points typed in the back office (v0.9); null = worked out from the shelf price. */
+export const REWARD_POINTS_MAX = 100_000;
+function points(value: unknown): number | null {
+  if (value === null || value === undefined) return null;
+  if (!Number.isInteger(value) || (value as number) < 1 || (value as number) > REWARD_POINTS_MAX) {
+    throw new InputError(`points must be a whole number from 1 to ${REWARD_POINTS_MAX}, or null`);
+  }
+  return value as number;
+}
+
+/** A key into the brand's illustration set (apps/mobile/src/brand/<brand>Art.ts); null = by category. */
+function icon(value: unknown): string | null {
+  const v = input.optionalText(value, 'icon', 40);
+  if (v === null) return null;
+  if (!/^[a-z0-9-]{1,40}$/.test(v)) throw new InputError('icon must be a short lower-case name such as tote-bag');
+  return v;
+}
+
 function category(value: unknown): string {
   const v = input.optionalText(value, 'category', 30);
   if (!v || !/^[a-z][a-z0-9-]*$/.test(v)) throw new InputError('category must be a short lower-case word');
@@ -389,11 +407,18 @@ export interface RewardView {
   descriptionEn: string | null;
   category: string;
   shelfPriceCents: number;
-  /** Points before the tier discount: core `rewardBaseCost(shelfPriceCents, brand config)`. */
+  /**
+   * Points before the tier discount: typed in the back office (fixedCost), or
+   * core `rewardBaseCost(shelfPriceCents, brand config)`.
+   */
   baseCost: number;
+  /** true: baseCost was set by hand and stays when the shelf price changes. */
+  fixedCost: boolean;
   minTier: TierId | null;
   active: boolean;
   sortOrder: number;
+  /** Illustration key; null = the app picks one by category. */
+  icon: string | null;
 }
 
 interface RewardDbRow {
@@ -406,9 +431,11 @@ interface RewardDbRow {
   category: string;
   shelf_price_cents: number;
   base_cost: number;
+  base_cost_fixed: boolean;
   min_tier: TierId | null;
   active: boolean;
   sort_order: number;
+  icon: string | null;
 }
 
 const rewardView = (r: RewardDbRow): RewardView => ({
@@ -421,12 +448,14 @@ const rewardView = (r: RewardDbRow): RewardView => ({
   category: r.category,
   shelfPriceCents: r.shelf_price_cents,
   baseCost: r.base_cost,
+  fixedCost: r.base_cost_fixed,
   minTier: r.min_tier,
   active: r.active,
   sortOrder: r.sort_order,
+  icon: r.icon,
 });
 
-const REWARD_COLUMNS = ['id', 'brand_id', 'name_el', 'name_en', 'description_el', 'description_en', 'category', 'shelf_price_cents', 'base_cost', 'min_tier', 'active', 'sort_order'];
+const REWARD_COLUMNS = ['id', 'brand_id', 'name_el', 'name_en', 'description_el', 'description_en', 'category', 'shelf_price_cents', 'base_cost', 'base_cost_fixed', 'min_tier', 'active', 'sort_order', 'icon'];
 
 export interface RewardFields {
   nameEl?: string;
@@ -435,11 +464,17 @@ export interface RewardFields {
   descriptionEn?: string | null;
   category?: string;
   shelfPriceCents?: number;
+  /** Base points by hand; null = from the shelf price. Left out: unchanged. */
+  points?: number | null;
   minTier?: TierId | null;
   sortOrder?: number;
+  icon?: string | null;
 }
 
-type RewardValues = Omit<RewardView, 'id' | 'brandId' | 'baseCost' | 'active'>;
+type RewardValues = Omit<RewardView, 'id' | 'brandId' | 'baseCost' | 'fixedCost' | 'active'> & {
+  /** The base points typed in, or null to work them out from the shelf price. */
+  points: number | null;
+};
 
 function parseRewardFields(raw: RewardFields, base: RewardValues): RewardValues {
   const v: RewardValues = { ...base };
@@ -451,7 +486,14 @@ function parseRewardFields(raw: RewardFields, base: RewardValues): RewardValues 
   if (has(raw, 'shelfPriceCents')) v.shelfPriceCents = priceCents(raw.shelfPriceCents);
   if (has(raw, 'minTier')) v.minTier = minTier(raw.minTier);
   if (has(raw, 'sortOrder')) v.sortOrder = sortOrder(raw.sortOrder);
+  if (has(raw, 'points')) v.points = points(raw.points);
+  if (has(raw, 'icon')) v.icon = icon(raw.icon);
   return v;
+}
+
+/** Base points: typed in, or from the shelf price (core, brand config). */
+function baseCostOf(v: RewardValues, config: Parameters<typeof rewardBaseCost>[1]): number {
+  return v.points ?? rewardBaseCost(v.shelfPriceCents, config);
 }
 
 export interface CreateRewardInput extends RewardFields {
@@ -477,8 +519,10 @@ export async function createReward(sql: Db, raw: CreateRewardInput): Promise<Cre
       descriptionEn: null,
       category: 'other',
       shelfPriceCents: 0,
+      points: null,
       minTier: null,
       sortOrder: -1,
+      icon: null,
     };
     const v = parseRewardFields(
       { ...raw, nameEl: raw.nameEl ?? '', nameEn: raw.nameEn ?? '', shelfPriceCents: raw.shelfPriceCents ?? 0 },
@@ -511,16 +555,17 @@ export async function createReward(sql: Db, raw: CreateRewardInput): Promise<Cre
         now: i.now,
       },
       async (): Promise<CreateRewardResult> => {
-        const baseCost = rewardBaseCost(v.shelfPriceCents, brand.config);
+        const baseCost = baseCostOf(v, brand.config);
         const [last] = await tx<{ next: number }[]>`
           select coalesce(max(sort_order), 0) + 10 as next from public.rewards where brand_id = ${i.brandId}
         `;
         const order = v.sortOrder >= 0 ? v.sortOrder : (last?.next ?? 10);
         const [row] = await tx<RewardDbRow[]>`
           insert into public.rewards (brand_id, name_el, name_en, description_el, description_en, category,
-            shelf_price_cents, base_cost, min_tier, sort_order, created_at, updated_at)
+            shelf_price_cents, base_cost, base_cost_fixed, min_tier, sort_order, icon, created_at, updated_at)
           values (${i.brandId}, ${v.nameEl}, ${v.nameEn}, ${v.descriptionEl}, ${v.descriptionEn}, ${v.category},
-            ${v.shelfPriceCents}, ${baseCost}, ${v.minTier}::public.tier_id, ${order}, ${i.now}, ${i.now})
+            ${v.shelfPriceCents}, ${baseCost}, ${v.points !== null}, ${v.minTier}::public.tier_id, ${order}, ${v.icon},
+            ${i.now}, ${i.now})
           returning ${tx(REWARD_COLUMNS)}
         `;
         if (!row) throw new Error('Reward insert returned no row');
@@ -530,7 +575,7 @@ export async function createReward(sql: Db, raw: CreateRewardInput): Promise<Cre
           action: 'reward.create',
           entity: 'rewards',
           entityId: row.id,
-          details: { nameEl: v.nameEl, shelfPriceCents: v.shelfPriceCents, baseCost },
+          details: { nameEl: v.nameEl, shelfPriceCents: v.shelfPriceCents, baseCost, fixedCost: v.points !== null },
           at: i.now,
         });
         return { ok: true, reward: rewardView(row) };
@@ -552,7 +597,8 @@ export type UpdateRewardResult = Result<{ reward: RewardView }, UpdateRewardErro
 
 /**
  * Change a reward. A new shelf price gives a new point cost (core, brand
- * config); codes already made keep the points they took. The brand's welcome
+ * config) unless its points were typed in; codes already made keep the points
+ * they took. The brand's welcome
  * gift cannot be switched off while it is the welcome gift.
  */
 export async function updateReward(sql: Db, raw: UpdateRewardInput): Promise<UpdateRewardResult> {
@@ -573,19 +619,22 @@ export async function updateReward(sql: Db, raw: UpdateRewardInput): Promise<Upd
     if (!(await hqOf(tx, i.callerUserId, current.brand_id))) return fail('forbidden');
 
     const before = rewardView(current);
-    const fields = input.parseInput(() => parseRewardFields(raw, before));
+    const fields = input.parseInput(() =>
+      parseRewardFields(raw, { ...before, points: current.base_cost_fixed ? current.base_cost : null }),
+    );
     if ('failure' in fields) return fields.failure;
     const v = fields.input;
     const active = i.active ?? current.active;
     const brand = await loadBrand(tx, current.brand_id);
     if (!active && brand.config.welcome.rewardId === current.id) return fail('welcome_reward');
-    const baseCost = rewardBaseCost(v.shelfPriceCents, brand.config);
+    const baseCost = baseCostOf(v, brand.config);
 
     const [row] = await tx<RewardDbRow[]>`
       update public.rewards set
         name_el = ${v.nameEl}, name_en = ${v.nameEn}, description_el = ${v.descriptionEl},
         description_en = ${v.descriptionEn}, category = ${v.category}, shelf_price_cents = ${v.shelfPriceCents},
-        base_cost = ${baseCost}, min_tier = ${v.minTier}::public.tier_id, sort_order = ${v.sortOrder}, active = ${active}
+        base_cost = ${baseCost}, base_cost_fixed = ${v.points !== null}, min_tier = ${v.minTier}::public.tier_id,
+        sort_order = ${v.sortOrder}, icon = ${v.icon}, active = ${active}
       where id = ${current.id}
       returning ${tx(REWARD_COLUMNS)}
     `;

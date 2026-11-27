@@ -364,5 +364,13 @@
   "messages.none": "No message has been sent yet.",
   "messages.colDate": "Date",
   "messages.colMessage": "Message",
-  "messages.colRecipients": "Members"
+  "messages.colRecipients": "Members",
+  "rewards.fieldPoints": "Points (optional)",
+  "rewards.pointsHint": "Empty: the points come from the price. Points you type stay the same when the price changes. Higher tiers always get their discount.",
+  "rewards.pointsInvalid": "Points are a whole number from 1 to 100000, or leave it empty.",
+  "rewards.fieldIcon": "Picture in the app (optional)",
+  "rewards.iconHint": "The picture's name, e.g. pie or tote-bag. Empty: chosen by category.",
+  "rewards.iconInvalid": "Write the picture's name in lower-case letters, numbers and dashes, e.g. tote-bag.",
+  "rewards.categoryHint": "Pick one or type a new one in lower-case letters, e.g. merch.",
+  "rewards.categoryInvalid": "Write the category in lower-case letters, e.g. coffee or merch."
 }

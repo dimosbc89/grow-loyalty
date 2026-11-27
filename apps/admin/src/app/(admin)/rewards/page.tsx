@@ -269,19 +269,25 @@ function RewardForm({
   const [minTier, setMinTier] = useState<TierName | ''>(reward?.minTier ?? '');
   const [order, setOrder] = useState(reward ? String(reward.sortOrder) : '');
   const [category, setCategory] = useState(reward?.category ?? categories[0] ?? 'other');
+  const [points, setPoints] = useState(reward?.fixedCost ? String(reward.baseCost) : '');
+  const [icon, setIcon] = useState(reward?.icon ?? '');
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const [createKey] = useState(newIdempotencyKey);
   const titleId = `reward-form-${reward?.id ?? 'new'}`;
 
   const cents = parseEuroToCents(price);
-  const preview = cents
+  const typedPoints = points.trim() === '' ? null : Number(points.trim().replace(/[.\s]/g, ''));
+  const pointsValid = typedPoints === null || (Number.isInteger(typedPoints) && typedPoints >= 1 && typedPoints <= 100_000);
+  const fromPrice = cents ? rewardBaseCost(cents, user.config) : null;
+  const preview =
+    (typedPoints !== null && pointsValid) || fromPrice
     ? (() => {
-        const costs = rewardCosts(rewardBaseCost(cents, user.config), user.config);
+        const costs = rewardCosts(typedPoints !== null && pointsValid ? typedPoints : fromPrice!, user.config);
         return TIERS.map((tier) => `${t(`tier.${tier}`)} ${formatPoints(costs[tier], locale)}`).join(' · ');
       })()
     : null;
-  const priceChanged = reward !== null && cents !== null && cents !== reward.shelfPriceCents;
+  const priceChanged = reward !== null && cents !== null && cents !== reward.shelfPriceCents && typedPoints === null;
   const allCategories = [...new Set([...categories, category])].sort();
 
   async function submit(event: FormEvent) {
@@ -290,6 +296,20 @@ function RewardForm({
     setProblem(null);
     if (!cents) {
       setProblem(t('rewards.priceInvalid'));
+      return;
+    }
+    if (!pointsValid) {
+      setProblem(t('rewards.pointsInvalid'));
+      return;
+    }
+    const iconValue = icon.trim().toLowerCase();
+    if (iconValue !== '' && !/^[a-z0-9-]{1,40}$/.test(iconValue)) {
+      setProblem(t('rewards.iconInvalid'));
+      return;
+    }
+    const categoryValue = category.trim().toLowerCase();
+    if (!/^[a-z][a-z0-9-]{0,29}$/.test(categoryValue)) {
+      setProblem(t('rewards.categoryInvalid'));
       return;
     }
     const orderValue = order.trim() === '' ? undefined : Number(order.trim());
@@ -302,8 +322,10 @@ function RewardForm({
       nameEn,
       descriptionEl: descEl.trim() || null,
       descriptionEn: descEn.trim() || null,
-      category,
+      category: categoryValue,
       shelfPriceCents: cents,
+      points: typedPoints,
+      icon: iconValue || null,
       minTier: minTier || null,
       ...(orderValue === undefined ? {} : { sortOrder: orderValue }),
     };
@@ -357,6 +379,20 @@ function RewardForm({
           </span>
         </label>
         <label className={styles.field}>
+          {t('rewards.fieldPoints')}
+          <input
+            className={styles.input}
+            inputMode="numeric"
+            value={points}
+            placeholder={fromPrice ? String(fromPrice) : ''}
+            onChange={(e) => setPoints(e.target.value)}
+            aria-describedby="reward-points-hint reward-cost-preview"
+          />
+          <span id="reward-points-hint" className={styles.hint}>
+            {t('rewards.pointsHint')}
+          </span>
+        </label>
+        <label className={styles.field}>
           {t('rewards.fieldMinTier')}
           <select className={styles.select} value={minTier} onChange={(e) => setMinTier(e.target.value as TierName | '')}>
             <option value="">{t('rewards.allTiers')}</option>
@@ -376,13 +412,29 @@ function RewardForm({
         </label>
         <label className={styles.field}>
           {t('rewards.fieldCategory')}
-          <select className={styles.select} value={category} onChange={(e) => setCategory(e.target.value)}>
+          <input
+            className={styles.input}
+            list="reward-categories"
+            maxLength={30}
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+            aria-describedby="reward-category-hint"
+          />
+          <datalist id="reward-categories">
             {allCategories.map((c) => (
-              <option key={c} value={c}>
-                {c}
-              </option>
+              <option key={c} value={c} />
             ))}
-          </select>
+          </datalist>
+          <span id="reward-category-hint" className={styles.hint}>
+            {t('rewards.categoryHint')}
+          </span>
+        </label>
+        <label className={styles.field}>
+          {t('rewards.fieldIcon')}
+          <input className={styles.input} maxLength={40} value={icon} onChange={(e) => setIcon(e.target.value)} aria-describedby="reward-icon-hint" />
+          <span id="reward-icon-hint" className={styles.hint}>
+            {t('rewards.iconHint')}
+          </span>
         </label>
       </div>
       <div id="reward-cost-preview" aria-live="polite">
