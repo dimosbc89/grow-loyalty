@@ -32,7 +32,7 @@ Reward catalog: Koala's Excel of 27 Nov 2026 (`data/koala/rewards.json`). The Re
 | Tote bag Koala | €12.00 | 1300 | 1040 | 910 |
 | Παγούρι θερμός ή T-shirt | €15.00 | 1500 | 1200 | 1050 |
 
-Out of the catalog since 27 Nov 2026: Espresso ή ελληνικός, Cinnamon roll (switched off in the back office, kept for history).
+Live since 27 Nov 2026: entered in the back office (Δώρα) as in the table, checked against the database. The three new rewards (babka, tote bag, thermos) have random ids, not the seed's `md5('koala:reward:<id>')`. Out of the catalog since the same day: Espresso ή ελληνικός, Cinnamon roll (switched off in the back office, kept for history).
 
 ## Status of the Supabase project
 
