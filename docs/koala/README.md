@@ -50,6 +50,8 @@ iOS: first store build 0.1.0 (4) uploaded to TestFlight on 12 Nov 2026 (EAS subm
 
 13 Nov 2026 (afternoon): iOS 1.0.0 (11) (push, Apple Wallet button, opening screen) is in TestFlight (internal group "Team (Expo)") and selected on the 1.0.0 version page (not sent for review). Android 1.0.0 (5) (push; EAS build `6eb54c43`) is live on Play **internal testing** (1.0.0 (6) with the opening screen is built on EAS, not uploaded yet) for the email list "Koala Club" (dimos@growagency.online); testers join at https://play.google.com/apps/internaltest/4701049207165032312. Play App Signing was already on.
 
+Store listing texts and images: [store-listing.md](store-listing.md).
+
 ### Store declarations (filled 13 Nov 2026)
 
 What the app collects, checked in the code: email, first name, account/member ID, purchase history (points ledger with amount, store and date). Nothing else: no phone or birthday fields in the app (columns exist, not asked), since 13 Nov the push token if the member allows notifications (Play Data safety: Device or other IDs, collected, optional, app functionality + marketing messages, not shared; App Store App Privacy unchanged: the APNs/Expo token is an app-installation token, not a device-level ID or the advertising ID), no location, camera, analytics or crash SDKs, no advertising ID, no ads. Processors (Supabase, Cloudflare, Resend, Expo and Google/Apple push services) are not "sharing" under either store's rules. If any of this changes (push notifications, phone or birthday in the app, an analytics SDK), update both declarations in the same change.
