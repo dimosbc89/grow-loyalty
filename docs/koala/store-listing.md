@@ -2,7 +2,7 @@
 
 What App Store Connect and Google Play Console show for Koala Club (27 Nov 2026: Regular · Local · Legend, Koala's catalog, the handmade pastry welcome gift). Change it here first, then in both consoles. Counts are characters.
 
-Images: `apps/mobile/public-brands/koala/store/` (also served at https://club.koalacoffee.gr/store/, with CORS so the consoles can fetch them). Screenshots come from the live web app with demo data (`ios-*` 1290×2796 for the 6.9" iPhone, `and-*` 1080×1920 for Play), Google Wallet hidden on iOS and both Wallet buttons hidden on Android, as in the store builds. Play icon 512×512 from `apps/mobile/brands/koala/icon.png`; feature graphic 1024×500.
+Images: `apps/mobile/public-brands/koala/store/` (also served at https://club.koalacoffee.gr/store/, with CORS so the consoles can fetch them). Screenshots come from the live web app with demo data (`ios-*` 1206×2622 for "iPhone with Dynamic Island (medium display)", the size App Store Connect requires, `and-*` 1080×1920 for Play), Google Wallet hidden on iOS and both Wallet buttons hidden on Android, as in the store builds. Play icon 512×512 from `apps/mobile/brands/koala/icon.png`; feature graphic 1024×500.
 
 ## Short texts
 
