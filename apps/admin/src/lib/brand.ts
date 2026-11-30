@@ -69,7 +69,47 @@ const koala: AdminBrand = {
   },
 };
 
-export const brands: Record<string, AdminBrand> = { overoll, koala };
+const yiayia: AdminBrand = {
+  slug: 'yiayia',
+  programName: 'Yiayia Meatballs',
+  brandName: 'Υιάγια',
+  // GROW's support address until Yiayia gives its own (supabase/projects/yiayia.json).
+  supportEmail: 'club-support@growagency.online',
+  clubUrl: 'club.yiayiameatballs.gr',
+  wordmark: { onDark: '/yiayia-wordmark-coral.svg', onLight: '/yiayia-wordmark-ink.svg', width: 63, height: 28 },
+  themeColor: '#f69893',
+  copy: {
+    el: {
+      'brand.wordmark': 'Υιάγια',
+      'meta.appTitle': 'Yiayia Meatballs · Διαχείριση',
+      'meta.pageTitle': '{page} · Yiayia Meatballs',
+      'dashboard.intro': 'Όλο το Yiayia Meatballs με μια ματιά.',
+      'console.award.firstPurchase': 'Πρώτη αγορά! Το γλυκό καλωσορίσματος ξεκλειδώθηκε. Πες το στον πελάτη.',
+      // Tier names as in the member app (apps/mobile/src/brand/yiayia.*.json; test/brand.test.ts keeps them in step).
+      'tier.classic': 'Εγγόνι',
+      'tier.gold': 'Αγαπημένο',
+      'tier.club': 'Καμάρι',
+      'rewards.colClassic': 'Εγγόνι (βάση)',
+      'rewards.colGold': 'Αγαπημένο',
+      'rewards.colClub': 'Καμάρι',
+    },
+    en: {
+      'brand.wordmark': 'Yiayia',
+      'meta.appTitle': 'Yiayia Meatballs · Back office',
+      'meta.pageTitle': '{page} · Yiayia Meatballs',
+      'dashboard.intro': 'The whole Yiayia Meatballs programme at a glance.',
+      'console.award.firstPurchase': 'First purchase! The welcome dessert is now unlocked. Let them know.',
+      'tier.classic': 'Grandkid',
+      'tier.gold': 'Favourite',
+      'tier.club': 'Pride & Joy',
+      'rewards.colClassic': 'Grandkid (base)',
+      'rewards.colGold': 'Favourite',
+      'rewards.colClub': 'Pride & Joy',
+    },
+  },
+};
+
+export const brands: Record<string, AdminBrand> = { overoll, koala, yiayia };
 
 export function resolveBrand(slug: string | undefined): AdminBrand {
   const key = slug?.trim() || 'overoll';

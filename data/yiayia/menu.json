@@ -1,0 +1,793 @@
+{
+  "brand": "yiayia",
+  "fetched_on": "2026-11-30",
+  "source": "Yiayia's in-store menu, yiayiameatballs.gr/assets/Yiayia_Menu.pdf (prices incl. VAT, as printed).",
+  "caveats": [
+    "Prices from the published menu; Yiayia confirms them before launch.",
+    "Meatball portions: the price is with rice; fries +0.80 €, mash +1.00 €, greens +1.20 € (vegan, cod)."
+  ],
+  "categories": [
+    {
+      "id": "specials",
+      "name_el": "Υιάγια Specials",
+      "name_en": "Yiayia specials"
+    },
+    {
+      "id": "keftedakia",
+      "name_el": "Κεφτεδάκια (6 τεμάχια)",
+      "name_en": "Meatballs (6 pieces)"
+    },
+    {
+      "id": "on-a-diet",
+      "name_el": "On a Diet (6 τεμάχια)",
+      "name_en": "On a diet (6 pieces)"
+    },
+    {
+      "id": "kayianas",
+      "name_el": "Καγιανάς",
+      "name_en": "Kayianas"
+    },
+    {
+      "id": "kouvadakia",
+      "name_el": "Κουβαδάκια (15 τεμάχια)",
+      "name_en": "Buckets (15 pieces)"
+    },
+    {
+      "id": "pastas",
+      "name_el": "Υιάγια Pastas",
+      "name_en": "Yiayia pastas"
+    },
+    {
+      "id": "sandwiches",
+      "name_el": "Sandwiches",
+      "name_en": "Sandwiches"
+    },
+    {
+      "id": "sides",
+      "name_el": "Συνοδευτικά",
+      "name_en": "Sides"
+    },
+    {
+      "id": "salads",
+      "name_el": "Σαλάτες",
+      "name_en": "Salads"
+    },
+    {
+      "id": "sauces",
+      "name_el": "Σάλτσες",
+      "name_en": "Sauces"
+    },
+    {
+      "id": "desserts",
+      "name_el": "Επιδόρπια",
+      "name_en": "Desserts"
+    },
+    {
+      "id": "drinks",
+      "name_el": "Ποτά",
+      "name_en": "Beer, wine & spirits"
+    },
+    {
+      "id": "soft-drinks",
+      "name_el": "Αναψυκτικά",
+      "name_en": "Soft drinks"
+    }
+  ],
+  "items": [
+    {
+      "id": "old-school",
+      "category": "specials",
+      "name_el": "Old School Υιάγια",
+      "name_en": "Old School Yiayia",
+      "description_el": "Αφράτα κεφτεδάκια (μοσχάρι – χοιρινό) με πικάντικη σάλτσα κόκκινης πιπεριάς, δροσιστική sauce γιαουρτιού και μαϊντανό πάνω σε ψημένες πίτες.",
+      "price_cents": 890,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "caesar",
+      "category": "specials",
+      "name_el": "Caesar Υιάγια",
+      "name_en": "Caesar Yiayia",
+      "description_el": "Με iceberg, λεμονάτη sauce, αφράτα κοτοπουλένια κεφτεδάκια, ξεροψημένα κυβάκια bacon, croutons με μπαχαρικά και κρέμα παρμεζάνας.",
+      "price_cents": 890,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "meatball-mix",
+      "category": "specials",
+      "name_el": "Meatball Mix",
+      "name_en": "Meatball Mix",
+      "description_el": "9 τεμάχια, 3 από κάθε είδος: Υιάγια, μοσχαρίσια και κοτοπουλένια, με πατάτες τηγανητές.",
+      "price_cents": 1390,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "brunch",
+      "category": "specials",
+      "name_el": "Brunch Υιάγια",
+      "name_en": "Brunch Yiayia",
+      "description_el": "3 κεφτεδάκια από κιμά μοσχαρίσιο με τριμμένο τυρί και μυρωδικά μέσα σε αυγουλάκια ανακατεμένα με σάλτσα γλυκιάς ντοματούλας & τριμμένο βασιλικό.",
+      "price_cents": 990,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "keftedakia-yiayia",
+      "category": "keftedakia",
+      "name_el": "Κεφτεδάκια Υιάγια",
+      "name_en": "Yiayia meatballs",
+      "description_el": "6 τεμάχια με συνοδευτικό: ρύζι (+0,00 €), πατάτες τηγανητές (+0,80 €) ή πουρέ (+1,00 €); vegan με ρύζι ή χόρτα, μπακαλιάρου με παντζάρια ή χόρτα.",
+      "price_cents": 750,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "keftedakia-moscharisia",
+      "category": "keftedakia",
+      "name_el": "Κεφτεδάκια μοσχαρίσια",
+      "name_en": "Beef meatballs",
+      "description_el": "6 τεμάχια με συνοδευτικό: ρύζι (+0,00 €), πατάτες τηγανητές (+0,80 €) ή πουρέ (+1,00 €); vegan με ρύζι ή χόρτα, μπακαλιάρου με παντζάρια ή χόρτα.",
+      "price_cents": 820,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "keftedakia-kotopoulo",
+      "category": "keftedakia",
+      "name_el": "Κεφτεδάκια κοτόπουλο",
+      "name_en": "Chicken meatballs",
+      "description_el": "6 τεμάχια με συνοδευτικό: ρύζι (+0,00 €), πατάτες τηγανητές (+0,80 €) ή πουρέ (+1,00 €); vegan με ρύζι ή χόρτα, μπακαλιάρου με παντζάρια ή χόρτα.",
+      "price_cents": 730,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "keftedakia-vegan",
+      "category": "keftedakia",
+      "name_el": "Κεφτεδάκια vegan",
+      "name_en": "Vegan meatballs",
+      "description_el": "6 τεμάχια με συνοδευτικό: ρύζι (+0,00 €), πατάτες τηγανητές (+0,80 €) ή πουρέ (+1,00 €); vegan με ρύζι ή χόρτα, μπακαλιάρου με παντζάρια ή χόρτα.",
+      "price_cents": 790,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "keftedakia-bakaliarou",
+      "category": "keftedakia",
+      "name_el": "Κεφτεδάκια μπακαλιάρου",
+      "name_en": "Cod meatballs",
+      "description_el": "6 τεμάχια με συνοδευτικό: ρύζι (+0,00 €), πατάτες τηγανητές (+0,80 €) ή πουρέ (+1,00 €); vegan με ρύζι ή χόρτα, μπακαλιάρου με παντζάρια ή χόρτα.",
+      "price_cents": 760,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "fourno-moscharisia",
+      "category": "on-a-diet",
+      "name_el": "Μοσχαρίσια στο φούρνο",
+      "name_en": "Oven-baked beef meatballs",
+      "description_el": "Με χόρτα εποχής, λεμόνι και ελαιόλαδο.",
+      "price_cents": 890,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "fourno-kotopoulo",
+      "category": "on-a-diet",
+      "name_el": "Κοτοπουλένια στο φούρνο",
+      "name_en": "Oven-baked chicken meatballs",
+      "description_el": "Με φρέσκα μυρωδικά και mix μπαχαρικών.",
+      "price_cents": 850,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "kayianas-sketos",
+      "category": "kayianas",
+      "name_el": "Καγιανάς σκέτος",
+      "name_en": "Kayianas",
+      "description_el": "Αυγά ανακατεμένα σε σάλτσα γλυκιάς ντοματούλας και τριμμένο βασιλικό, με ψωμάκι.",
+      "price_cents": 550,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "kayianas-patates",
+      "category": "kayianas",
+      "name_el": "Καγιανάς με πατάτες τηγανητές",
+      "name_en": "Kayianas with fries",
+      "description_el": null,
+      "price_cents": 690,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "kouvadaki-yiayia",
+      "category": "kouvadakia",
+      "name_el": "Κουβαδάκι Υιάγια",
+      "name_en": "Yiayia bucket",
+      "description_el": "15 κεφτεδάκια με μπολάκι σάλτσα (120 ml).",
+      "price_cents": 1550,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "kouvadaki-moscharisia",
+      "category": "kouvadakia",
+      "name_el": "Κουβαδάκι μοσχαρίσια",
+      "name_en": "Beef bucket",
+      "description_el": "15 κεφτεδάκια με μπολάκι σάλτσα (120 ml).",
+      "price_cents": 1690,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "kouvadaki-kotopoulo",
+      "category": "kouvadakia",
+      "name_el": "Κουβαδάκι κοτόπουλο",
+      "name_en": "Chicken bucket",
+      "description_el": "15 κεφτεδάκια με μπολάκι σάλτσα (120 ml).",
+      "price_cents": 1520,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "kouvadaki-vegan",
+      "category": "kouvadakia",
+      "name_el": "Κουβαδάκι vegan",
+      "name_en": "Vegan bucket",
+      "description_el": "15 κεφτεδάκια με μπολάκι σάλτσα (120 ml).",
+      "price_cents": 1590,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "kouvadaki-bakaliarou",
+      "category": "kouvadakia",
+      "name_el": "Κουβαδάκι μπακαλιάρου",
+      "name_en": "Cod bucket",
+      "description_el": "15 κεφτεδάκια με μπολάκι σάλτσα (120 ml).",
+      "price_cents": 1530,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "pasta-rossa",
+      "category": "pastas",
+      "name_el": "Υιάγια Rossa",
+      "name_en": "Yiayia Rossa",
+      "description_el": "Pasta riccioli με μίνι κεφτεδάκια.",
+      "price_cents": 820,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "pasta-bianca",
+      "category": "pastas",
+      "name_el": "Υιάγια Bianca",
+      "name_en": "Yiayia Bianca",
+      "description_el": "Pasta riccioli με μίνι κεφτεδάκια.",
+      "price_cents": 820,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "pasta-greca",
+      "category": "pastas",
+      "name_el": "Υιάγια Greca",
+      "name_en": "Yiayia Greca",
+      "description_el": "Pasta riccioli με μίνι κεφτεδάκια.",
+      "price_cents": 820,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "sandwich-yiayia",
+      "category": "sandwiches",
+      "name_el": "Sandwich Υιάγια",
+      "name_en": "Yiayia sandwich",
+      "description_el": "Με χωριάτικο ψωμάκι στον ξυλόφουρνο.",
+      "price_cents": 790,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "sandwich-moscharisia",
+      "category": "sandwiches",
+      "name_el": "Sandwich κεφτεδάκια μοσχαρίσια",
+      "name_en": "Beef meatball sandwich",
+      "description_el": "Με χωριάτικο ψωμάκι στον ξυλόφουρνο.",
+      "price_cents": 790,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "sandwich-kotopoulo",
+      "category": "sandwiches",
+      "name_el": "Sandwich κεφτεδάκια κοτόπουλο",
+      "name_en": "Chicken meatball sandwich",
+      "description_el": "Με χωριάτικο ψωμάκι στον ξυλόφουρνο.",
+      "price_cents": 790,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "sandwich-vegan",
+      "category": "sandwiches",
+      "name_el": "Sandwich κεφτεδάκια vegan",
+      "name_en": "Vegan meatball sandwich",
+      "description_el": "Με χωριάτικο ψωμάκι στον ξυλόφουρνο.",
+      "price_cents": 790,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "sandwich-kayiana",
+      "category": "sandwiches",
+      "name_el": "Sandwich καγιανά",
+      "name_en": "Kayianas sandwich",
+      "description_el": "Με χωριάτικο ψωμάκι στον ξυλόφουρνο.",
+      "price_cents": 690,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "sandwich-bakaliarou",
+      "category": "sandwiches",
+      "name_el": "Sandwich κεφτεδάκια μπακαλιάρου",
+      "name_en": "Cod meatball sandwich",
+      "description_el": "Με χωριάτικο ψωμάκι στον ξυλόφουρνο.",
+      "price_cents": 790,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "patates",
+      "category": "sides",
+      "name_el": "Πατάτες τηγανητές",
+      "name_en": "Fries",
+      "description_el": null,
+      "price_cents": 390,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "ryzaki",
+      "category": "sides",
+      "name_el": "Ρυζάκι",
+      "name_en": "Rice",
+      "description_el": null,
+      "price_cents": 290,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "poures",
+      "category": "sides",
+      "name_el": "Πουρές πατάτας",
+      "name_en": "Mashed potatoes",
+      "description_el": null,
+      "price_cents": 380,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "rosiki",
+      "category": "sides",
+      "name_el": "Ρώσικη σαλάτα",
+      "name_en": "Russian salad",
+      "description_el": null,
+      "price_cents": 350,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "psomaki",
+      "category": "sides",
+      "name_el": "Ψωμάκι μερίδα",
+      "name_en": "Bread",
+      "description_el": null,
+      "price_cents": 70,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "salata-yiayia",
+      "category": "salads",
+      "name_el": "Σαλάτα Υιάγια",
+      "name_en": "Yiayia salad",
+      "description_el": null,
+      "price_cents": 490,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "ntakos",
+      "category": "salads",
+      "name_el": "Ντάκος",
+      "name_en": "Dakos",
+      "description_el": null,
+      "price_cents": 690,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "chorta",
+      "category": "salads",
+      "name_el": "Χόρτα εποχής",
+      "name_en": "Seasonal greens",
+      "description_el": null,
+      "price_cents": 470,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "patzaria",
+      "category": "salads",
+      "name_el": "Πατζάρια",
+      "name_en": "Beetroot",
+      "description_el": null,
+      "price_cents": 350,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "saltsa-kokkinisto",
+      "category": "sauces",
+      "name_el": "Σάλτσα κοκκινιστό",
+      "name_en": "Tomato sauce",
+      "description_el": "120 ml",
+      "price_cents": 190,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "saltsa-lemonati",
+      "category": "sauces",
+      "name_el": "Σάλτσα λεμονάτη",
+      "name_en": "Lemon sauce",
+      "description_el": "120 ml",
+      "price_cents": 190,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "saltsa-onion-jam",
+      "category": "sauces",
+      "name_el": "Σάλτσα Smokey Onion Jam",
+      "name_en": "Smokey onion jam",
+      "description_el": "120 ml",
+      "price_cents": 190,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "saltsa-vegan-velvet",
+      "category": "sauces",
+      "name_el": "Σάλτσα Vegan Velvet",
+      "name_en": "Vegan velvet sauce",
+      "description_el": "120 ml",
+      "price_cents": 190,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "saltsa-giaourtiou",
+      "category": "sauces",
+      "name_el": "Σάλτσα γιαουρτιού",
+      "name_en": "Yoghurt sauce",
+      "description_el": "120 ml",
+      "price_cents": 190,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "saltsa-kafteri",
+      "category": "sauces",
+      "name_el": "Σάλτσα καυτερή",
+      "name_en": "Hot sauce",
+      "description_el": "120 ml",
+      "price_cents": 190,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "ketchup-mayo-mustard",
+      "category": "sauces",
+      "name_el": "Κέτσαπ, μαγιονέζα ή μουστάρδα",
+      "name_en": "Ketchup, mayo or mustard",
+      "description_el": null,
+      "price_cents": 70,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "ryzogalo",
+      "category": "desserts",
+      "name_el": "Ρυζόγαλο",
+      "name_en": "Rice pudding",
+      "description_el": null,
+      "price_cents": 240,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "krema-sokolatas",
+      "category": "desserts",
+      "name_el": "Κρέμα σοκολάτας",
+      "name_en": "Chocolate cream",
+      "description_el": null,
+      "price_cents": 240,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "zele-fraoula",
+      "category": "desserts",
+      "name_el": "Ζελέ φράουλα με κομμάτια φρούτων",
+      "name_en": "Strawberry jelly with fruit",
+      "description_el": null,
+      "price_cents": 240,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "beer-alfa",
+      "category": "drinks",
+      "name_el": "Μπύρα Άλφα 330ml",
+      "name_en": "Alfa beer 330ml",
+      "description_el": null,
+      "price_cents": 180,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "beer-heineken-00",
+      "category": "drinks",
+      "name_el": "Μπύρα Heineken 0.0 330ml",
+      "name_en": "Heineken 0.0 330ml",
+      "description_el": null,
+      "price_cents": 180,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "wine",
+      "category": "drinks",
+      "name_el": "Κρασί λευκό, ροζέ ή ερυθρό 187ml",
+      "name_en": "White, rosé or red wine 187ml",
+      "description_el": null,
+      "price_cents": 280,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "tsipouro",
+      "category": "drinks",
+      "name_el": "Τσίπουρο Αποστολάκη, χωρίς γλυκάνισο",
+      "name_en": "Apostolakis tsipouro, no anise",
+      "description_el": null,
+      "price_cents": 650,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "ouzo",
+      "category": "drinks",
+      "name_el": "Ούζο Βαρβαγιάννη 200ml",
+      "name_en": "Varvayannis ouzo 200ml",
+      "description_el": null,
+      "price_cents": 550,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "pepsi",
+      "category": "soft-drinks",
+      "name_el": "Pepsi 330ml",
+      "name_en": "Pepsi 330ml",
+      "description_el": null,
+      "price_cents": 160,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "pepsi-zero",
+      "category": "soft-drinks",
+      "name_el": "Pepsi Zero 330ml",
+      "name_en": "Pepsi Zero 330ml",
+      "description_el": null,
+      "price_cents": 160,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "pepsi-lime",
+      "category": "soft-drinks",
+      "name_el": "Pepsi Lime 330ml",
+      "name_en": "Pepsi Lime 330ml",
+      "description_el": null,
+      "price_cents": 160,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "pepsi-twist",
+      "category": "soft-drinks",
+      "name_el": "Pepsi Twist 330ml",
+      "name_en": "Pepsi Twist 330ml",
+      "description_el": null,
+      "price_cents": 160,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "ivi-kokkini",
+      "category": "soft-drinks",
+      "name_el": "ΗΒΗ Πορτοκαλάδα κόκκινη 330ml",
+      "name_en": "IVI orangeade red 330ml",
+      "description_el": null,
+      "price_cents": 150,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "ivi-mple",
+      "category": "soft-drinks",
+      "name_el": "ΗΒΗ Πορτοκαλάδα μπλε 330ml",
+      "name_en": "IVI orangeade blue 330ml",
+      "description_el": null,
+      "price_cents": 150,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "ivi-lemonita",
+      "category": "soft-drinks",
+      "name_el": "ΗΒΗ Λεμονίτα 330ml",
+      "name_en": "IVI lemonade 330ml",
+      "description_el": null,
+      "price_cents": 150,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "ivi-soda",
+      "category": "soft-drinks",
+      "name_el": "ΗΒΗ Soda 330ml",
+      "name_en": "IVI soda 330ml",
+      "description_el": null,
+      "price_cents": 120,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "7up",
+      "category": "soft-drinks",
+      "name_el": "7 UP κουτάκι 330ml",
+      "name_en": "7 UP can 330ml",
+      "description_el": null,
+      "price_cents": 150,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "xymos",
+      "category": "soft-drinks",
+      "name_el": "Χυμός 330ml",
+      "name_en": "Juice 330ml",
+      "description_el": null,
+      "price_cents": 150,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "xymos-ivi-go",
+      "category": "soft-drinks",
+      "name_el": "Χυμός ΗΒΗ GO 250ml",
+      "name_en": "IVI GO juice 250ml",
+      "description_el": null,
+      "price_cents": 120,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "lipton-lemoni",
+      "category": "soft-drinks",
+      "name_el": "Lipton λεμόνι 330ml",
+      "name_en": "Lipton lemon 330ml",
+      "description_el": null,
+      "price_cents": 180,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "lipton-rodakino",
+      "category": "soft-drinks",
+      "name_el": "Lipton ροδάκινο 330ml",
+      "name_en": "Lipton peach 330ml",
+      "description_el": null,
+      "price_cents": 180,
+      "stores": [
+        "stadiou"
+      ]
+    },
+    {
+      "id": "nero",
+      "category": "soft-drinks",
+      "name_el": "Νερό 500ml",
+      "name_en": "Water 500ml",
+      "description_el": null,
+      "price_cents": 50,
+      "stores": [
+        "stadiou"
+      ]
+    }
+  ]
+}

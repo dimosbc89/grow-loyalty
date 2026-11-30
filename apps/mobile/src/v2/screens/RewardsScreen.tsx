@@ -122,7 +122,7 @@ function RewardCard({ view, tier, config, onPress }: { view: RewardView; tier: T
       <Thumb name={rewardArt(view.reward)} faded={!onPress} />
       <View style={styles.text}>
         <Text style={t.title}>{title}</Text>
-        <Text style={[t.bodySStrong, { color: c.brand }]}>{cost}</Text>
+        <Text style={[t.bodySStrong, { color: c.brandText }]}>{cost}</Text>
         <Text style={t.bodyS}>{others}</Text>
       </View>
       {onPress ? (
@@ -220,7 +220,7 @@ function RedeemSheet({ target, memberId, balance, onClose }: { target: Target | 
           <Thumb name={isGift ? giftArt() : rewardArt(target.kind === 'reward' ? target.reward : {})} />
           <View style={styles.text}>
             <Text style={t.title}>{target.kind === 'reward' ? name(target.reward, locale) : tr('rewards.welcome.title')}</Text>
-            <Text style={[t.bodySStrong, { color: c.brand }]}>
+            <Text style={[t.bodySStrong, { color: c.brandText }]}>
               {isGift
                 ? tr('rewards.welcome.badge')
                 : tr('v2.redeem.summary', { cost: formatPoints(cost, locale), left: formatPoints(Math.max(0, balance - cost), locale) })}

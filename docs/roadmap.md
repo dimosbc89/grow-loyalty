@@ -141,3 +141,14 @@ Legend: **D** = Dimos · **C** = Claude · ☐ open · ☑ done
 - ☑ C: push token declared in Play Data safety (Device or other IDs: collected, optional, app functionality + marketing messages, not shared; 13 Nov, saved, goes for review with the production release)
 - ☑ C: store declarations (13 Nov): App Store App Privacy, age rating (16+, terms minimum 15), content rights; Play Data safety, content rating (PEGI 3), target audience 16+, ads, advertising ID, government, financial, health (answers in `docs/koala/README.md`)
 - ☐ D: Play account trader status (EU Digital Services Act banner)
+
+## Yiayia Meatballs (third brand, from 30 Nov) · details in `docs/yiayia/README.md`
+
+- ☑ C: brand data from the site (1 store, menu, proposed catalog, welcome dessert), seed
+- ☑ C: brand layer in the apps and back office (palette, logo shapes, illustrations, copy in Greek and English, icons, Wallet images); platform options `brandText`, `lockup`, `art.decor`
+- ☑ C: Supabase project `yiayia-meatballs`
+- ☐ C: CI deploy to `yiayia-meatballs` (migrations, API, Auth, seed, jobs); D: `SUPABASE_ACCESS_TOKEN_YIAYIA` if the shared token can't reach it
+- ☐ C: Cloudflare Pages + DNS `club.` / `admin.yiayiameatballs.gr`; Resend domain and `RESEND_API_KEY_YIAYIA`
+- ☐ C + D: native: EAS project, App Store Connect and Play records, Firebase, Wallet certificates, `REVIEW_SIGN_IN_CODE_YIAYIA`
+- ☐ D: answers from Yiayia: legal entity, support email, catalog and copy approval, photography, authorization letter
+

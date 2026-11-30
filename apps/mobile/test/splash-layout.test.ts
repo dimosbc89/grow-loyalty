@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import appConfig from '../app.config.ts?raw';
 import { brands } from '../src/brand';
 import { koalaArt } from '../src/brand/koalaArt';
+import { yiayiaArt } from '../src/brand/yiayiaArt';
 import { nativeSplashMarkWidth, splashDecos, splashFrame, splashLayout, splashMark } from '../src/v2/splashLayout';
 
 const native = import.meta.glob<{ iconBackground: string }>('../brands/*/native.json', { eager: true, import: 'default' });
@@ -46,6 +47,15 @@ describe('opening screen (Figma 01 Splash)', () => {
       expect(d.top).toBeGreaterThanOrEqual(0);
       expect(d.left + d.size).toBeLessThanOrEqual(splashFrame.width);
       expect(d.top + d.size).toBeLessThanOrEqual(splashFrame.height);
+    }
+  });
+
+  it('a brand with its own decorations has every splash illustration (fixed name or its role)', () => {
+    const decor = brands.yiayia!.v2!.art.decor!;
+    for (const d of splashDecos) {
+      const name = 'role' in d && d.role ? decor[d.role] : d.name;
+      expect(name, d.name).toBeDefined();
+      expect(yiayiaArt[name!], name).toBeDefined();
     }
   });
 });

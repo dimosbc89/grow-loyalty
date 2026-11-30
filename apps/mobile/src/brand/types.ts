@@ -105,6 +105,12 @@ export interface BrandV2 {
     ink: string;
     muted: string;
     brand: string;
+    /**
+     * Brand-coloured text on the page and on white (links, points, the active tab,
+     * overlines, handwritten lines); 4.5:1 on both. Defaults to `brand`: a light
+     * brand colour (Yiayia's pink) needs a deeper shade for text.
+     */
+    brandText?: string;
     brandPressed: string;
     onBrand: string;
     onBrandSoft: string;
@@ -136,8 +142,29 @@ export interface BrandV2 {
   /** Tier sticker per tier: fill and icon. */
   tiers: Record<'classic' | 'gold' | 'club', { color: AccentColor; icon: 'sparkle' | 'leaf' }>;
   /** Illustration for a reward without its own `icon`, by category; and the tile colour of each illustration. */
-  art: { byCategory: Record<string, string>; fallback: string; tile: Record<string, AccentColor>; gift: string };
+  art: {
+    byCategory: Record<string, string>;
+    fallback: string;
+    tile: Record<string, AccentColor>;
+    gift: string;
+    /**
+     * The brand's own illustrations for the fixed decorations of the screens (src/v2/art.ts
+     * decorArt; defaults: Koala's). hero: sign-in and splash; treat: welcome and splash;
+     * sprig / sprigOnBrand: the leafy corner (on the page, on the brand colour); steam: the
+     * stores sign-off; stores: tile and illustration of each store card, in turn.
+     */
+    decor?: Partial<Record<DecorRole, string>> & { stores?: readonly { fill: AccentColor; art: string }[] };
+  };
+  /**
+   * Colours of the logo lockup (header, splash, cards) when the brand has its own wordmark
+   * (logo.wordmark): the mark and the wordmark on the page, and on the brand colour.
+   * Without it the mark and the brand name are drawn in the brand colour (onBrandSoft on it).
+   */
+  lockup?: { mark: string; wordmark: string; markOnBrand: string; wordmarkOnBrand: string };
 }
+
+/** Fixed decorations of the v2 screens that each brand draws in its own style. */
+export type DecorRole = 'hero' | 'treat' | 'sprig' | 'sprigOnBrand' | 'steam';
 
 /** Text of the legal details: the same in every language, or one per language. */
 export type LegalText = string | { el: string; en: string };

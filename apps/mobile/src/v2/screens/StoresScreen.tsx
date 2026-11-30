@@ -10,6 +10,7 @@ import { localStore } from '../../lib/storeNames';
 import { useRemote } from '../../lib/useRemote';
 import { AppScreen, TitleRow } from '../chrome';
 import { c, radius, raised, space, t } from '../theme';
+import { decorArt, storeLooks } from '../art';
 import { Icon, IconButton, Illo } from '../ui';
 
 function hoursLabel(store: StoreRow, tr: Translate, now: Date): string {
@@ -25,10 +26,7 @@ export function displayPhone(phone: string): string {
   return greek ? `${greek[1]} ${greek[2]} ${greek[3]}` : phone;
 }
 
-const looks = [
-  { fill: 'sun', art: 'takeaway-cup' },
-  { fill: 'mint', art: 'cinnamon-roll' },
-] as const;
+const looks = storeLooks;
 
 /** Καταστήματα (Figma App · 07 Stores). */
 export function StoresScreen() {
@@ -95,7 +93,7 @@ export function StoresScreen() {
         }
       </RemoteContent>
       <View style={styles.signoff}>
-        <Illo name="steam" size={40} />
+        <Illo name={decorArt('steam')} size={40} />
         <Text style={[t.hand, styles.flex]}>{tr('v2.stores.signoff')}</Text>
       </View>
     </AppScreen>

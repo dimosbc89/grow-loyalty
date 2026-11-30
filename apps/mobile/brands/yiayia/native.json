@@ -1,0 +1,9 @@
+{
+  "slug": "yiayia-meatballs",
+  "iosBundleId": "online.growagency.yiayia",
+  "androidPackage": "online.growagency.yiayia",
+  "version": "1.0.0",
+  "iconBackground": "#f69893",
+  "background": "#fff3ea",
+  "expoOwner": "grow-agency-lp"
+}

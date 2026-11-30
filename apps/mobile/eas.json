@@ -37,6 +37,23 @@
       "android": {
         "buildType": "apk"
       }
+    },
+    "yiayia": {
+      "env": {
+        "EXPO_PUBLIC_BRAND": "yiayia",
+        "EXPO_PUBLIC_SUPABASE_URL": "https://gstvoomtfkofyrdmbbfo.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_afM2xnUHzpq3RIWN55I49g_W99gp4J_",
+        "EXPO_PUBLIC_CLUB_URL": "https://club.yiayiameatballs.gr"
+      },
+      "autoIncrement": true
+    },
+    "yiayia-preview": {
+      "extends": "yiayia",
+      "distribution": "internal",
+      "autoIncrement": false,
+      "android": {
+        "buildType": "apk"
+      }
     }
   },
   "submit": {

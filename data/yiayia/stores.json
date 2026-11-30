@@ -1,0 +1,35 @@
+{
+  "brand": "yiayia",
+  "fetched_on": "2026-11-30",
+  "sources": {
+    "website": "yiayiameatballs.gr (our-store page: Σταδίου 61, Αθήνα, Καθημερινά 12:00-00:00, 21 0321 3491)",
+    "geocode": "OpenStreetMap Nominatim for Σταδίου 61 (104 31 Αθήνα, Ομόνοια)"
+  },
+  "notes": [
+    "Opening hours from the site: every day 12:00 to midnight (24:00). The store can change them in the back office.",
+    "One store for now (Dimos, 30 Nov 2026); more stores are added in the back office or here."
+  ],
+  "stores": [
+    {
+      "code": "stadiou",
+      "name_el": "Υιάγια Σταδίου",
+      "name_en": "Yiayia Stadiou",
+      "address_el": "Σταδίου 61, 104 31 Αθήνα",
+      "address_en": "Stadiou 61, 104 31 Athens",
+      "city": "Αθήνα",
+      "country": "GR",
+      "latitude": 37.9832007,
+      "longitude": 23.7287113,
+      "phone": "+302103213491",
+      "hours": {
+        "mon": "12:00-24:00",
+        "tue": "12:00-24:00",
+        "wed": "12:00-24:00",
+        "thu": "12:00-24:00",
+        "fri": "12:00-24:00",
+        "sat": "12:00-24:00",
+        "sun": "12:00-24:00"
+      }
+    }
+  ]
+}

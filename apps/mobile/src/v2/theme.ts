@@ -20,7 +20,7 @@ function v2Of(b: BrandDefinition): BrandV2 {
 // neutrals so importing this module is always safe.
 const design: BrandV2 | null = brand.v2 ?? null;
 
-export const c: BrandV2['colors'] = design?.colors ?? {
+const colors: BrandV2['colors'] = design?.colors ?? {
   app: brand.colors.background,
   surface: brand.colors.surface,
   sunken: brand.colors.line,
@@ -45,6 +45,9 @@ export const c: BrandV2['colors'] = design?.colors ?? {
   wallet: '#111111',
   scrim: brand.colors.scrim,
 };
+
+/** Colours of the v2 screens; `brandText` is always set (the brand colour unless the brand gives a deeper one for text). */
+export const c: BrandV2['colors'] & { brandText: string } = { ...colors, brandText: colors.brandText ?? colors.brand };
 
 export function accent(color: AccentColor): string {
   return color === 'cream' ? c.app : color === 'brand' ? c.brand : c[color];
@@ -80,7 +83,7 @@ function black(): TextStyle {
 
 /** Text styles (koala/* in Figma): size / line height / weight / tracking. */
 export const t = {
-  displayXl: { ...black(), fontSize: 56, lineHeight: 60, letterSpacing: -0.56, color: c.brand },
+  displayXl: { ...black(), fontSize: 56, lineHeight: 60, letterSpacing: -0.56, color: c.brandText },
   displayL: { ...displayFont(800), fontSize: 34, lineHeight: 40, letterSpacing: -1, color: c.ink },
   displayM: { ...displayFont(800), fontSize: 26, lineHeight: 32, letterSpacing: -0.13, color: c.ink },
   displayS: { ...displayFont(800), fontSize: 20, lineHeight: 26, color: c.ink },
@@ -92,11 +95,11 @@ export const t = {
   bodySStrong: { ...font(700), fontSize: 13, lineHeight: 18, color: c.ink },
   button: { ...font(800), fontSize: 16, lineHeight: 20, color: c.onBrand },
   nav: { ...font(700), fontSize: 12, lineHeight: 16, color: c.muted },
-  overline: { ...font(800), fontSize: 12, lineHeight: 16, letterSpacing: 0.96, color: c.brand, textTransform: 'uppercase' },
+  overline: { ...font(800), fontSize: 12, lineHeight: 16, letterSpacing: 0.96, color: c.brandText, textTransform: 'uppercase' },
   code: { ...font(800), fontSize: 26, lineHeight: 32, letterSpacing: 3.12, color: c.ink },
   sticker: { ...sticker(800), fontSize: 15, lineHeight: 18, color: c.ink },
   stickerS: { ...sticker(700), fontSize: 12, lineHeight: 15, color: c.ink },
-  hand: { ...sticker(600), fontSize: 15, lineHeight: 20, color: c.brand },
+  hand: { ...sticker(600), fontSize: 15, lineHeight: 20, color: c.brandText },
 } satisfies Record<string, TextStyle>;
 
 /** Hard drop shadow straight down (koala/pop), or 1 px when pressed (koala/pop-pressed). */

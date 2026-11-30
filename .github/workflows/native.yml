@@ -25,7 +25,7 @@ on:
       brand:
         description: Brand (supabase/projects/<brand>.json)
         type: choice
-        options: [koala, overoll]
+        options: [koala, overoll, yiayia]
         default: koala
       platform:
         description: Platform

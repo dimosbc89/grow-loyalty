@@ -151,7 +151,7 @@ function IntroRewards() {
               >
                 <Thumb name={rewardArt(reward)} size={48} />
                 <Text style={[t.bodyMStrong, styles.flex]}>{locale === 'el' ? reward.name_el : reward.name_en}</Text>
-                <Text style={[t.bodySStrong, { color: c.brand }]}>{tr('rewards.cost', { points: formatPoints(reward.base_cost, locale) })}</Text>
+                <Text style={[t.bodySStrong, { color: c.brandText }]}>{tr('rewards.cost', { points: formatPoints(reward.base_cost, locale) })}</Text>
               </View>
             ))}
           </View>

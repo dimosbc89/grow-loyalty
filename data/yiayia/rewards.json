@@ -1,0 +1,183 @@
+{
+  "brand": "yiayia",
+  "status": "Proposal by GROW (30 Nov 2026) from Yiayia's published menu, for Dimos and Yiayia to approve. Points follow our rule (packages/core): shelf price × 1.4, rounded to 50; Αγαπημένο and Καμάρι get the tier discount.",
+  "notes": [
+    "shelf_price_cents: the dearest item each reward covers (the published menu), used for points and reports.",
+    "No alcohol among the rewards: the programme is open from age 15.",
+    "The live catalog is kept in the back office; this file is the record and seeds a new project."
+  ],
+  "welcome_reward": {
+    "reward": "dessert",
+    "unlocks": "after the first purchase",
+    "limit": "once per member",
+    "counts_toward_tier": false
+  },
+  "rewards": [
+    {
+      "id": "soft-drink",
+      "category": "soft-drinks",
+      "icon": "soda",
+      "name_el": "Αναψυκτικό ή χυμός",
+      "name_en": "Soft drink or juice",
+      "description_el": "Ένα αναψυκτικό, χυμός, ice tea ή νερό από το ψυγείο μας.",
+      "description_en": "A soft drink, juice, iced tea or water from our fridge.",
+      "covers": [
+        "pepsi",
+        "pepsi-zero",
+        "pepsi-lime",
+        "pepsi-twist",
+        "ivi-kokkini",
+        "ivi-mple",
+        "ivi-lemonita",
+        "ivi-soda",
+        "7up",
+        "xymos",
+        "xymos-ivi-go",
+        "lipton-lemoni",
+        "lipton-rodakino",
+        "nero"
+      ],
+      "shelf_price_cents": 180
+    },
+    {
+      "id": "dessert",
+      "category": "desserts",
+      "icon": "rice-pudding",
+      "name_el": "Γλυκό της Υιάγια",
+      "name_en": "Yiayia's dessert",
+      "description_el": "Ρυζόγαλο, κρέμα σοκολάτας ή ζελέ φράουλα με κομμάτια φρούτων.",
+      "description_en": "Rice pudding, chocolate cream or strawberry jelly with fruit.",
+      "covers": [
+        "ryzogalo",
+        "krema-sokolatas",
+        "zele-fraoula"
+      ],
+      "shelf_price_cents": 240
+    },
+    {
+      "id": "side",
+      "category": "sides",
+      "icon": "fries",
+      "name_el": "Συνοδευτικό της επιλογής σου",
+      "name_en": "Side of your choice",
+      "description_el": "Πατάτες τηγανητές, πουρέ πατάτας, ρυζάκι ή ρώσικη σαλάτα.",
+      "description_en": "Fries, mashed potatoes, rice or Russian salad.",
+      "covers": [
+        "patates",
+        "poures",
+        "ryzaki",
+        "rosiki"
+      ],
+      "shelf_price_cents": 390
+    },
+    {
+      "id": "salad",
+      "category": "salads",
+      "icon": "salad",
+      "name_el": "Σαλάτα Υιάγια ή χόρτα εποχής",
+      "name_en": "Yiayia salad or seasonal greens",
+      "description_el": "Η σαλάτα Υιάγια, χόρτα εποχής ή πατζάρια.",
+      "description_en": "The Yiayia salad, seasonal greens or beetroot.",
+      "covers": [
+        "salata-yiayia",
+        "chorta",
+        "patzaria"
+      ],
+      "shelf_price_cents": 490
+    },
+    {
+      "id": "kayianas",
+      "category": "kayianas",
+      "icon": "pan",
+      "name_el": "Καγιανάς",
+      "name_en": "Kayianas",
+      "description_el": "Αυγά ανακατεμένα σε σάλτσα γλυκιάς ντοματούλας με βασιλικό, με ψωμάκι.",
+      "description_en": "Eggs scrambled in sweet tomato sauce with basil, with bread.",
+      "covers": [
+        "kayianas-sketos"
+      ],
+      "shelf_price_cents": 550
+    },
+    {
+      "id": "meatballs",
+      "category": "keftedakia",
+      "icon": "meatballs",
+      "name_el": "Μερίδα κεφτεδάκια",
+      "name_en": "Meatball portion",
+      "description_el": "6 κεφτεδάκια της επιλογής σου (Υιάγια, μοσχαρίσια, κοτόπουλο, vegan ή μπακαλιάρου) με ρύζι.",
+      "description_en": "6 meatballs of your choice (Yiayia, beef, chicken, vegan or cod) with rice.",
+      "covers": [
+        "keftedakia-yiayia",
+        "keftedakia-moscharisia",
+        "keftedakia-kotopoulo",
+        "keftedakia-vegan",
+        "keftedakia-bakaliarou"
+      ],
+      "shelf_price_cents": 820
+    },
+    {
+      "id": "sandwich",
+      "category": "sandwiches",
+      "icon": "sandwich",
+      "name_el": "Sandwich της επιλογής σου",
+      "name_en": "Sandwich of your choice",
+      "description_el": "Όποιο sandwich θες, με χωριάτικο ψωμάκι από τον ξυλόφουρνο.",
+      "description_en": "Any sandwich, in village bread from the wood oven.",
+      "covers": [
+        "sandwich-yiayia",
+        "sandwich-moscharisia",
+        "sandwich-kotopoulo",
+        "sandwich-vegan",
+        "sandwich-kayiana",
+        "sandwich-bakaliarou"
+      ],
+      "shelf_price_cents": 790
+    },
+    {
+      "id": "pasta",
+      "category": "pastas",
+      "icon": "pasta",
+      "name_el": "Υιάγια Pasta",
+      "name_en": "Yiayia pasta",
+      "description_el": "Rossa, Bianca ή Greca: riccioli με μίνι κεφτεδάκια.",
+      "description_en": "Rossa, Bianca or Greca: riccioli with mini meatballs.",
+      "covers": [
+        "pasta-rossa",
+        "pasta-bianca",
+        "pasta-greca"
+      ],
+      "shelf_price_cents": 820
+    },
+    {
+      "id": "special",
+      "category": "specials",
+      "icon": "pita",
+      "name_el": "Old School ή Caesar Υιάγια",
+      "name_en": "Old School or Caesar Yiayia",
+      "description_el": "Το Old School Υιάγια σε ψημένες πίτες ή η Caesar Υιάγια.",
+      "description_en": "Old School Yiayia on grilled pitas, or the Caesar Yiayia.",
+      "covers": [
+        "old-school",
+        "caesar"
+      ],
+      "shelf_price_cents": 890
+    },
+    {
+      "id": "bucket",
+      "category": "kouvadakia",
+      "icon": "bucket",
+      "name_el": "Κουβαδάκι κεφτεδάκια",
+      "name_en": "Meatball bucket",
+      "description_el": "15 κεφτεδάκια της επιλογής σου με μπολάκι σάλτσα (120 ml).",
+      "description_en": "15 meatballs of your choice with a pot of sauce (120 ml).",
+      "covers": [
+        "kouvadaki-yiayia",
+        "kouvadaki-moscharisia",
+        "kouvadaki-kotopoulo",
+        "kouvadaki-vegan",
+        "kouvadaki-bakaliarou"
+      ],
+      "shelf_price_cents": 1690
+    }
+  ]
+}

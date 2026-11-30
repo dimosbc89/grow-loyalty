@@ -82,14 +82,26 @@ export function Lockup({ height = 40, onDark = false, markOnly = false }: { heig
   const { t: tr } = useI18n();
   const color = onDark ? c.onBrandSoft : c.brand;
   const fontSize = Math.round(height * 0.65);
+  // A brand with its own wordmark (and lockup colours) shows it instead of the name in the display font.
+  const own = brand.v2?.lockup && brand.logo.wordmark ? brand.v2.lockup : null;
+  const markColor = own ? (onDark ? own.markOnBrand : own.mark) : color;
   return (
     <View accessible accessibilityRole="image" accessibilityLabel={tr('brand.wordmark')} style={[styles.lockup, { gap: height / 4 }]}>
-      <Shape shape={brand.logo.mark} height={height} color={color} />
-      {!markOnly ? (
+      <Shape shape={brand.logo.mark} height={height} color={markColor} />
+      {markOnly ? null : own && brand.logo.wordmark ? (
+        <Shape shape={brand.logo.wordmark} height={Math.round(height * 0.8)} color={onDark ? own.wordmarkOnBrand : own.wordmark} />
+      ) : (
         <Text style={[t.displayM, { fontSize, lineHeight: Math.round(fontSize * 1.23), color }]}>{brand.logo.wordmarkText}</Text>
-      ) : null}
+      )}
     </View>
   );
+}
+
+/** The brand's wordmark alone (its own shape, or the name in the display font), `height` high. Decorative. */
+export function Wordmark({ height, onDark = false }: { height: number; onDark?: boolean }) {
+  const own = brand.v2?.lockup && brand.logo.wordmark ? brand.v2.lockup : null;
+  if (own && brand.logo.wordmark) return <Shape shape={brand.logo.wordmark} height={height} color={onDark ? own.wordmarkOnBrand : own.wordmark} />;
+  return <Text style={[t.displayL, { color: onDark ? c.onBrandSoft : c.brand }]}>{brand.logo.wordmarkText}</Text>;
 }
 
 /* -------------------------------------------------------------- buttons */
@@ -133,7 +145,7 @@ export function Button({ label, kind = 'primary', size = 'L', loading, disabled,
       {...rest}
     >
       {loading ? (
-        <ActivityIndicator color={kind === 'primary' ? c.onBrand : c.brand} />
+        <ActivityIndicator color={kind === 'primary' ? c.onBrand : c.brandText} />
       ) : (
         <View style={styles.buttonInner}>
           {icon ? <Icon name={icon} size={20} color={kind === 'primary' && !disabled ? c.onBrand : c.ink} /> : null}
@@ -143,7 +155,7 @@ export function Button({ label, kind = 'primary', size = 'L', loading, disabled,
               size === 'S' ? t.bodyMStrong : t.button,
               styles.center,
               {
-                color: disabled ? c.onDisabled : kind === 'primary' ? c.onBrand : kind === 'text' ? c.brand : c.ink,
+                color: disabled ? c.onDisabled : kind === 'primary' ? c.onBrand : kind === 'text' ? c.brandText : c.ink,
               },
             ]}
           >

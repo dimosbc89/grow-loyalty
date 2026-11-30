@@ -28,6 +28,7 @@ import { useNow } from '../../lib/useNow';
 import { qr } from '../../theme/tokens';
 import { FlowScreen } from '../chrome';
 import { c, radius, raised, space, t } from '../theme';
+import { decorArt } from '../art';
 import { Button, Checkbox, ErrorText, GiftBanner, Icon, Illo, Lockup, OtpField, TextField, TierSticker } from '../ui';
 
 type Step = 'email' | 'code' | 'details' | 'welcome';
@@ -229,7 +230,7 @@ export function JoinScreen({ initialMode }: { initialMode: Mode }) {
             <Text accessibilityRole="header" style={[t.displayL, styles.flex]}>
               {tr('v2.signin.title')}
             </Text>
-            <Illo name="takeaway-cup" size={80} />
+            <Illo name={decorArt('hero')} size={80} />
           </View>
           <Text style={t.bodyL}>{tr('auth.signIn.body')}</Text>
           {field}
@@ -401,13 +402,13 @@ export function JoinScreen({ initialMode }: { initialMode: Mode }) {
     >
       <View style={styles.welcomeBand}>
       <View style={styles.welcomeHero}>
-        <Illo name="eucalyptus" size={90} style={{ position: 'absolute', left: -12, top: -8 }} />
+        <Illo name={decorArt('sprig')} size={90} style={{ position: 'absolute', left: -12, top: -8 }} />
         <Illo name="sparkle" size={60} style={{ position: 'absolute', right: -4, top: 0 }} />
         <View style={styles.miniCard}>
           <View style={styles.miniTop}>
             <View style={styles.miniBrand}>
               <Lockup height={26} markOnly />
-              <Text style={[t.title, { color: c.brand }]}>{brand.programName}</Text>
+              <Text style={[t.title, { color: c.brandText }]}>{brand.programName}</Text>
             </View>
             <TierSticker tier="classic" label={tierName(tr, 'classic')} />
           </View>
@@ -424,7 +425,7 @@ export function JoinScreen({ initialMode }: { initialMode: Mode }) {
           </View>
         </View>
         <Illo name="confetti" size={54} style={{ position: 'absolute', left: -6, bottom: -10 }} />
-        <Illo name="croissant" size={72} style={{ position: 'absolute', right: -10, bottom: -16 }} />
+        <Illo name={decorArt('treat')} size={72} style={{ position: 'absolute', right: -10, bottom: -16 }} />
       </View>
       </View>
       <Text accessibilityRole="header" style={t.displayL}>
@@ -454,7 +455,7 @@ const styles = StyleSheet.create({
     ...raised(1),
   },
   rule: { height: 2, backgroundColor: c.borderSubtle, marginVertical: space[4] },
-  link: { ...t.bodySStrong, color: c.brand, textDecorationLine: 'underline' },
+  link: { ...t.bodySStrong, color: c.brandText, textDecorationLine: 'underline' },
   // Green band behind the card preview, edge to edge (Figma 10 Success).
   welcomeBand: {
     marginHorizontal: -space[24],

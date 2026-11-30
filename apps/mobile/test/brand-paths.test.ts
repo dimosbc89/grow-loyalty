@@ -6,6 +6,9 @@ import wordmarkSvg from '../../../assets/brand/overoll-wordmark.svg?raw';
 import koalaLockupSvg from '../../../assets/brand/koala/koala-lockup-green.svg?raw';
 import koalaMarkSvg from '../../../assets/brand/koala/koala-mark-green.svg?raw';
 import * as koalaShapes from '../src/brand/koalaPaths';
+import yiayiaMarkSvg from '../../../assets/brand/yiayia/yiayia-mark.svg?raw';
+import yiayiaWordmarkSvg from '../../../assets/brand/yiayia/yiayia-wordmark.svg?raw';
+import * as yiayiaShapes from '../src/brand/yiayiaPaths';
 import * as shapes from '../src/brand/overollPaths';
 
 function svg(text: string) {
@@ -44,5 +47,17 @@ describe('Koala logo shapes', () => {
     expect(koalaShapes.wordmark.width).toBe(fromFile.width);
     expect(koalaShapes.wordmark.height).toBe(fromFile.height);
     expect(koalaShapes.wordmark.paths).toEqual(fromFile.paths);
+  });
+});
+
+describe('Yiayia logo shapes', () => {
+  it.each([
+    ['mark', yiayiaMarkSvg],
+    ['wordmark', yiayiaWordmarkSvg],
+  ] as const)('the %s matches its file in assets/brand/yiayia', (name, text) => {
+    const fromFile = svg(text);
+    const shape = yiayiaShapes[name];
+    expect([shape.x, shape.y, shape.width, shape.height]).toEqual([fromFile.x, fromFile.y, fromFile.width, fromFile.height]);
+    expect(shape.paths).toEqual(fromFile.paths);
   });
 });

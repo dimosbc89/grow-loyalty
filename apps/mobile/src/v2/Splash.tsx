@@ -7,7 +7,8 @@ import { useI18n } from '../i18n/I18nProvider';
 import { useSession } from '../lib/session';
 import { splashDecos, splashFrame, splashLayout, splashMark } from './splashLayout';
 import { c, isV2, t } from './theme';
-import { Illo, LogoMark, Sticker } from './ui';
+import { decorArt } from './art';
+import { Illo, LogoMark, Sticker, Wordmark } from './ui';
 
 /** On screen at least this long (the opening takes ~0.7 s), at most this long even if the card is still loading. */
 const MIN_MS = 1600;
@@ -87,7 +88,7 @@ function SplashOverlay() {
       accessibilityRole="image"
       accessibilityLabel={brand.programName}
     >
-      <StatusBar style="light" />
+      <StatusBar style={isDark(c.onBrandSoft) ? 'dark' : 'light'} />
       {size.width > 0 && size.height > 0 ? (
         <View
           style={[styles.frame, { left: layout.left, top: layout.top, transform: [{ scale: layout.scale }] }]}
@@ -99,14 +100,20 @@ function SplashOverlay() {
               key={d.name}
               style={{ position: 'absolute', left: d.left, top: d.top, opacity: appear, transform: [{ rotate: `${d.rotate}deg` }, { scale: pop }] }}
             >
-              <Illo name={d.name} size={d.size} />
+              <Illo name={'role' in d ? decorArt(d.role) : d.name} size={d.size} />
             </Animated.View>
           ))}
           <View style={styles.brand}>
             <Animated.View style={{ transform: [{ translateY: markTranslateY }, { scale: markScale }] }}>
-              <LogoMark height={splashMark.height} color={c.onBrandSoft} />
+              <LogoMark height={splashMark.height} color={brand.v2?.lockup?.markOnBrand ?? c.onBrandSoft} />
             </Animated.View>
-            <Animated.Text style={[t.displayL, styles.wordmark, { opacity: appear }]}>{brand.logo.wordmarkText}</Animated.Text>
+            {brand.v2?.lockup && brand.logo.wordmark ? (
+              <Animated.View style={[styles.wordmarkShape, { opacity: appear }]}>
+                <Wordmark height={48} onDark />
+              </Animated.View>
+            ) : (
+              <Animated.Text style={[t.displayL, styles.wordmark, { opacity: appear }]}>{brand.logo.wordmarkText}</Animated.Text>
+            )}
             {/* Figma: 20 below the wordmark to the sticker instance, whose own padding is 8 (ours is 6). */}
             <Animated.View style={{ marginTop: 22, opacity: appear, transform: [{ scale: pop }] }}>
               <Sticker label={tr('v2.splash.sticker')} color="sun" rotate={6} style={styles.sticker} />
@@ -119,11 +126,18 @@ function SplashOverlay() {
   );
 }
 
+/** Dark text on the brand colour (Yiayia's pink) wants dark status-bar icons. */
+function isDark(hex: string): boolean {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  return 0.299 * r! + 0.587 * g! + 0.114 * b! < 128;
+}
+
 const styles = StyleSheet.create({
   root: { backgroundColor: c.brand, zIndex: 100, elevation: 100 },
   frame: { position: 'absolute', width: splashFrame.width, height: splashFrame.height },
   brand: { position: 'absolute', left: 0, right: 0, top: splashMark.top, alignItems: 'center' },
   wordmark: { marginTop: 10, color: c.onBrandSoft },
+  wordmarkShape: { marginTop: 12 },
   sticker: { alignSelf: 'center' },
   tagline: { position: 'absolute', left: 16, right: 16, top: 766, textAlign: 'center', color: c.onBrandSoft },
 });

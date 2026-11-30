@@ -76,7 +76,7 @@ export function HistoryScreen({ bundle }: { bundle: MemberBundle }) {
                     <Text style={t.bodyMStrong}>{heading}</Text>
                     <Text style={t.bodyS}>{[when, receipt].filter(Boolean).join(' · ')}</Text>
                   </View>
-                  <Text style={[t.title, { color: spend ? c.ink : c.brand }]}>{signed}</Text>
+                  <Text style={[t.title, { color: spend ? c.ink : c.brandText }]}>{signed}</Text>
                 </View>
               );
             })}

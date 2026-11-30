@@ -18,13 +18,15 @@ export const nativeSplashMarkWidth = 160;
 
 /** Decorations of 01 Splash: box and tilt in frame units (Figma inner box of each illustration). */
 export const splashDecos = [
-  { name: 'eucalyptus-light', left: 4.67, top: 71.28, size: 150, rotate: -25 },
+  { name: 'eucalyptus-light', role: 'sprigOnBrand', left: 4.67, top: 71.28, size: 150, rotate: -25 },
   { name: 'confetti', left: 168, top: 112, size: 96, rotate: 0 },
   { name: 'sparkle', left: 304.44, top: 134.72, size: 56, rotate: -10 },
   { name: 'squiggle', left: 40, top: 520, size: 90, rotate: 0 },
-  { name: 'takeaway-cup', left: 258.67, top: 569.51, size: 120, rotate: 10 },
-  { name: 'croissant', left: 2.36, top: 603.89, size: 110, rotate: -15 },
+  { name: 'takeaway-cup', role: 'hero', left: 258.67, top: 569.51, size: 120, rotate: 10 },
+  { name: 'croissant', role: 'treat', left: 2.36, top: 603.89, size: 110, rotate: -15 },
 ] as const;
+// `name` is Koala's illustration (Figma); a decoration with a `role` draws the brand's own
+// (BrandV2.art.decor, src/v2/art.ts decorArt) in the same box.
 
 export interface SplashLayout {
   /** Scale of the 390 × 844 frame on this screen. */

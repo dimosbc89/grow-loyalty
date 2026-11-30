@@ -1,7 +1,8 @@
 /* Palettes of brands other than Overoll, whose palette is the default (globals.css and
    console/console.module.css). <html data-brand> comes from src/lib/brand.ts; the till's
    root carries data-console. Same variable names, so every page and control follows.
-   Contrast (Koala): ink on sun 11:1, cream on deep green 10:1, green on cream 5.8:1. */
+   Contrast (Koala): ink on sun 11:1, cream on deep green 10:1, green on cream 5.8:1.
+   Contrast (Yiayia): ink on coral 7.6:1, coral on ink 7.6:1, white on rose 6.6:1, rose on cream 6:1. */
 html[data-brand='koala'] {
   --pink: #ffc93c;
   --pink-light: #ffe7a3;
@@ -27,4 +28,31 @@ html[data-brand='koala'] [data-console] {
   --tint: #e3f4ea;
   --shadow-card: 4px 4px 0 #18261f;
   --focus-ring: 0 0 0 2px #f8f1de, 0 0 0 4px #026852;
+}
+
+html[data-brand='yiayia'] {
+  --pink: #f69893;
+  --pink-light: #f9cec2;
+  --cream: #fff3ea;
+  --butter: #f1dccf;
+  --white: #fffaf6;
+  --cocoa: #231f20;
+  --ink: #231f20;
+  --mauve: #a8323c;
+  --green: #a9d6b5;
+}
+
+html[data-brand='yiayia'] [data-console] {
+  --pink: #f69893;
+  --plum: #a8323c;
+  --plum-deep: #8e2832;
+  --plum-deeper: #741f28;
+  --cream: #fff3ea;
+  --white: #ffffff;
+  --line: #f1dccf;
+  --ink: #231f20;
+  --ink-muted: #6b5a57;
+  --tint: #fde4dc;
+  --shadow-card: 4px 4px 0 #231f20;
+  --focus-ring: 0 0 0 2px #fff3ea, 0 0 0 4px #a8323c;
 }

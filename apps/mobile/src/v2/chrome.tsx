@@ -53,7 +53,7 @@ export function AppScreen({
         style={styles.screen}
         contentContainerStyle={styles.scroll}
         keyboardShouldPersistTaps="handled"
-        refreshControl={pull ? <RefreshControl refreshing={refreshing} onRefresh={pull} tintColor={c.brand} colors={[c.brand]} /> : undefined}
+        refreshControl={pull ? <RefreshControl refreshing={refreshing} onRefresh={pull} tintColor={c.brandText} colors={[c.brandText]} /> : undefined}
       >
         <View style={[styles.column, { gap }, contentStyle]}>{children}</View>
       </ScrollView>
@@ -115,7 +115,7 @@ export function BottomNav({ state, navigateToTab }: TabBarProps) {
               <View style={[styles.navPill, active && styles.navPillActive]}>
                 <Icon name={tab.icon} size={24} color={active ? c.onBrand : c.ink} />
               </View>
-              <Text numberOfLines={1} style={[t.nav, active && { ...t.nav, fontWeight: '800', color: c.brand }]}>
+              <Text numberOfLines={1} style={[t.nav, active && { ...t.nav, fontWeight: '800', color: c.brandText }]}>
                 {label}
               </Text>
             </Pressable>
@@ -182,7 +182,7 @@ export function FlowScreen({
             {step ? <Steps {...step} /> : null}
             {onSkip ? (
               <Pressable accessibilityRole="button" onPress={onSkip} style={styles.skip} hitSlop={6}>
-                <Text style={[t.bodyMStrong, { color: c.brand, textDecorationLine: 'underline' }]}>{tr('v2.skip')}</Text>
+                <Text style={[t.bodyMStrong, { color: c.brandText, textDecorationLine: 'underline' }]}>{tr('v2.skip')}</Text>
               </Pressable>
             ) : null}
           </View>

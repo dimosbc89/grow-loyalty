@@ -3,6 +3,7 @@
 Loyalty platform built by GROW Agency, one codebase for several brands:
 - **Overoll Croissanterie** (`overoll`, 11–20 stores, Greece + Cyprus): every store live in the week of 4 January 2027, on web app + Apple/Google Wallet. Native apps follow.
 - **Koala Coffee** (`koala`, 2 stores, Athens south): building for launch since 11 Nov 2026; see `docs/koala/`.
+- **Yiayia Meatballs** (`yiayia`, 1 store, Σταδίου 61 Athens): same setup as Koala, from 30 Nov 2026; see `docs/yiayia/`.
 
 Team of two: Dimos (product owner, client contact, accounts, device testing) and Claude (spec, code, tests, docs).
 
@@ -26,7 +27,7 @@ https://claude.ai/artifact/WaTPFf7zJmC1hqVqioeEDC
 | `supabase/seed` | `<brand>.sql`, generated: a brand's stores and rewards, applied once to its new project by CI |
 | `data` | Source data per brand: `data/<brand>/` brand, stores, menu (delivery-app prices), reward catalog. `data/copy` is shared |
 | `scripts` | `generate-seed.ts`: builds `supabase/seed/<brand>.sql` from `data/` with reward costs from `packages/core` |
-| `assets/brand` | Logos: Overoll at the top level (colours and fonts in `docs/brand.md`), Koala in `assets/brand/koala/` |
+| `assets/brand` | Logos: Overoll at the top level (colours and fonts in `docs/brand.md`), Koala in `assets/brand/koala/`, Yiayia in `assets/brand/yiayia/` |
 | `docs` | Spec, roadmap, brand, menu and rewards |
 
 ## Rules of the codebase

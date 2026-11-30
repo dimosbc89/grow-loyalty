@@ -1,0 +1,8 @@
+{
+  "$comment": "Wallet pass colours (Apple storeCard and Google). Images: data/yiayia/wallet/ (Apple), apps/mobile/public-brands/yiayia/wallet/logo.png (Google program logo, served by the web app). Tier names come from the app's brand copy.",
+  "colors": {
+    "background": "#f69893",
+    "foreground": "#231f20",
+    "label": "#231f20"
+  }
+}
