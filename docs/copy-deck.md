@@ -388,6 +388,7 @@ Title = `{programName}`; the text below is the body (≤ 100 characters). Counts
 | `push.redemptionExpired` | Code expired, points returned | Ο κωδικός δώρου έληξε, αλλά μην ανησυχείς: οι {points} πόντοι γύρισαν στην κάρτα σου. | Your reward code expired, but don't worry: your {points} points are back on your card. | 79 / 80 |
 | `push.giftCodeExpired` | Gift code expired, gift returned | Ο κωδικός δώρου έληξε, αλλά μην ανησυχείς: το {reward} είναι ξανά στα Δώρα σου. | Your code expired, but don't worry: the {reward} is back in your Rewards. | 98 / 96 |
 | `push.giftCodeLapsed` | Gift code expired, and the gift itself has expired | Ο κωδικός για το {reward} έληξε, και το δώρο έχει πια λήξει. | The code for the {reward} expired, and the gift has now expired too. | 79 / 91 |
+| `push.gamePrize` | Prize place in the mini game when the leaderboard resets (30 Nov 2026, to approve) | Μπράβο! Θέση {rank} στο παιχνίδι: κέρδισες {reward}, κερασμένο στα Δώρα σου. | Well played! Number {rank} in the game: {reward} is on us, in your Rewards. | – |
 
 Sent from 13 Nov 2026 (push v0.9; texts in `data/copy/push.*.json`). Changed for brand-neutral use, to approve: `push.welcomeReady` names the brand's gift instead of the butter croissant; tier lines take the brand's tier name `{tier}` and today's numbers from the config (`{morePct}`, `{fewerPct}`); expiry lines take `{days}` and `{months}` from the config (the first reminder uses `push.expiry30`, the last `push.expiry7`); `push.giftCodeExpired` and `push.giftCodeLapsed` are new (a gift code, which returns no points). HQ's own messages (offers, news) are written in the back office: title and text by HQ, sent only to members who said yes to offers by notification.
 
@@ -972,6 +973,25 @@ Texts of the v2 screens (`apps/mobile/src/v2`), first used by Koala Club from 13
 | `v2.signin.join` | Δεν είσαι μέλος; Γίνε τώρα | Not a member? Join now |
 | `v2.code.body` | Γράψε εδώ τους 6 αριθμούς που σου ήρθαν. | Type the 6 digits we sent you. |
 | `v2.details.age` | Είμαι {age}+ (απαραίτητο για να γίνεις μέλος) | I'm {age} or older (needed to join) |
+| `tabs.game` | Παιχνίδι | Game |
+| `v2.game.title` | Παιχνίδι | Game |
+| `v2.game.intro` | Παίξε, κάνε ρεκόρ και ανέβα στην κατάταξη. | Play, set a record and climb the leaderboard. |
+| `v2.game.prize` | Όταν μηδενίζει η κατάταξη, τα μέλη στις {ranks} πρώτες θέσεις κερδίζουν κερασμένο: {reward}. | When the leaderboard resets, members in the top {ranks} win {reward}, on us. |
+| `v2.game.play` | Παίξε | Play |
+| `v2.game.best` | Το ρεκόρ σου: {score} | Your best: {score} |
+| `v2.game.noBest` | Δεν έχεις σκορ ακόμα σε αυτόν τον γύρο. | No score yet this round. |
+| `v2.game.resetsOn` | Μηδενίζει στις {date} | Resets on {date} |
+| `v2.game.leaderboard` | Κατάταξη | Leaderboard |
+| `v2.game.you` | Εσύ | You |
+| `v2.game.empty` | Η πρώτη θέση είναι ελεύθερη! | First place is up for grabs! |
+| `v2.game.offline` | Η κατάταξη δεν φορτώνει τώρα. Μπορείς να παίξεις κανονικά. | The leaderboard won't load right now. You can still play. |
+| `v2.game.left` | Παιχνίδια για σήμερα: {count} | Games left today: {count} |
+| `v2.game.close` | Κλείσιμο παιχνιδιού | Close the game |
+| `v2.game.shared` | Κοινή κατάταξη με το site. Εμφανίζεσαι με το μικρό σου όνομα. | Shared with the website's leaderboard. You appear under your first name. |
+| `v2.game.gift.title` | Δώρο παιχνιδιού | Game prize |
+| `v2.game.gift.body` | Θέση {rank} στο παιχνίδι · ισχύει έως {date} | Number {rank} in the game · valid until {date} |
+| `v2.game.gift.ready` | Κέρδισες στο παιχνίδι! | You won in the game! |
+| `v2.game.gift.badge` | Δώρο παιχνιδιού | Game prize |
 
 Koala Club overrides:
 
@@ -985,6 +1005,12 @@ Koala Club overrides:
 - `v2.how.2`: «Παίρνεις {points} πόντους για κάθε 1 €, και στα δύο Koala.» / “You get {points} points for every €1, at both Koalas.”
 - `v2.join.storeBody`: «Γίνε μέλος σε ένα λεπτό, μάζευε πόντους και κερνιέσαι καφέ και bakes.» / “Join in a minute, collect points and treat yourself to coffee and bakes.”
 - `v2.splash.tagline`: «#freshcupsandbakes από το 1993» / “#freshcupsandbakes since 1993” (opening screen, as in the Figma 01 Splash)
+
+Mini game tab (30 Nov 2026, to approve): the `tabs.game` and `v2.game.*` rows above show only for brands with a game (Yiayia Meatballs first).
+
+Yiayia Meatballs overrides (game):
+
+- `v2.game.intro`: «Πιάσε όσα κεφτεδάκια πετάει το τηγάνι της Υιάγια, πρόσεξε τη ζακέτα, και ανέβα στην κατάταξη.» / “Catch the meatballs flying from Yiayia's pan, mind the cardigan, and climb the leaderboard.”
 
 ## Questions for Dimos
 

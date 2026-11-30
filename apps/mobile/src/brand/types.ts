@@ -215,6 +215,12 @@ export interface BrandDefinition {
    * "coming soon" buttons. The web app always shows both.
    */
   walletInApp?: { apple?: boolean; google?: boolean };
+  /**
+   * The brand site's mini game, played in the app's Game tab (v2 only): the path of the
+   * app copy of the game on the club site (apps/mobile/public-brands/<brand>/…), opened with
+   * `?app=1`. The server side needs brands.config.game.siteUrl (data/<brand>/game.json).
+   */
+  game?: { path: string };
   colors: BrandColors;
   shape: BrandShapeStyle;
   fonts: BrandFonts;

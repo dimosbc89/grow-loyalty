@@ -50,6 +50,8 @@ export const yiayia: BrandDefinition = {
   },
   logo: { mark, wordmark, wordmarkText: 'Υιάγια', widthScale: 1.6 },
   giftIcon: 'cup',
+  // Meatball Catcher, the site's game (yiayiameatballs.gr/game): app copy in public-brands/yiayia.
+  game: { path: '/meatball-catcher/' },
   // Legal entity: Yiayia's site gives the trade mark and address only; Dimos asks Yiayia (docs/yiayia/README.md).
   legal: { tradeName: 'Υιάγια — Home of Meatballs', company: null, address: null },
   v2: {

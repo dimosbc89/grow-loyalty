@@ -1,7 +1,7 @@
 import type postgres from 'postgres';
 import type { Tx } from '../result.js';
 
-export type PushKind = 'earn' | 'code_expired' | 'points_expiring' | 'message';
+export type PushKind = 'earn' | 'code_expired' | 'points_expiring' | 'message' | 'game_prize';
 
 export interface PushEvent {
   brandId: string;

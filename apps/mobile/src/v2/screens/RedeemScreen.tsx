@@ -12,8 +12,9 @@ import { getSupabase } from '../../lib/supabase';
 import { useNow } from '../../lib/useNow';
 import { qr } from '../../theme/tokens';
 import { giftArt, rewardArt } from '../art';
+import { giftLook } from '../gifts';
 import { AppScreen } from '../chrome';
-import { space, t } from '../theme';
+import { space, sparkles, t } from '../theme';
 import { Button, ErrorText, Illo, Progress, QrFrame, Sheet, Sticker } from '../ui';
 
 type Outcome = 'used' | 'cancelled' | 'expired';
@@ -82,7 +83,9 @@ export function RedeemScreen({ bundle }: { bundle: MemberBundle }) {
 
   const isGift = !!shown.gift_id;
   const reward = bundle.rewards.find((r) => r.id === shown.reward_id);
-  const name = isGift ? tr('rewards.welcome.title') : reward ? (locale === 'el' ? reward.name_el : reward.name_en) : '';
+  const gift = isGift ? bundle.gifts?.find((g) => g.id === shown.gift_id) : undefined;
+  const look = gift ? giftLook(gift, bundle.rewards, tr, locale) : null;
+  const name = isGift ? (look?.title ?? tr('rewards.welcome.title')) : reward ? (locale === 'el' ? reward.name_el : reward.name_en) : '';
   const points = formatPoints(shown.points_spent, locale);
   const span = Math.round((Date.parse(shown.expires_at) - Date.parse(shown.created_at)) / 1000);
   const total = span > 0 ? span : config.redemptionValidMinutes * 60;
@@ -110,7 +113,7 @@ export function RedeemScreen({ bundle }: { bundle: MemberBundle }) {
     return (
       <AppScreen title={tr('redeem.code.title')} onBack={back} gap={space[16]}>
         <View style={styles.outcome} accessibilityLiveRegion="polite">
-          <Illo name={outcome === 'used' ? 'confetti' : isGift ? giftArt() : rewardArt(reward ?? {})} size={120} />
+          <Illo name={outcome === 'used' && sparkles ? 'confetti' : isGift ? (look?.art ?? giftArt()) : rewardArt(reward ?? {})} size={120} />
           <Text accessibilityRole="header" style={[t.displayM, styles.center]}>
             {name}
           </Text>
@@ -123,7 +126,7 @@ export function RedeemScreen({ bundle }: { bundle: MemberBundle }) {
 
   return (
     <AppScreen title={tr('redeem.code.title')} onBack={back} gap={space[16]} contentStyle={styles.centerItems}>
-      {isGift ? <Sticker label={`${tr('rewards.welcome.badge')}!`} color="coral" rotate={-4} style={styles.centerSelf} /> : null}
+      {isGift ? <Sticker label={`${look?.badge ?? tr('rewards.welcome.badge')}!`} color="coral" rotate={-4} style={styles.centerSelf} /> : null}
       <Text accessibilityRole="header" style={[t.displayM, styles.center, styles.full]}>
         {name}
       </Text>

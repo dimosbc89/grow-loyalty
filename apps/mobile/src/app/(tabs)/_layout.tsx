@@ -67,6 +67,8 @@ export default function TabsLayout() {
         options={{ title: t('redeem.code.title'), ...noButton, ...(isV2 ? {} : { tabBarStyle: { display: 'none' } }) }}
       />
       <Tabs.Screen name="history" options={{ title: t('history.title'), ...noButton }} />
+      {/* Παιχνίδι: the v2 bar shows it for brands with a game (v2/chrome.tsx); no classic button. */}
+      <Tabs.Screen name="game" options={{ title: t('v2.game.title'), ...noButton }} />
     </Tabs>
   );
 }

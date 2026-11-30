@@ -48,6 +48,32 @@ export interface ProgramConfig {
      */
     rewardId?: string;
   };
+  /**
+   * The brand's mini game (Yiayia's Meatball Catcher): members play in the app, their scores
+   * join the leaderboard of the brand's own site, and the members at the top when the
+   * leaderboard resets get a gift. Off without `siteUrl`.
+   */
+  game: {
+    /** Site whose leaderboard the scores join (`/api/score`, `/api/leaderboard`); absent = no game. */
+    siteUrl?: string;
+    /** Leaderboard period in days, counted from 1970-01-01 UTC (the site resets every 15 days). */
+    periodDays: number;
+    /** The members in the first this-many places when a period ends get the prize gift. */
+    prizeRanks: number;
+    /** The reward given as the prize (`rewards.id`); absent = no prizes. */
+    prizeRewardId?: string;
+    /** The prize gift expires this many days after it is given. */
+    prizeValidDays: number;
+    /** A score above maxPointsPerSecond × seconds played + scoreAllowance is refused (not possible in the game). */
+    maxPointsPerSecond: number;
+    scoreAllowance: number;
+    /** Games shorter than this are not counted. */
+    minSeconds: number;
+    /** A game left open longer than this is not counted. */
+    maxMinutes: number;
+    /** Games one member can start per calendar day. */
+    maxGamesPerDay: number;
+  };
   /** Youngest age allowed to join (GDPR digital consent age in Greece). */
   minimumAge: number;
   /** Push notifications (service messages; offers need the member's consent). */
@@ -104,6 +130,16 @@ export const defaultConfig: ProgramConfig = {
   redemptionValidMinutes: 15,
   welcome: {
     validDays: 30,
+  },
+  game: {
+    periodDays: 15,
+    prizeRanks: 3,
+    prizeValidDays: 30,
+    maxPointsPerSecond: 150,
+    scoreAllowance: 500,
+    minSeconds: 5,
+    maxMinutes: 30,
+    maxGamesPerDay: 40,
   },
   minimumAge: 15,
   notifications: {

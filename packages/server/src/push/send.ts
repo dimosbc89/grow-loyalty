@@ -59,7 +59,7 @@ interface OutboxRow {
   id: string;
   brand_id: string;
   member_id: string;
-  kind: 'earn' | 'code_expired' | 'points_expiring' | 'message';
+  kind: 'earn' | 'code_expired' | 'points_expiring' | 'message' | 'game_prize';
   ref: string;
   payload: Record<string, unknown>;
   campaign_id: string | null;
@@ -323,6 +323,14 @@ async function renderRow(sql: Db, row: OutboxRow, brand: BrandInfo, now: Date): 
         { points: points(balance), days, months: brand.config.expiryMonths },
         'card',
       );
+    }
+    case 'game_prize': {
+      // A prize of the mini game (game/prizes job): skipped if the gift is gone or used.
+      const [gift] = await sql<{ reward_id: string; status: string }[]>`
+        select reward_id, status from public.member_gifts where id = ${str(p.giftId)}
+      `;
+      if (!gift || gift.status !== 'available') return { outcome: 'skipped' };
+      return say('push.gamePrize', { rank: num(p.rank), reward: await rewardName(gift.reward_id) }, 'rewards');
     }
     case 'message': {
       if (!member.consent_push) return { outcome: 'skipped' }; // said no to offers since

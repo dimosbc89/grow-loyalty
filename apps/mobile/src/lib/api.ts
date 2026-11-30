@@ -85,7 +85,11 @@ export type ApiRoute =
   | 'wallet/google/link'
   | 'auth/review-sign-in'
   | 'push/register'
-  | 'push/unregister';
+  | 'push/unregister'
+  | 'game/start'
+  | 'game/finish'
+  | 'game/leaderboard'
+  | 'game/history';
 
 /** Routes called before signing in (no access token). */
 const PUBLIC_ROUTES: ReadonlySet<ApiRoute> = new Set<ApiRoute>(['auth/review-sign-in']);

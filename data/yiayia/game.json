@@ -1,0 +1,5 @@
+{
+  "$comment": "The brand site's mini game (Meatball Catcher, yiayiameatballs.gr/game), played in the app with the site's shared leaderboard (docs/program-spec.md §3 Mini game prize). site_url: the site whose /api/score and /api/leaderboard the scores join. prize_reward: the reward the members in the prize places get when the leaderboard resets (a proposal, Dimos approves). Goes into brands.config.game (generate-seed).",
+  "site_url": "https://yiayiameatballs.gr",
+  "prize_reward": "dessert"
+}

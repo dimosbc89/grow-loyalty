@@ -7,7 +7,7 @@ import { useI18n } from '../../i18n/I18nProvider';
 import { pluralKey } from '../../i18n/messages';
 import type { MemberBundle } from '../../lib/data';
 import { formatCountdown, formatDayMonth, formatPoints, groupCode, remainingMs } from '../../lib/format';
-import { nextRewardView, nextTierView, pointsValidUntil, rewardViews, welcomeBanner, redeemableGift } from '../../lib/memberView';
+import { gamePrizes, nextRewardView, nextTierView, pointsValidUntil, rewardViews, welcomeBanner, redeemableGift } from '../../lib/memberView';
 import { type WalletKind, walletButtons } from '../../lib/platformFeatures';
 import { useRotatingToken } from '../../lib/qrTicker';
 import { useRefreshOnFocus, useSession } from '../../lib/session';
@@ -16,6 +16,7 @@ import { useNow } from '../../lib/useNow';
 import { qr } from '../../theme/tokens';
 import { giftArt, rewardArt } from '../art';
 import { AppScreen } from '../chrome';
+import { giftLook } from '../gifts';
 import { c, pressedStyle, radius, raised, space, t } from '../theme';
 import { GiftBanner, Icon, Progress, QrFrame, Thumb, TierSticker, WalletButton } from '../ui';
 
@@ -41,7 +42,16 @@ export function CardScreen({ bundle, offline }: { bundle: MemberBundle; offline:
   const validUntil = pointsValidUntil(member.last_purchase_at ?? balance.last_earn_at, balance.balance, config);
   const activeLeft = activeRedemption ? remainingMs(activeRedemption.expires_at, now) : 0;
   const activeReward = activeRedemption?.reward_id ? rewards.find((r) => r.id === activeRedemption.reward_id) : undefined;
-  const activeName = activeRedemption?.gift_id ? tr('rewards.welcome.title') : activeReward ? (locale === 'el' ? activeReward.name_el : activeReward.name_en) : '';
+  const activeGift = activeRedemption?.gift_id ? gifts?.find((g) => g.id === activeRedemption.gift_id) : undefined;
+  const activeLook = activeGift ? giftLook(activeGift, rewards, tr, locale) : null;
+  const activeName = activeRedemption?.gift_id
+    ? (activeLook?.title ?? tr('rewards.welcome.title'))
+    : activeReward
+      ? locale === 'el'
+        ? activeReward.name_el
+        : activeReward.name_en
+      : '';
+  const prizes = gamePrizes(gifts, activeRedemption, now);
 
   return (
     <AppScreen title={tr('tabs.card')} onRefresh={refresh}>
@@ -54,7 +64,7 @@ export function CardScreen({ bundle, offline }: { bundle: MemberBundle; offline:
           onPress={() => router.push('/redeem')}
           style={({ pressed }) => [styles.pending, pressed && pressedStyle()]}
         >
-          <Thumb name={activeRedemption.gift_id ? giftArt() : rewardArt(activeReward ?? {})} />
+          <Thumb name={activeRedemption.gift_id ? (activeLook?.art ?? giftArt()) : rewardArt(activeReward ?? {})} />
           <View style={styles.flex}>
             <Text style={t.title}>{activeName}</Text>
             <Text style={t.bodySStrong}>{tr('v2.card.active', { time: formatCountdown(activeLeft) })}</Text>
@@ -71,6 +81,10 @@ export function CardScreen({ bundle, offline }: { bundle: MemberBundle; offline:
           body={tr('v2.gift.ready.body', { date: formatDayMonth(gift.expires_at, locale) })}
           onPress={() => router.push('/rewards')}
         />
+      ) : null}
+
+      {prizes[0] ? (
+        <GiftBanner title={tr('v2.game.gift.ready')} body={giftLook(prizes[0], rewards, tr, locale).line} onPress={() => router.push('/rewards')} />
       ) : null}
 
       <View style={styles.balance}>

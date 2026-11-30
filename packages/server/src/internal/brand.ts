@@ -1,5 +1,5 @@
 import { type ProgramConfig, resolveConfig } from '@grow-loyalty/core';
-import type { Tx } from '../result.js';
+import type { Db, Tx } from '../result.js';
 
 export interface Brand {
   id: string;
@@ -27,7 +27,7 @@ const toBrand = (row: BrandRow): Brand => ({
   config: resolveConfig(row.config),
 });
 
-export async function loadBrand(tx: Tx, brandId: string): Promise<Brand> {
+export async function loadBrand(tx: Tx | Db, brandId: string): Promise<Brand> {
   const [row] = await tx<BrandRow[]>`
     select id, slug, time_zone, default_locale, config from public.brands where id = ${brandId}
   `;

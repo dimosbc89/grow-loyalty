@@ -543,6 +543,40 @@ set role anon;
 select tst.refused($$select * from public.push_campaigns$$, 'anonymous cannot read HQ messages');
 reset role;
 
+-- Mini game (30 Nov 2026): games and leaderboard copies are server-only; game gifts are
+-- once per member and period, with the place won.
+insert into public.game_sessions (brand_id, member_id, started_at, finished_at, score, period, status, leaderboard_name)
+  values ('10000000-0000-0000-0000-000000000001', '40000000-0000-0000-0000-000000000001', now() - interval '2 minutes', now(), 420, 1385, 'counted', 'Μαρία');
+select tst.refused($$insert into public.game_sessions (brand_id, member_id, started_at)
+  values ('10000000-0000-0000-0000-000000000001', '40000000-0000-0000-0000-000000000003', now())$$,
+  'a game cannot belong to a member of another brand', '23503');
+select tst.refused($$insert into public.game_sessions (brand_id, member_id, started_at, status)
+  values ('10000000-0000-0000-0000-000000000001', '40000000-0000-0000-0000-000000000001', now(), 'counted')$$,
+  'a counted game has its finish, score and period', '23514');
+insert into public.game_leaderboards (brand_id, period, top, taken_at)
+  values ('10000000-0000-0000-0000-000000000001', 1385, '[{"name":"Μαρία","score":420}]', now());
+insert into public.member_gifts (brand_id, member_id, kind, reward_id, unlocked_at, expires_at, game_period, game_rank)
+  values ('10000000-0000-0000-0000-000000000001', '40000000-0000-0000-0000-000000000001', 'game', '50000000-0000-0000-0000-0000000000c1', now(), now() + interval '30 days', 1385, 1);
+select tst.refused($$insert into public.member_gifts (brand_id, member_id, kind, reward_id, unlocked_at, expires_at, game_period, game_rank)
+  values ('10000000-0000-0000-0000-000000000001', '40000000-0000-0000-0000-000000000001', 'game', '50000000-0000-0000-0000-0000000000c1', now(), now() + interval '30 days', 1385, 2)$$,
+  'one game gift per member and period', '23505');
+select tst.refused($$insert into public.member_gifts (brand_id, member_id, kind, reward_id, unlocked_at, expires_at)
+  values ('10000000-0000-0000-0000-000000000001', '40000000-0000-0000-0000-000000000002', 'game', '50000000-0000-0000-0000-0000000000c1', now(), now() + interval '30 days')$$,
+  'a game gift names its period and place', '23514');
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000a1', false);
+set role authenticated;
+select tst.refused($$select * from public.game_sessions$$, 'a member cannot read games directly (API only)');
+select tst.refused($$insert into public.game_sessions (brand_id, member_id, started_at)
+  values ('10000000-0000-0000-0000-000000000001', '40000000-0000-0000-0000-000000000001', now() - interval '1 hour')$$,
+  'a member starts games only through the API');
+select tst.refused($$select * from public.game_leaderboards$$, 'a member cannot read leaderboard copies');
+select tst.eq((select count(*) from public.member_gifts where kind = 'game'), 1, 'a member reads their own game gift');
+reset role;
+select set_config('request.jwt.claim.sub', '', false);
+set role anon;
+select tst.refused($$select * from public.game_sessions$$, 'anonymous cannot read games');
+reset role;
+
 select tst.eq((select count(*) from pg_class c join pg_namespace n on n.oid = c.relnamespace
                where n.nspname in ('public', 'private') and c.relkind = 'r' and not c.relrowsecurity), 0,
               'every table in public and private has row-level security on');

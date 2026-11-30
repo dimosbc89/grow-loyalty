@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { brand } from '../brand';
 import { PageHead } from '../components/PageHead';
 import { useI18n } from '../i18n/I18nProvider';
 import type { MessageKey } from '../i18n/messages';
@@ -76,6 +77,8 @@ export function TitleRow({ title, sticker }: { title: string; sticker?: ReactNod
 const tabs: { name: string; label: MessageKey; icon: V2IconName }[] = [
   { name: 'index', label: 'tabs.card', icon: 'card' },
   { name: 'rewards', label: 'tabs.rewards', icon: 'gift' },
+  // The brand site's game (brand.game): a fifth tab only for the brands that have one.
+  ...(brand.game ? [{ name: 'game', label: 'tabs.game' as MessageKey, icon: 'game' as V2IconName }] : []),
   { name: 'stores', label: 'tabs.stores', icon: 'pin' },
   { name: 'profile', label: 'tabs.profile', icon: 'user' },
 ];

@@ -152,4 +152,6 @@ Legend: **D** = Dimos · **C** = Claude · ☐ open · ☑ done
 - ☐ C + D: Resend domain and `RESEND_API_KEY_YIAYIA`
 - ☐ C + D: native: EAS project, App Store Connect and Play records, Firebase, Wallet certificates, `REVIEW_SIGN_IN_CODE_YIAYIA`
 - ☐ D: answers from Yiayia: legal entity, support email, catalog and copy approval, photography, authorization letter
+- ☑ C: mini game tab: the site's Meatball Catcher in the app, shared leaderboard with the site, prize for the first 3 places when it resets (30 Nov)
+- ☐ D: approve the game tab, its texts and the prize with Yiayia; native builds with the web view
 

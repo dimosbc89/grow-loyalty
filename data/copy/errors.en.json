@@ -49,5 +49,6 @@
   "unauthenticated": "You've been signed out. Sign in again to carry on.",
   "internal_error": "Something went wrong on our side. Try again in a moment.",
   "network_error": "No internet connection. Check your Wi-Fi or mobile data and try again.",
-  "unknown": "Something didn't work. Please try again."
+  "unknown": "Something didn't work. Please try again.",
+  "game_limit": "That's enough games for today! Come back tomorrow for a new record."
 }

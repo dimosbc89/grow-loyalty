@@ -78,6 +78,9 @@ export interface GiftRow {
   unlocked_at: string;
   expires_at: string;
   status: 'available' | 'redeemed' | 'expired';
+  /** Game prizes (kind 'game', 30 Nov 2026): the leaderboard period and the place won. */
+  game_period?: number | null;
+  game_rank?: number | null;
 }
 
 export interface RedemptionRow {
@@ -243,7 +246,8 @@ export async function fetchGifts(client: SupabaseClient, memberId: string): Prom
   try {
     const { data, error } = await client
       .from('member_gifts')
-      .select('id, kind, reward_id, unlocked_at, expires_at, status')
+      // `*`: game_period / game_rank exist from the mini game migration on (30 Nov 2026).
+      .select('*')
       .eq('member_id', memberId)
       .order('unlocked_at', { ascending: false });
     if (error) return null;
@@ -251,6 +255,13 @@ export async function fetchGifts(client: SupabaseClient, memberId: string): Prom
   } catch {
     return null;
   }
+}
+
+/** Every gift the member can redeem now (welcome first, then the soonest to expire). */
+export function availableGifts(gifts: GiftRow[] | null, now: Date): GiftRow[] {
+  return (gifts ?? [])
+    .filter((g) => g.status === 'available' && Date.parse(g.expires_at) > now.getTime())
+    .sort((a, b) => (a.kind === 'welcome' ? -1 : b.kind === 'welcome' ? 1 : Date.parse(a.expires_at) - Date.parse(b.expires_at)));
 }
 
 /** The welcome gift the member can redeem now, if any. */

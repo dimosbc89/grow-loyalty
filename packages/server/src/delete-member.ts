@@ -127,6 +127,8 @@ async function wipeMember(tx: Tx, member: { id: string; brand_id: string }, call
   // Push (v0.9): the phones stop getting messages, and nothing still waiting is sent.
   await tx`delete from public.push_devices where member_id = ${member.id}`;
   await tx`delete from public.push_outbox where member_id = ${member.id} and sent_at is null`;
+  // Mini game: the first name its games were sent under (the site's leaderboard resets within 15 days).
+  await tx`update public.game_sessions set leaderboard_name = null where member_id = ${member.id}`;
   // First names in stored results of the till (redemptions/use) and of join.
   await tx`
     update private.idempotency_keys set result = jsonb_set(result, '{memberFirstName}', '""')

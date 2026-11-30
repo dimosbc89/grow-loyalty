@@ -44,6 +44,16 @@ Value back on spend: 7 % (Εγγόνι), 11 % (Αγαπημένο), 15 % (Καμ
 
 Yiayia's own look, from its site and Instagram: [brand.md](brand.md). Cream and coral, Commissioner and Roboto Condensed (free stand-ins for Asty and DIN), flat cards with a thin coral line, ink-outlined pills, the site's own drawings, and on the opening screen the badge with the lace. The first version (30 Nov) reused Koala's look; Dimos asked for the brand's own the same day.
 
+## Mini game: Meatball Catcher (30 Nov 2026, to approve)
+
+The site's game (https://yiayiameatballs.gr/meatball-catcher/) as a fifth tab, «Παιχνίδι», with the site's own leaderboard:
+
+- The app shows a copy of the site's game (`apps/mobile/public-brands/yiayia/meatball-catcher/`, without the site's analytics) with a small bridge, active only with `?app=1`. The web app opens it in a frame, the native apps in a web view (`react-native-webview`, so the native apps need new builds).
+- Every game goes through the server: `game/start` notes the time, `game/finish` checks the score against the time played (`gameScoreProblem` in `packages/core`) and sends counted scores to the site's `/api/score` under the member's first name. Members see the same leaderboard as the site, with their own rows marked.
+- Prize: when the leaderboard resets (every 15 days, as on the site), members in the first 3 places get «Γλυκό της Υιάγια» as a gift for 30 days (`data/yiayia/game.json`, `game.*` in the brand config). A job every 5 minutes copies the leaderboard and gives the prizes, with a push. Site players can take places, not prizes.
+- If the site changes its game, the copy needs a refresh (the bridge hooks into the game's `reset` and `endGame`).
+- Cheating: the server refuses impossible scores, but a skilled cheater can still post a plausible top score. The prize is small and once per period; the back office can withdraw a gift.
+
 ## Status (30 Nov 2026)
 
 - ☑ Brand data, seed, brand layer in the app and back office, icons, Wallet images, EAS profiles; all tests green.
@@ -60,3 +70,4 @@ Yiayia's own look, from its site and Instagram: [brand.md](brand.md). Cream and 
 3. Approval of the reward catalog and the welcome gift above, and of the app texts (`apps/mobile/src/brand/yiayia.el.json` / `.en.json`).
 4. OK to use the site's photography in the app; any better shots welcome.
 5. Written authorization for GROW to publish the apps on their behalf (App Store guideline 4.2.6), as with Koala.
+6. Mini game: OK to bring the site's game into the app with the shared leaderboard; the prize (proposed: «Γλυκό της Υιάγια» for the first 3 places, every 15 days).

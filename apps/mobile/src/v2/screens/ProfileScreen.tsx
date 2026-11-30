@@ -3,7 +3,9 @@ import { useRouter } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { Platform, Share, StyleSheet, Text, View } from 'react-native';
 
+import { brand } from '../../brand';
 import { useI18n } from '../../i18n/I18nProvider';
+import type { ApiClient } from '../../lib/api';
 import { formatDayMonth, formatPoints } from '../../lib/format';
 import type { MemberBundle } from '../../lib/data';
 import { nextTierView } from '../../lib/memberView';
@@ -22,7 +24,7 @@ type ConsentKey = keyof Consents;
 export function ProfileScreen({ bundle }: { bundle: MemberBundle }) {
   const { t: tr, locale, setLocale } = useI18n();
   const router = useRouter();
-  const { signOut, errorText } = useSession();
+  const { signOut, errorText, api } = useSession();
   const { member, balance } = bundle;
   const config = bundle.brand.config;
   const nextTier = nextTierView(member.tier, balance.earned_12m, config);
@@ -71,7 +73,7 @@ export function ProfileScreen({ bundle }: { bundle: MemberBundle }) {
     setExporting(true);
     setError(null);
     try {
-      const text = await myData(client, member.id);
+      const text = await myData(client, member.id, api);
       if (Platform.OS === 'web' && typeof document !== 'undefined') {
         const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
         const link = document.createElement('a');
@@ -168,8 +170,8 @@ export function ProfileScreen({ bundle }: { bundle: MemberBundle }) {
   );
 }
 
-/** A copy of the member's own data (GDPR access): profile, points history, codes, gifts. Reads only. */
-async function myData(client: SupabaseClient, memberId: string): Promise<string> {
+/** A copy of the member's own data (GDPR access): profile, points history, codes, gifts, games. Reads only. */
+async function myData(client: SupabaseClient, memberId: string, api: ApiClient | null): Promise<string> {
   const [member, ledger, redemptions, gifts] = await Promise.all([
     client
       .from('members')
@@ -178,11 +180,18 @@ async function myData(client: SupabaseClient, memberId: string): Promise<string>
       .maybeSingle(),
     client.from('ledger_entries').select('kind, points, amount_cents, created_at').eq('member_id', memberId).order('created_at'),
     client.from('redemptions').select('code, points_spent, status, created_at, expires_at').eq('member_id', memberId).order('created_at'),
-    client.from('member_gifts').select('kind, status, unlocked_at, expires_at').eq('member_id', memberId),
+    client.from('member_gifts').select('*').eq('member_id', memberId),
   ]);
   for (const r of [member, ledger, redemptions, gifts]) if (r.error) throw r.error;
+  // Mini game (brands with a game): the games are read through the API (game_sessions is API only).
+  let games: unknown;
+  if (brand.game && api) {
+    const result = await api.action<{ games: unknown[] }>('game/history', {}).send();
+    if (!result.ok) throw new Error(result.code);
+    games = result.data.games;
+  }
   return JSON.stringify(
-    { exportedAt: new Date().toISOString(), member: member.data, points: ledger.data, redemptions: redemptions.data, gifts: gifts.data },
+    { exportedAt: new Date().toISOString(), member: member.data, points: ledger.data, redemptions: redemptions.data, gifts: gifts.data, games },
     null,
     2,
   );

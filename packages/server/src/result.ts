@@ -68,7 +68,9 @@ export type ErrorCode =
   // Wallet passes (v0.7): no Wallet set up for this brand or platform yet
   | 'not_configured'
   // App store review account (v0.8): its codes are refused at the till
-  | 'review_demo';
+  | 'review_demo'
+  // Mini game (30 Nov 2026): games started per day
+  | 'game_limit';
 
 export interface Failure<C extends ErrorCode = ErrorCode> {
   ok: false;

@@ -69,3 +69,7 @@ select cron.schedule('club-push-send', '* * * * *', $cmd$select private.call_api
 
 -- Points-expiry reminders (30 and 7 days before), daily at 08:30 UTC (10:30 Athens time in winter).
 select cron.schedule('club-push-reminders', '30 8 * * *', $cmd$select private.call_api_job('push-reminders')$cmd$);
+
+-- Mini game (30 Nov 2026): copy each brand site's leaderboard and give the prizes when a
+-- period ends, every 5 minutes. Brands without a game (config.game.siteUrl) are skipped.
+select cron.schedule('club-game-prizes', '*/5 * * * *', $cmd$select private.call_api_job('game-prizes')$cmd$);

@@ -83,7 +83,7 @@ export function validateConfig(candidate: unknown): string[] {
     cfg,
     [
       'pointsPerEuro', 'tiers', 'tierWindowMonths', 'rewardPriceFactor', 'rewardRoundTo',
-      'tierCostRoundTo', 'expiryMonths', 'expiryReminderDays', 'redemptionValidMinutes', 'welcome', 'minimumAge',
+      'tierCostRoundTo', 'expiryMonths', 'expiryReminderDays', 'redemptionValidMinutes', 'welcome', 'game', 'minimumAge',
       'notifications', 'limits', 'qr',
     ],
     '',
@@ -101,6 +101,27 @@ export function validateConfig(candidate: unknown): string[] {
     c.int(cfg.welcome.validDays, 'welcome.validDays', 1, 365);
     // Optional: absent means the brand has no welcome gift.
     if (cfg.welcome.rewardId !== undefined) c.uuid(cfg.welcome.rewardId, 'welcome.rewardId');
+  }
+
+  if (c.object(cfg.game, 'game')) {
+    c.keys(
+      cfg.game,
+      ['siteUrl', 'periodDays', 'prizeRanks', 'prizeRewardId', 'prizeValidDays', 'maxPointsPerSecond', 'scoreAllowance', 'minSeconds', 'maxMinutes', 'maxGamesPerDay'],
+      'game.',
+    );
+    // Optional: absent means the brand has no game (and no prizes).
+    if (cfg.game.siteUrl !== undefined && (typeof cfg.game.siteUrl !== 'string' || !/^https:\/\/[a-z0-9.-]+(:\d+)?$/i.test(cfg.game.siteUrl))) {
+      c.problems.push('game.siteUrl: must be an https origin like https://example.gr');
+    }
+    if (cfg.game.prizeRewardId !== undefined) c.uuid(cfg.game.prizeRewardId, 'game.prizeRewardId');
+    c.int(cfg.game.periodDays, 'game.periodDays', 1, 365);
+    c.int(cfg.game.prizeRanks, 'game.prizeRanks', 0, 20);
+    c.int(cfg.game.prizeValidDays, 'game.prizeValidDays', 1, 365);
+    c.int(cfg.game.maxPointsPerSecond, 'game.maxPointsPerSecond', 1, 100_000);
+    c.int(cfg.game.scoreAllowance, 'game.scoreAllowance', 0, 1_000_000);
+    c.int(cfg.game.minSeconds, 'game.minSeconds', 0, 600);
+    c.int(cfg.game.maxMinutes, 'game.maxMinutes', 1, 240);
+    c.int(cfg.game.maxGamesPerDay, 'game.maxGamesPerDay', 1, 1000);
   }
 
   if (c.object(cfg.notifications, 'notifications')) {

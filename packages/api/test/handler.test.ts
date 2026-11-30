@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createHandler } from '../src/index.js';
 import { type TestDatabase, createTestDatabase } from '../../server/test/helpers/db.js';
-import { ids, key, newMember, newUser, pins, seedWorld } from '../../server/test/helpers/world.js';
+import { ids, key, newMember, newUser, pins, seedWorld, setBrandConfig } from '../../server/test/helpers/world.js';
 
 let db: TestDatabase;
 let handle: (req: Request) => Promise<Response>;
@@ -493,5 +493,40 @@ describe('catalog routes (v0.6)', () => {
     expect(issued).toEqual(['review@example.com']);
     const [member] = await db.admin<{ review_demo: boolean }[]>`select review_demo from public.members where user_id = ${reviewUser}`;
     expect(member?.review_demo).toBe(true);
+  });
+});
+
+describe('mini game routes (30 Nov 2026)', () => {
+  it('a member starts and finishes a game; the score joins the site board; the prizes job needs the service token', async () => {
+    await setBrandConfig(db.admin, ids.brand, { game: { siteUrl: 'https://site.example', prizeRewardId: ids.croissant } });
+    const sent: { name: string; score: number }[] = [];
+    const site = {
+      async submitScore(name: string, score: number) {
+        sent.push({ name, score });
+        return { period: null, resetAt: null, top: [{ name, score }], rank: 1 };
+      },
+      async leaderboard() {
+        return { period: null, resetAt: null, top: sent };
+      },
+    };
+    const game = createHandler({
+      sql: db.server,
+      authenticate: async (token) => (token.startsWith('user:') ? token.slice(5) : null),
+      isServiceToken: async (token) => token === SERVICE,
+      gameSite: () => site,
+    });
+    const member = await newMember(db.server, db.admin, { firstName: 'Μαρία' });
+    const started = (await (await game(post('/api/game/start', {}, tokenFor(member.userId)))).json()) as { ok: boolean; sessionId: string };
+    expect(started.ok).toBe(true);
+    // Finished at once: too short a game, refused and not sent (a real game lasts longer).
+    const quick = await game(post('/api/game/finish', { sessionId: started.sessionId, score: 30 }, tokenFor(member.userId)));
+    expect(await quick.json()).toMatchObject({ ok: true, counted: false, refusal: 'too_short' });
+    expect(sent).toEqual([]);
+    const board = await game(post('/api/game/leaderboard', {}, tokenFor(member.userId)));
+    expect(await board.json()).toMatchObject({ ok: true, name: 'Μαρία', best: null, prize: { ranks: 3 } });
+    expect((await game(post('/api/game/start', {}))).status).toBe(401);
+    expect((await game(post('/api/jobs/game-prizes', {}, tokenFor(member.userId)))).status).toBe(403);
+    expect(await (await game(post('/api/jobs/game-prizes', {}, SERVICE))).json()).toMatchObject({ ok: true, copied: 1 });
+    await setBrandConfig(db.admin, ids.brand, {});
   });
 });

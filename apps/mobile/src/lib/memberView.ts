@@ -15,7 +15,7 @@ import {
 } from '@grow-loyalty/core';
 
 import type { GiftRow, RedemptionRow, RewardRow } from './data';
-import { availableGift } from './data';
+import { availableGift, availableGifts } from './data';
 
 function catalog(rewards: readonly RewardRow[]): CatalogReward[] {
   return rewards.map((r) => ({ id: r.id, baseCost: r.base_cost, minTier: r.min_tier ?? undefined, active: true }));
@@ -87,6 +87,16 @@ export function rewardViews(balance: number, tier: TierId, rewards: readonly Rew
 }
 
 /** The welcome gift to offer now: available, and not already waiting on the till as the active code. */
+/** Every gift the member can redeem now, minus the one in the live code. */
+export function redeemableGifts(gifts: GiftRow[] | null, active: RedemptionRow | null, now: Date): GiftRow[] {
+  return availableGifts(gifts, now).filter((g) => g.id !== active?.gift_id);
+}
+
+/** The game prizes the member can redeem now (shown on the card). */
+export function gamePrizes(gifts: GiftRow[] | null, active: RedemptionRow | null, now: Date): GiftRow[] {
+  return redeemableGifts(gifts, active, now).filter((g) => g.kind === 'game');
+}
+
 export function redeemableGift(gifts: GiftRow[] | null, active: RedemptionRow | null, now: Date): GiftRow | null {
   const gift = availableGift(gifts, now);
   return gift && active?.gift_id !== gift.id ? gift : null;

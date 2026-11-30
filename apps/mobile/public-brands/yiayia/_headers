@@ -9,3 +9,13 @@
 # Store listing images (App Store / Google Play), fetched by the store consoles.
 /store/*
   Access-Control-Allow-Origin: *
+
+# The mini game (Game tab, 30 Nov 2026): the web app shows it in a frame from this same site.
+# Rules apply in file order, so this one, after /*, takes the DENY away for the game only.
+/meatball-catcher/
+  ! X-Frame-Options
+  Content-Security-Policy: frame-ancestors 'self'
+
+/meatball-catcher/*
+  ! X-Frame-Options
+  Content-Security-Policy: frame-ancestors 'self'

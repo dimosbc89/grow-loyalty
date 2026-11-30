@@ -45,6 +45,13 @@ import {
   sendPushMessage,
   sendPushes,
   unregisterPushDevice,
+  type GameSite,
+  fetchGameSite,
+  finishGame,
+  gameHistory,
+  gameLeaderboard,
+  gamePrizes,
+  startGame,
 } from '@grow-loyalty/server';
 
 export interface HandlerDeps {
@@ -86,6 +93,11 @@ export interface HandlerDeps {
    * it the outbox keeps its messages and `jobs/push-send` sends nothing.
    */
   push?: PushServices;
+  /**
+   * Mini game (30 Nov 2026): the brand site's leaderboard API for a site URL
+   * (brands.config.game.siteUrl). Default: the real site over fetch; tests pass a fake.
+   */
+  gameSite?: (siteUrl: string) => GameSite;
 }
 
 type Body = Record<string, unknown>;
@@ -227,6 +239,25 @@ export const routes: Readonly<Record<string, Route>> = {
     auth: 'service',
     run: (sql, _uid, b) => pushReminders(sql, batchOption(b)),
   },
+  // Mini game (30 Nov 2026): the member's games and the shared leaderboard.
+  'game/start': { auth: 'user', run: (sql, uid) => startGame(sql, { callerUserId: asUser(uid) }) },
+  'game/finish': {
+    auth: 'user',
+    run: (sql, uid, b, deps) =>
+      finishGame(sql, { sessionId: b.sessionId as string, score: b.score as number, callerUserId: asUser(uid) }, deps.gameSite ?? fetchGameSite),
+  },
+  'game/leaderboard': {
+    auth: 'user',
+    run: (sql, uid, _b, deps) => gameLeaderboard(sql, { callerUserId: asUser(uid) }, deps.gameSite ?? fetchGameSite),
+  },
+  'game/history': {
+    auth: 'user',
+    run: (sql, uid) => gameHistory(sql, { callerUserId: asUser(uid) }),
+  },
+  'jobs/game-prizes': {
+    auth: 'service',
+    run: (sql, _uid, _b, deps) => gamePrizes(sql, {}, deps.gameSite ?? fetchGameSite),
+  },
 };
 
 const NO_WALLET: WalletServices = { designs: {} };
@@ -285,6 +316,7 @@ const STATUS: Record<string, number> = {
   last_hq_admin: 409,
   store_code_taken: 409,
   welcome_reward: 409,
+  game_limit: 429,
   not_configured: 501,
   payload_too_large: 413,
   unsupported_media_type: 415,

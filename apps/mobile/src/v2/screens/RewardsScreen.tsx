@@ -8,16 +8,17 @@ import { pluralKey, type Translate } from '../../i18n/messages';
 import { ActionSlot, type ApiResult } from '../../lib/api';
 import type { GiftRow, MemberBundle, RedemptionRow, RewardRow } from '../../lib/data';
 import { formatCountdown, formatDayMonth, formatPoints, remainingMs } from '../../lib/format';
-import { redeemableGift, rewardViews, type RewardView } from '../../lib/memberView';
+import { redeemableGifts, rewardViews, type RewardView } from '../../lib/memberView';
 import { useRefreshOnFocus, useSession } from '../../lib/session';
 import { tierName } from '../../lib/tiers';
 import { useNow } from '../../lib/useNow';
 import { giftArt, rewardArt } from '../art';
 import { AppScreen, TitleRow } from '../chrome';
+import { type GiftLook, giftLook } from '../gifts';
 import { c, caps, pressedStyle, radius, raised, space, t } from '../theme';
 import { Button, ErrorText, Icon, Sheet, Sticker, Thumb } from '../ui';
 
-type Target = { kind: 'reward'; reward: RewardRow; cost: number } | { kind: 'gift'; gift: GiftRow };
+type Target = { kind: 'reward'; reward: RewardRow; cost: number } | { kind: 'gift'; gift: GiftRow; look: GiftLook };
 
 const tiers: TierId[] = ['classic', 'gold', 'club'];
 
@@ -43,13 +44,15 @@ export function RewardsScreen({ bundle }: { bundle: MemberBundle }) {
   const { member, balance, rewards, gifts, activeRedemption, brand } = bundle;
   const config = brand.config;
   const now = useNow(activeRedemption ? 1000 : 60_000);
-  const gift = redeemableGift(gifts, activeRedemption, now);
+  const giftList = redeemableGifts(gifts, activeRedemption, now);
   const views = rewardViews(balance.balance, member.tier, rewards, config);
   const available = views.filter((v) => v.canHave);
   const later = views.filter((v) => !v.canHave);
   const activeLeft = activeRedemption ? remainingMs(activeRedemption.expires_at, now) : 0;
   const activeReward = activeRedemption?.reward_id ? rewards.find((r) => r.id === activeRedemption.reward_id) : undefined;
-  const activeName = activeRedemption?.gift_id ? tr('rewards.welcome.title') : activeReward ? name(activeReward, locale) : '';
+  const activeGift = activeRedemption?.gift_id ? gifts?.find((g) => g.id === activeRedemption.gift_id) : undefined;
+  const activeLook = activeGift ? giftLook(activeGift, rewards, tr, locale) : null;
+  const activeName = activeRedemption?.gift_id ? (activeLook?.title ?? tr('rewards.welcome.title')) : activeReward ? name(activeReward, locale) : '';
 
   return (
     <AppScreen title={tr('rewards.title')} onRefresh={refresh}>
@@ -66,7 +69,7 @@ export function RewardsScreen({ bundle }: { bundle: MemberBundle }) {
           onPress={() => router.push('/redeem')}
           style={({ pressed }) => [styles.card, { backgroundColor: c.mint }, pressed && styles.pressed]}
         >
-          <Thumb name={activeRedemption.gift_id ? giftArt() : rewardArt(activeReward ?? {})} />
+          <Thumb name={activeRedemption.gift_id ? (activeLook?.art ?? giftArt()) : rewardArt(activeReward ?? {})} />
           <View style={styles.text}>
             <Text style={t.title}>{activeName}</Text>
             <Text style={t.bodySStrong}>{tr('v2.card.active', { time: formatCountdown(activeLeft) })}</Text>
@@ -77,19 +80,22 @@ export function RewardsScreen({ bundle }: { bundle: MemberBundle }) {
         </Pressable>
       ) : null}
 
-      {gift ? (
-        <View style={styles.giftCard} accessible={false}>
-          <View style={styles.giftTop}>
-            <Thumb name={giftArt()} tile="sun" />
-            <View style={styles.text}>
-              <Sticker label={`${tr('rewards.welcome.badge')}!`} rotate={-4} style={{ marginLeft: -4 }} />
-              <Text style={t.title}>{tr('rewards.welcome.title')}</Text>
-              <Text style={t.bodySStrong}>{tr('rewards.welcome.validUntil', { date: formatDayMonth(gift.expires_at, locale) })}</Text>
+      {giftList.map((gift) => {
+        const look = giftLook(gift, rewards, tr, locale);
+        return (
+          <View key={gift.id} style={styles.giftCard} accessible={false}>
+            <View style={styles.giftTop}>
+              <Thumb name={look.art} tile="sun" />
+              <View style={styles.text}>
+                <Sticker label={`${look.badge}!`} rotate={-4} style={{ marginLeft: -4 }} />
+                <Text style={t.title}>{look.title}</Text>
+                <Text style={t.bodySStrong}>{look.line}</Text>
+              </View>
             </View>
+            <Button label={tr('v2.rewards.take')} accessibilityHint={look.title} onPress={() => setTarget({ kind: 'gift', gift, look })} />
           </View>
-          <Button label={tr('v2.rewards.take')} accessibilityHint={tr('rewards.welcome.title')} onPress={() => setTarget({ kind: 'gift', gift })} />
-        </View>
-      ) : null}
+        );
+      })}
 
       {views.length === 0 ? <Text style={t.bodyS}>{tr('rewards.empty')}</Text> : null}
 
@@ -217,12 +223,12 @@ function RedeemSheet({ target, memberId, balance, onClose }: { target: Target | 
     <Sheet visible={!!target} onClose={close} closeLabel={tr('redeem.confirm.no')}>
       {target ? (
         <View style={styles.summary}>
-          <Thumb name={isGift ? giftArt() : rewardArt(target.kind === 'reward' ? target.reward : {})} />
+          <Thumb name={target.kind === 'gift' ? target.look.art : rewardArt(target.reward)} />
           <View style={styles.text}>
-            <Text style={t.title}>{target.kind === 'reward' ? name(target.reward, locale) : tr('rewards.welcome.title')}</Text>
+            <Text style={t.title}>{target.kind === 'reward' ? name(target.reward, locale) : target.look.title}</Text>
             <Text style={[t.bodySStrong, { color: c.brandText }]}>
-              {isGift
-                ? tr('rewards.welcome.badge')
+              {target.kind === 'gift'
+                ? target.look.badge
                 : tr('v2.redeem.summary', { cost: formatPoints(cost, locale), left: formatPoints(Math.max(0, balance - cost), locale) })}
             </Text>
           </View>

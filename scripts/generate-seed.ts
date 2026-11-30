@@ -6,7 +6,7 @@
  *   npm run seed:generate            writes the seeds and prints each reward table
  *   npm run seed:generate -- --check fails if a seed is out of date
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { projectSlugs, root } from './projects.js';
 import {
@@ -89,6 +89,12 @@ function generate(brand: string): void {
     }
   }
   if (!rewards.some((r) => r.id === welcome.reward)) problems.push(`welcome reward ${welcome.reward} is not in the catalog`);
+  // Optional: the brand site's mini game (data/<brand>/game.json → brands.config.game).
+  const game = existsSync(join(root, `${data}/game.json`)) ? readJson<{ site_url: string; prize_reward: string }>(`${data}/game.json`) : null;
+  if (game) {
+    if (!/^https:\/\/[a-z0-9.-]+$/i.test(game.site_url)) problems.push(`${data}/game.json: site_url must be an https origin`);
+    if (!rewards.some((r) => r.id === game.prize_reward)) problems.push(`game prize ${game.prize_reward} is not in the catalog`);
+  }
   if (brandFile.slug !== brand) problems.push(`${data}/brand.json: slug must be "${brand}"`);
   if (problems.length) {
     console.error(problems.map((p) => `${brand}: ${p}`).join('\n'));
@@ -112,6 +118,9 @@ function generate(brand: string): void {
   const rewardIdSql = (id: string): string => `md5(${q(`${brand}:reward:${id}`)})::uuid`;
   // brands.config → welcome.rewardId (packages/core config): the welcome gift.
   const welcomeConfig = `jsonb_build_object('rewardId', ${rewardIdSql(welcome.reward)}::text)`;
+  // brands.config → game (siteUrl, prizeRewardId) when the brand has a game.
+  const gameConfig = game ? `jsonb_build_object('siteUrl', ${q(game.site_url)}, 'prizeRewardId', ${rewardIdSql(game.prize_reward)}::text)` : null;
+  const configSql = gameConfig ? `jsonb_build_object('welcome', ${welcomeConfig}, 'game', ${gameConfig})` : `jsonb_build_object('welcome', ${welcomeConfig})`;
 
   const storeRows = stores.map((s) => {
     const hours = Object.fromEntries(dayOrder.filter((d) => s.hours[d]).map((d) => [d, s.hours[d]]));
@@ -130,13 +139,18 @@ function generate(brand: string): void {
 -- Reward ids are md5 of a stable name, so re-running updates instead of duplicating.
 
 -- The welcome gift is the ${welcome.reward} reward (${data}/rewards.json welcome_reward):
--- config.welcome.rewardId. Re-running sets it again and keeps every other setting.
+-- config.welcome.rewardId.${game ? `
+-- The mini game (${data}/game.json): config.game.siteUrl and the ${game.prize_reward} reward as its prize.` : ''}
+-- Re-running sets them again and keeps every other setting.
 insert into public.brands (slug, name, default_locale, time_zone, config)
-values (${q(brand)}, ${q(brandFile.name)}, ${q(brandFile.default_locale)}, ${q(brandFile.time_zone)}, jsonb_build_object('welcome', ${welcomeConfig}))
+values (${q(brand)}, ${q(brandFile.name)}, ${q(brandFile.default_locale)}, ${q(brandFile.time_zone)}, ${configSql})
 on conflict (slug) do update set
   name = excluded.name,
   config = public.brands.config || jsonb_build_object(
-    'welcome', coalesce(public.brands.config -> 'welcome', '{}'::jsonb) || ${welcomeConfig});
+    'welcome', coalesce(public.brands.config -> 'welcome', '{}'::jsonb) || ${welcomeConfig})${
+      gameConfig ? ` || jsonb_build_object(
+    'game', coalesce(public.brands.config -> 'game', '{}'::jsonb) || ${gameConfig})` : ''
+    };
 
 -- name / address are Greek; name_en / address_en English (apps fall back to Greek).
 insert into public.stores (brand_id, code, name, name_en, address, address_en, city, country, latitude, longitude, phone, opening_hours)

@@ -5,13 +5,16 @@
 -- Reward ids are md5 of a stable name, so re-running updates instead of duplicating.
 
 -- The welcome gift is the dessert reward (data/yiayia/rewards.json welcome_reward):
--- config.welcome.rewardId. Re-running sets it again and keeps every other setting.
+-- config.welcome.rewardId.
+-- The mini game (data/yiayia/game.json): config.game.siteUrl and the dessert reward as its prize.
+-- Re-running sets them again and keeps every other setting.
 insert into public.brands (slug, name, default_locale, time_zone, config)
-values ('yiayia', 'Υιάγια Home of Meatballs', 'el', 'Europe/Athens', jsonb_build_object('welcome', jsonb_build_object('rewardId', md5('yiayia:reward:dessert')::uuid::text)))
+values ('yiayia', 'Υιάγια Home of Meatballs', 'el', 'Europe/Athens', jsonb_build_object('welcome', jsonb_build_object('rewardId', md5('yiayia:reward:dessert')::uuid::text), 'game', jsonb_build_object('siteUrl', 'https://yiayiameatballs.gr', 'prizeRewardId', md5('yiayia:reward:dessert')::uuid::text)))
 on conflict (slug) do update set
   name = excluded.name,
   config = public.brands.config || jsonb_build_object(
-    'welcome', coalesce(public.brands.config -> 'welcome', '{}'::jsonb) || jsonb_build_object('rewardId', md5('yiayia:reward:dessert')::uuid::text));
+    'welcome', coalesce(public.brands.config -> 'welcome', '{}'::jsonb) || jsonb_build_object('rewardId', md5('yiayia:reward:dessert')::uuid::text)) || jsonb_build_object(
+    'game', coalesce(public.brands.config -> 'game', '{}'::jsonb) || jsonb_build_object('siteUrl', 'https://yiayiameatballs.gr', 'prizeRewardId', md5('yiayia:reward:dessert')::uuid::text));
 
 -- name / address are Greek; name_en / address_en English (apps fall back to Greek).
 insert into public.stores (brand_id, code, name, name_en, address, address_en, city, country, latitude, longitude, phone, opening_hours)

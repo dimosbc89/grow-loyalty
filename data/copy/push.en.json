@@ -8,5 +8,6 @@
   "push.expiry7": "Only {days} days left for your {points} points! Pop in for a coffee and keep them.",
   "push.redemptionExpired": "Your reward code expired, but don't worry: your {points} points are back on your card.",
   "push.giftCodeExpired": "Your code expired, but don't worry: the {reward} is back in your Rewards.",
-  "push.giftCodeLapsed": "The code for the {reward} expired, and the gift has now expired too."
+  "push.giftCodeLapsed": "The code for the {reward} expired, and the gift has now expired too.",
+  "push.gamePrize": "Well played! Number {rank} in the game: {reward} is on us, in your Rewards."
 }
