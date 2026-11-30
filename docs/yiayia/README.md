@@ -52,7 +52,7 @@ The site's game (https://yiayiameatballs.gr/meatball-catcher/) as a fifth tab, �
 - Every game goes through the server: `game/start` notes the time, `game/finish` checks the score against the time played (`gameScoreProblem` in `packages/core`) and sends counted scores to the site's `/api/score` under the member's first name. Members see the same leaderboard as the site, with their own rows marked.
 - Prize: when the leaderboard resets (every 15 days, as on the site), members in the first 3 places get «Γλυκό της Υιάγια» as a gift for 30 days (`data/yiayia/game.json`, `game.*` in the brand config). A job every 5 minutes copies the leaderboard and gives the prizes, with a push. Site players can take places, not prizes.
 - If the site changes its game, the copy needs a refresh (the bridge hooks into the game's `reset` and `endGame`).
-- Cheating: the server refuses impossible scores, but a skilled cheater can still post a plausible top score. The prize is small and once per period; the back office can withdraw a gift.
+- Cheating: the server refuses impossible scores, but a skilled cheater can still post a plausible top score. The prize is small and once per period. The back office cannot withdraw a gift yet (it adjusts points only).
 
 ## Status (30 Nov 2026)
 
