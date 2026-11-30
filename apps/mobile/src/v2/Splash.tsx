@@ -1,3 +1,4 @@
+import { Image } from 'expo-image';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Platform, StyleSheet, View, useWindowDimensions } from 'react-native';
@@ -6,8 +7,9 @@ import { brand } from '../brand';
 import { useI18n } from '../i18n/I18nProvider';
 import { useSession } from '../lib/session';
 import { splashDecos, splashFrame, splashLayout, splashMark } from './splashLayout';
-import { c, isV2, t } from './theme';
 import { decorArt } from './art';
+import { splashPictures } from './brandAssets';
+import { c, caps, isV2, look, t } from './theme';
 import { Illo, LogoMark, Sticker, Wordmark } from './ui';
 
 /** On screen at least this long (the opening takes ~0.7 s), at most this long even if the card is still loading. */
@@ -75,6 +77,7 @@ function SplashOverlay() {
   // Everything else appears in the second half of the move, with a small pop.
   const appear = intro.interpolate({ inputRange: [0, 0.45, 1], outputRange: [0, 0, 1] });
   const pop = intro.interpolate({ inputRange: [0, 0.45, 1], outputRange: [0.6, 0.6, 1] });
+  const markFade = intro.interpolate({ inputRange: [0, 0.5, 0.8], outputRange: [1, 1, 0] });
 
   return (
     <Animated.View
@@ -95,7 +98,13 @@ function SplashOverlay() {
           accessibilityElementsHidden
           importantForAccessibility="no-hide-descendants"
         >
-          {splashDecos.map((d) => (
+          {look && splashPictures ? (
+            // A brand's own look: its badge where the mark lands, the mark fading into it.
+            <Animated.View style={[styles.badge, { opacity: appear, transform: [{ scale: pop }] }]}>
+              <Image source={splashPictures.badge} style={styles.badgeImage} contentFit="contain" accessible={false} />
+            </Animated.View>
+          ) : null}
+          {(look ? [] : splashDecos).map((d) => (
             <Animated.View
               key={d.name}
               style={{ position: 'absolute', left: d.left, top: d.top, opacity: appear, transform: [{ rotate: `${d.rotate}deg` }, { scale: pop }] }}
@@ -104,10 +113,10 @@ function SplashOverlay() {
             </Animated.View>
           ))}
           <View style={styles.brand}>
-            <Animated.View style={{ transform: [{ translateY: markTranslateY }, { scale: markScale }] }}>
+            <Animated.View style={{ transform: [{ translateY: markTranslateY }, { scale: markScale }], opacity: look ? markFade : 1 }}>
               <LogoMark height={splashMark.height} color={brand.v2?.lockup?.markOnBrand ?? c.onBrandSoft} />
             </Animated.View>
-            {brand.v2?.lockup && brand.logo.wordmark ? (
+            {look ? null : brand.v2?.lockup && brand.logo.wordmark ? (
               <Animated.View style={[styles.wordmarkShape, { opacity: appear }]}>
                 <Wordmark height={48} onDark />
               </Animated.View>
@@ -115,12 +124,20 @@ function SplashOverlay() {
               <Animated.Text style={[t.displayL, styles.wordmark, { opacity: appear }]}>{brand.logo.wordmarkText}</Animated.Text>
             )}
             {/* Figma: 20 below the wordmark to the sticker instance, whose own padding is 8 (ours is 6). */}
-            <Animated.View style={{ marginTop: 22, opacity: appear, transform: [{ scale: pop }] }}>
-              <Sticker label={tr('v2.splash.sticker')} color="sun" rotate={6} style={styles.sticker} />
-            </Animated.View>
+            {look ? null : (
+              <Animated.View style={{ marginTop: 22, opacity: appear, transform: [{ scale: pop }] }}>
+                <Sticker label={tr('v2.splash.sticker')} color="sun" rotate={6} style={styles.sticker} />
+              </Animated.View>
+            )}
           </View>
-          <Animated.Text style={[t.hand, styles.tagline, { opacity: appear }]}>{tr('v2.splash.tagline')}</Animated.Text>
+          <Animated.Text style={[look ? [t.sticker, styles.taglineLabel] : t.hand, styles.tagline, { opacity: appear }]}>{look ? caps(tr('v2.splash.tagline')) : tr('v2.splash.tagline')}</Animated.Text>
         </View>
+      ) : null}
+      {look && splashPictures && size.width > 0 ? (
+        // The brand's pattern along the bottom, edge to edge (its site footer).
+        <Animated.View style={[styles.pattern, { opacity: appear }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+          <Image source={splashPictures.pattern} style={{ width: size.width, height: size.width / splashPictures.patternAspect }} contentFit="fill" accessible={false} />
+        </Animated.View>
       ) : null}
     </Animated.View>
   );
@@ -132,6 +149,9 @@ function isDark(hex: string): boolean {
   return 0.299 * r! + 0.587 * g! + 0.114 * b! < 128;
 }
 
+/** Size of the brand badge of a brand's own look, centred where the mark lands. */
+const splashBadge = 260;
+
 const styles = StyleSheet.create({
   root: { backgroundColor: c.brand, zIndex: 100, elevation: 100 },
   frame: { position: 'absolute', width: splashFrame.width, height: splashFrame.height },
@@ -140,4 +160,8 @@ const styles = StyleSheet.create({
   wordmarkShape: { marginTop: 12 },
   sticker: { alignSelf: 'center' },
   tagline: { position: 'absolute', left: 16, right: 16, top: 766, textAlign: 'center', color: c.onBrandSoft },
+  taglineLabel: { top: 640, fontSize: 18, lineHeight: 22, letterSpacing: 1.6 },
+  badge: { position: 'absolute', left: (splashFrame.width - splashBadge) / 2, top: splashMark.top + splashMark.height / 2 - splashBadge / 2 },
+  badgeImage: { width: splashBadge, height: splashBadge },
+  pattern: { position: 'absolute', left: 0, right: 0, bottom: 0 },
 });

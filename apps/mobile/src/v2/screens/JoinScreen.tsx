@@ -27,7 +27,7 @@ import { tierName } from '../../lib/tiers';
 import { useNow } from '../../lib/useNow';
 import { qr } from '../../theme/tokens';
 import { FlowScreen } from '../chrome';
-import { c, radius, raised, space, t } from '../theme';
+import { c, look, radius, raised, space, sparkles, t } from '../theme';
 import { decorArt } from '../art';
 import { Button, Checkbox, ErrorText, GiftBanner, Icon, Illo, Lockup, OtpField, TextField, TierSticker } from '../ui';
 
@@ -230,7 +230,7 @@ export function JoinScreen({ initialMode }: { initialMode: Mode }) {
             <Text accessibilityRole="header" style={[t.displayL, styles.flex]}>
               {tr('v2.signin.title')}
             </Text>
-            <Illo name={decorArt('hero')} size={80} />
+            <Illo name={decorArt('signIn')} size={look ? 112 : 80} />
           </View>
           <Text style={t.bodyL}>{tr('auth.signIn.body')}</Text>
           {field}
@@ -403,8 +403,8 @@ export function JoinScreen({ initialMode }: { initialMode: Mode }) {
       <View style={styles.welcomeBand}>
       <View style={styles.welcomeHero}>
         <Illo name={decorArt('sprig')} size={90} style={{ position: 'absolute', left: -12, top: -8 }} />
-        <Illo name="sparkle" size={60} style={{ position: 'absolute', right: -4, top: 0 }} />
-        <View style={styles.miniCard}>
+        {sparkles ? <Illo name="sparkle" size={60} style={{ position: 'absolute', right: -4, top: 0 }} /> : null}
+        <View style={[styles.miniCard, look && styles.miniCardFlat]}>
           <View style={styles.miniTop}>
             <View style={styles.miniBrand}>
               <Lockup height={26} markOnly />
@@ -424,7 +424,7 @@ export function JoinScreen({ initialMode }: { initialMode: Mode }) {
             </View>
           </View>
         </View>
-        <Illo name="confetti" size={54} style={{ position: 'absolute', left: -6, bottom: -10 }} />
+        {sparkles ? <Illo name="confetti" size={54} style={{ position: 'absolute', left: -6, bottom: -10 }} /> : null}
         <Illo name={decorArt('treat')} size={72} style={{ position: 'absolute', right: -10, bottom: -16 }} />
       </View>
       </View>
@@ -477,8 +477,9 @@ const styles = StyleSheet.create({
     transform: [{ rotate: '-4deg' }],
     ...raised(4),
   },
+  miniCardFlat: { backgroundColor: c.surface, transform: [{ rotate: '0deg' }], borderWidth: 0 },
   miniTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   miniBrand: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   miniBottom: { flexDirection: 'row', alignItems: 'flex-end', gap: space[12] },
-  miniQr: { padding: 6, backgroundColor: c.surface, borderRadius: radius.sm, borderWidth: 2, borderColor: c.ink },
+  miniQr: { padding: 6, backgroundColor: c.surface, borderRadius: radius.sm, borderWidth: look ? 0 : 2, borderColor: c.ink },
 });

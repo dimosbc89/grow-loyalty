@@ -1,12 +1,23 @@
 import { brand } from '../brand';
-import { koalaArt } from '../brand/koalaArt';
-import { yiayiaArt } from '../brand/yiayiaArt';
 import type { AccentColor, DecorRole } from '../brand/types';
 
-/** Each v2 brand's illustration set (src/brand/<brand>Art.ts), by brand slug. */
-const sets: Record<string, Record<string, { viewBox: string; body: string }>> = { koala: koalaArt, yiayia: yiayiaArt };
+type ArtSet = Record<string, { viewBox: string; body: string }>;
 
-export const art = sets[brand.slug] ?? {};
+/**
+ * This build's illustration set (src/brand/<brand>Art.ts). EXPO_PUBLIC_BRAND is inlined at
+ * build time and the other branches fold away, so a brand's app carries only its own set.
+ */
+function brandArt(): ArtSet {
+  /* eslint-disable @typescript-eslint/no-require-imports */
+  return process.env.EXPO_PUBLIC_BRAND === 'koala'
+    ? (require('../brand/koalaArt') as { koalaArt: ArtSet }).koalaArt
+    : process.env.EXPO_PUBLIC_BRAND === 'yiayia'
+      ? (require('../brand/yiayiaArt') as { yiayiaArt: ArtSet }).yiayiaArt
+      : {};
+  /* eslint-enable @typescript-eslint/no-require-imports */
+}
+
+export const art: ArtSet = brandArt();
 
 /** The illustration of a reward: its own `icon`, else one for its category, else the brand's fallback. */
 export function rewardArt(reward: { icon?: string | null; category?: string | null }): string {
@@ -34,6 +45,11 @@ const defaultDecor: Record<DecorRole, string> = {
   sprig: 'eucalyptus',
   sprigOnBrand: 'eucalyptus-light',
   steam: 'steam',
+  // Koala draws these with its hero / numbered circles: no own drawing.
+  signIn: 'takeaway-cup',
+  step1: '',
+  step2: '',
+  step3: '',
 };
 
 /** The illustration a screen draws for a fixed decoration (BrandV2.art.decor). */

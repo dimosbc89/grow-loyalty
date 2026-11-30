@@ -14,7 +14,7 @@ import { tierName } from '../../lib/tiers';
 import { useNow } from '../../lib/useNow';
 import { giftArt, rewardArt } from '../art';
 import { AppScreen, TitleRow } from '../chrome';
-import { c, radius, raised, space, t } from '../theme';
+import { c, caps, pressedStyle, radius, raised, space, t } from '../theme';
 import { Button, ErrorText, Icon, Sheet, Sticker, Thumb } from '../ui';
 
 type Target = { kind: 'reward'; reward: RewardRow; cost: number } | { kind: 'gift'; gift: GiftRow };
@@ -99,7 +99,7 @@ export function RewardsScreen({ bundle }: { bundle: MemberBundle }) {
 
       {later.length > 0 ? (
         <Text accessibilityRole="header" style={[t.overline, styles.section]}>
-          {tr('v2.rewards.soon')}
+          {caps(tr('v2.rewards.soon'))}
         </Text>
       ) : null}
       {later.map((view) => (
@@ -254,7 +254,7 @@ const styles = StyleSheet.create({
     backgroundColor: c.surface,
     ...raised(4),
   },
-  pressed: { ...raised(1), transform: [{ translateY: 3 }] },
+  pressed: pressedStyle(),
   lockedCard: {
     flexDirection: 'row',
     alignItems: 'center',

@@ -9,7 +9,7 @@ Third brand on the platform. Dimos asked on 30 Nov 2026 for the same setup as Ko
 | Client | https://yiayiameatballs.gr · Instagram https://www.instagram.com/yiayiahomeofmeatballs/ |
 | Supabase project | `gstvoomtfkofyrdmbbfo` (yiayia-meatballs, eu-central-1, GROW Agency org), settings in `supabase/projects/yiayia.json` |
 | Data | `data/yiayia/` (brand, store, menu, rewards, wallet colours) → `supabase/seed/yiayia.sql`, applied by CI to the new project |
-| Logo | the client's SVGs in `assets/brand/yiayia/` (grandmother's head = mark, «Υιάγια» = wordmark); shapes for the apps in `apps/mobile/src/brand/yiayiaPaths.ts` (test: `brand-paths.test.ts`) |
+| Logo and drawings | the client's SVGs in `assets/brand/yiayia/` (grandmother's head = mark, «Υιάγια» = wordmark; shapes in `apps/mobile/src/brand/yiayiaPaths.ts`), the site's drawings in `apps/mobile/src/brand/yiayiaArt.ts` |
 | Web app / back office (planned) | https://club.yiayiameatballs.gr / https://admin.yiayiameatballs.gr (DNS in GROW's Cloudflare); Pages projects `yiayia-club` / `yiayia-club-admin` (`yiayia-meatballs` is the client's own site, yiayiameatballs.gr) |
 | Native identity | `online.growagency.yiayia`, scheme `yiayiameatballs://`, Expo slug `yiayia-meatballs` (`apps/mobile/brands/yiayia/native.json`), EAS profiles `yiayia` / `yiayia-preview` |
 
@@ -42,12 +42,7 @@ Value back on spend: 7 % (Εγγόνι), 11 % (Αγαπημένο), 15 % (Καμ
 
 ## Design
 
-- Palette from the site: cream `#fff3ea`, coral `#f69893` (brand), coral-dark `#e9827c`, salmon `#f9cec2`, ink `#231f20`. Coral is light, so text on it is ink (7.6:1); brand-coloured text uses a deeper rose `#a8323c` (6:1 on cream, `v2.colors.brandText`). Contrast pairs are tested in `apps/mobile/test/brand.test.ts`.
-- Fonts: the site's (Cooper Nouveau, Asty, DIN) are licensed, so the app keeps the bundled Manrope, M PLUS Rounded 1c and Playpen Sans; the wordmark carries the brand's own lettering (header lockup, splash).
-- Illustrations: our own drawings in the menu's style (pink meatballs with ink speckles, ink outlines), `apps/mobile/src/brand/yiayiaArt.ts`, one per reward category plus the decorations (sprig with flowers, sparkle, confetti, steam).
-- Welcome photo: cropped from the hero photo on yiayiameatballs.gr (`apps/mobile/brands/yiayia/welcome-photo.jpg`).
-- Icon and splash: the head in ink on coral; Wallet pass coral with the cream wordmark, as on the bowls.
-- Platform changes this brand needed (defaults keep Koala as it was): `brandText`, `lockup` (own wordmark shape), and `art.decor` (which drawings the splash, join and stores screens use).
+Yiayia's own look, from its site and Instagram: [brand.md](brand.md). Cream and coral, Commissioner and Roboto Condensed (free stand-ins for Asty and DIN), flat cards with a thin coral line, ink-outlined pills, the site's own drawings, and on the opening screen the badge with the lace. The first version (30 Nov) reused Koala's look; Dimos asked for the brand's own the same day.
 
 ## Status (30 Nov 2026)
 

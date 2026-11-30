@@ -16,7 +16,7 @@ import { useNow } from '../../lib/useNow';
 import { qr } from '../../theme/tokens';
 import { giftArt, rewardArt } from '../art';
 import { AppScreen } from '../chrome';
-import { c, radius, raised, space, t } from '../theme';
+import { c, pressedStyle, radius, raised, space, t } from '../theme';
 import { GiftBanner, Icon, Progress, QrFrame, Thumb, TierSticker, WalletButton } from '../ui';
 
 /** Κάρτα (Figma App · 01 Card, 02 Card · welcome gift). */
@@ -52,7 +52,7 @@ export function CardScreen({ bundle, offline }: { bundle: MemberBundle; offline:
           accessibilityRole="link"
           accessibilityLabel={`${activeName}, ${tr('v2.card.active', { time: formatCountdown(activeLeft) })}`}
           onPress={() => router.push('/redeem')}
-          style={({ pressed }) => [styles.pending, pressed && { ...raised(1), transform: [{ translateY: 3 }] }]}
+          style={({ pressed }) => [styles.pending, pressed && pressedStyle()]}
         >
           <Thumb name={activeRedemption.gift_id ? giftArt() : rewardArt(activeReward ?? {})} />
           <View style={styles.flex}>

@@ -6,7 +6,7 @@ import { PageHead } from '../components/PageHead';
 import { useI18n } from '../i18n/I18nProvider';
 import type { MessageKey } from '../i18n/messages';
 import type { V2IconName } from './iconMarkup';
-import { c, columnWidth, radius, space, t } from './theme';
+import { c, columnWidth, control, look, radius, space, t } from './theme';
 import { BackButton, Icon, Lockup } from './ui';
 
 /**
@@ -137,7 +137,7 @@ export function Steps({ current, total }: { current: number; total: number }) {
           style={[
             styles.step,
             i + 1 < current && { backgroundColor: c.brand },
-            i + 1 === current && { backgroundColor: c.sun, width: 36 },
+            i + 1 === current && { backgroundColor: look ? c.brandText : c.sun, width: 36 },
           ]}
         />
       ))}
@@ -230,9 +230,9 @@ const styles = StyleSheet.create({
   navRow: { flexDirection: 'row', justifyContent: 'space-between', width: '100%', maxWidth: columnWidth, paddingHorizontal: 3 },
   navItem: { flex: 1, height: 64, alignItems: 'center', justifyContent: 'center', gap: 4 },
   navPill: { width: 60, height: 32, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
-  navPillActive: { backgroundColor: c.brand, borderWidth: 2, borderColor: c.ink },
+  navPillActive: look ? { backgroundColor: c.brand } : { backgroundColor: c.brand, borderWidth: 2, borderColor: c.ink },
   steps: { flexDirection: 'row', alignItems: 'center', gap: space[8] },
-  step: { width: 24, height: 8, borderRadius: 4, borderWidth: 1.5, borderColor: c.ink, backgroundColor: c.surface },
+  step: { width: 24, height: 8, borderRadius: 4, borderWidth: look ? 0 : 1.5, borderColor: control.color, backgroundColor: look ? c.sunken : c.surface },
   flowBarWrap: { alignItems: 'center' },
   flowBar: {
     width: '100%',

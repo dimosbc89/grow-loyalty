@@ -50,12 +50,14 @@ describe('opening screen (Figma 01 Splash)', () => {
     }
   });
 
-  it('a brand with its own decorations has every splash illustration (fixed name or its role)', () => {
+  it("every decoration a brand names exists in its own illustration set", () => {
     const decor = brands.yiayia!.v2!.art.decor!;
-    for (const d of splashDecos) {
-      const name = 'role' in d && d.role ? decor[d.role] : d.name;
-      expect(name, d.name).toBeDefined();
-      expect(yiayiaArt[name!], name).toBeDefined();
+    for (const [role, name] of Object.entries(decor)) {
+      if (role === 'stores') continue;
+      expect(yiayiaArt[name as string], `${role}: ${String(name)}`).toBeDefined();
     }
+    for (const store of decor.stores ?? []) expect(yiayiaArt[store.art], store.art).toBeDefined();
+    const v2 = brands.yiayia!.v2!;
+    for (const name of [...Object.values(v2.art.byCategory), v2.art.fallback, v2.art.gift]) expect(yiayiaArt[name], name).toBeDefined();
   });
 });

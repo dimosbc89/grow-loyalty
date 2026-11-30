@@ -12,7 +12,7 @@ import { pointsValidUntil } from '../../lib/memberView';
 import { inLocale } from '../../lib/storeNames';
 import { useRemote } from '../../lib/useRemote';
 import { AppScreen, TitleRow } from '../chrome';
-import { c, radius, space, t } from '../theme';
+import { c, look, radius, space, t } from '../theme';
 import { Icon, Sticker } from '../ui';
 
 function title(item: HistoryItem, tr: Translate, locale: Locale): string {
@@ -70,7 +70,7 @@ export function HistoryScreen({ bundle }: { bundle: MemberBundle }) {
                   style={styles.row}
                 >
                   <View style={[styles.badge, { backgroundColor: spend ? c.sun : c.mint }]}>
-                    <Icon name={item.kind === 'redeem' || item.kind === 'refund_redeem' ? 'gift' : 'sparkle'} size={20} />
+                    <Icon name={item.kind === 'redeem' || item.kind === 'refund_redeem' ? 'gift' : look ? 'card' : 'sparkle'} size={20} />
                   </View>
                   <View style={styles.flex}>
                     <Text style={t.bodyMStrong}>{heading}</Text>

@@ -42,7 +42,7 @@
     {
       "id": "dessert",
       "category": "desserts",
-      "icon": "rice-pudding",
+      "icon": "dessert",
       "name_el": "Γλυκό της Υιάγια",
       "name_en": "Yiayia's dessert",
       "description_el": "Ρυζόγαλο, κρέμα σοκολάτας ή ζελέ φράουλα με κομμάτια φρούτων.",
@@ -151,7 +151,7 @@
     {
       "id": "special",
       "category": "specials",
-      "icon": "pita",
+      "icon": "plate",
       "name_el": "Old School ή Caesar Υιάγια",
       "name_en": "Old School or Caesar Yiayia",
       "description_el": "Το Old School Υιάγια σε ψημένες πίτες ή η Caesar Υιάγια.",

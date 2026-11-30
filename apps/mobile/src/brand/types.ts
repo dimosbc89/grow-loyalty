@@ -161,10 +161,40 @@ export interface BrandV2 {
    * Without it the mark and the brand name are drawn in the brand colour (onBrandSoft on it).
    */
   lockup?: { mark: string; wordmark: string; markOnBrand: string; wordmarkOnBrand: string };
+  /**
+   * How the shared v2 screens are drawn for this brand. Without it they keep the
+   * Koala look (Figma "Koala Club"): 2 px ink outlines with a hard drop shadow,
+   * tilted stickers in the handwritten face, sparkles and confetti, a scattered splash.
+   */
+  look?: BrandLook;
+}
+
+/** A brand's own drawing style for the shared v2 screens (see BrandV2.look). */
+export interface BrandLook {
+  /** Cards, groups, panels: a thin flat outline (`line`) instead of ink + drop shadow. */
+  surface: 'line';
+  /** Outline of cards and panels (width in px, colour). */
+  line: { width: number; color: string };
+  /** Outline of buttons, round buttons, inputs and boxes. */
+  control: { width: number; color: string };
+  /** Corner radius of cards and panels. */
+  radius: number;
+  /** Straight tags in the label face, upper case (no tilt, no outline). */
+  stickers: 'flat';
+  /** Button labels in the label face, upper case. */
+  buttonCase: 'upper';
+  /** Headings (display styles) in `brandText` instead of ink. */
+  headings: 'brand';
+  /** No sparkles, confetti or starbursts. */
+  sparkles: false;
+  /** Opening screen: the brand's badge on the brand colour, its pattern along the bottom (pictures in src/v2/brandAssets.ts). */
+  splash: 'badge';
+  /** Hero photo of the welcome screen: square to the page, large radius, the tag on its lower edge. */
+  photo: { radius: number };
 }
 
 /** Fixed decorations of the v2 screens that each brand draws in its own style. */
-export type DecorRole = 'hero' | 'treat' | 'sprig' | 'sprigOnBrand' | 'steam';
+export type DecorRole = 'hero' | 'treat' | 'sprig' | 'sprigOnBrand' | 'steam' | 'signIn' | 'step1' | 'step2' | 'step3';
 
 /** Text of the legal details: the same in every language, or one per language. */
 export type LegalText = string | { el: string; en: string };

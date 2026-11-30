@@ -22,7 +22,7 @@ import { useI18n } from '../i18n/I18nProvider';
 import { font } from '../theme/fonts';
 import { art, artTile } from './art';
 import { v2IconMarkup, type V2IconName } from './iconMarkup';
-import { accent, c, columnWidth, onAccent, pop, radius, raised, sheetShadow, space, t } from './theme';
+import { accent, c, caps, columnWidth, control, look, look as brandLook, onAccent, pop, pressedStyle, radius, raised, sheetShadow, space, sparkles, t, upperLabels } from './theme';
 
 /* ------------------------------------------------------------------ art */
 
@@ -133,7 +133,13 @@ export function Button({ label, kind = 'primary', size = 'L', loading, disabled,
         const down = pressed && !inactive;
         const base: ViewStyle[] = [styles.button, size === 'S' ? styles.buttonS : styles.buttonL, stretch ? styles.block : styles.inline];
         if (kind === 'text') base.push({ paddingHorizontal: size === 'S' ? space[12] : space[16] }, down ? { backgroundColor: c.mintSoft } : {});
-        else if (disabled) base.push(kind === 'primary' ? { backgroundColor: c.disabled } : { borderWidth: 2, borderColor: c.disabled });
+        else if (disabled) base.push(kind === 'primary' ? { backgroundColor: c.disabled } : { borderWidth: control.width, borderColor: c.disabled });
+        else if (look)
+          // A brand's own look: flat pills, the secondary one outlined (site buttons).
+          base.push(
+            { backgroundColor: kind === 'primary' ? (down ? c.brandPressed : c.brand) : down ? c.sunSoft : 'transparent' },
+            kind === 'secondary' ? { borderWidth: control.width, borderColor: control.color } : {},
+          );
         else
           base.push(
             { backgroundColor: kind === 'primary' ? (down ? c.brandPressed : c.brand) : down ? c.sunSoft : c.surface },
@@ -152,14 +158,15 @@ export function Button({ label, kind = 'primary', size = 'L', loading, disabled,
           <Text
             numberOfLines={2}
             style={[
-              size === 'S' ? t.bodyMStrong : t.button,
+              size === 'S' || (upperLabels && kind === 'text') ? t.bodyMStrong : t.button,
               styles.center,
               {
                 color: disabled ? c.onDisabled : kind === 'primary' ? c.onBrand : kind === 'text' ? c.brandText : c.ink,
               },
+              upperLabels && kind === 'text' ? { textDecorationLine: 'underline' } : null,
             ]}
           >
-            {label}
+            {upperLabels && kind !== 'text' && size !== 'S' ? caps(label) : label}
           </Text>
         </View>
       )}
@@ -195,8 +202,8 @@ export function IconButton({
       style={({ pressed }) => [
         styles.round,
         { width: size, height: size, backgroundColor: tone === 'sun' ? (pressed ? c.sunSoft : c.sun) : pressed ? c.sunSoft : c.surface },
-        raised(pressed ? 1 : 4),
-        pressed && { transform: [{ translateY: 3 }] },
+        look ? { borderWidth: control.width, borderColor: control.color } : raised(pressed ? 1 : 4),
+        pressed && !look && { transform: [{ translateY: 3 }] },
       ]}
     >
       <Icon name={icon} size={iconSize} />
@@ -228,6 +235,7 @@ export function Sticker({
   icon,
   small,
   shape = 'tag',
+  outlined,
   style,
 }: {
   label: string;
@@ -236,6 +244,8 @@ export function Sticker({
   icon?: V2IconName;
   small?: boolean;
   shape?: 'tag' | 'pill';
+  /** A brand's own look: outlined like its buttons (a tag on a photo). */
+  outlined?: boolean;
   style?: StyleProp<ViewStyle>;
 }) {
   const textColor = onAccent(color);
@@ -244,14 +254,14 @@ export function Sticker({
       <View
         style={[
           styles.sticker,
-          shape === 'pill' ? { borderRadius: radius.pill, paddingLeft: icon ? space[8] : space[12] } : { borderRadius: radius.sm },
-          { backgroundColor: accent(color), transform: [{ rotate: `${rotate}deg` }] },
-          raised(1),
+          shape === 'pill' || look ? { borderRadius: radius.pill, paddingLeft: icon ? space[8] : space[12] } : { borderRadius: radius.sm },
+          { backgroundColor: accent(color), transform: [{ rotate: look ? '0deg' : `${rotate}deg` }] },
+          look ? { paddingVertical: 6, ...(outlined ? { borderWidth: control.width, borderColor: control.color, backgroundColor: c.surface } : {}) } : raised(1),
         ]}
       >
         {icon ? <Icon name={icon} size={16} color={textColor} /> : null}
         <Text numberOfLines={1} style={[small ? t.stickerS : t.sticker, { color: textColor }]}>
-          {label}
+          {look ? caps(label) : label}
         </Text>
       </View>
     </View>
@@ -261,7 +271,7 @@ export function Sticker({
 /** The member's tier as a tilted pill sticker (brand.v2.tiers). */
 export function TierSticker({ tier, label, style }: { tier: 'classic' | 'gold' | 'club'; label: string; style?: StyleProp<ViewStyle> }) {
   const look = brand.v2?.tiers[tier] ?? { color: 'mint' as const, icon: 'sparkle' as const };
-  return <Sticker label={label} color={look.color} icon={look.icon} rotate={4} shape="pill" style={style} />;
+  return <Sticker label={label} color={look.color} icon={brandLook ? undefined : look.icon} rotate={4} shape="pill" style={style} />;
 }
 
 /* ------------------------------------------------------------ progress */
@@ -298,10 +308,10 @@ export function Progress({
         accessibilityRole="progressbar"
         accessibilityLabel={a11y}
         accessibilityValue={{ min: 0, max, now: Math.min(Math.max(value, 0), max) }}
-        style={styles.track}
+        style={[styles.track, look && styles.trackFlat]}
       >
         {ratio > 0 ? (
-          <View style={[styles.fill, { width: `${Math.max(ratio * 100, 4)}%`, backgroundColor: fill === 'sun' ? c.sun : c.brand }]} />
+          <View style={[styles.fill, { width: `${Math.max(ratio * 100, 4)}%`, backgroundColor: fill === 'sun' ? c.sun : c.brand }, look && styles.fillFlat]} />
         ) : null}
       </View>
       {start || end ? (
@@ -320,14 +330,14 @@ export function Progress({
 export function QrFrame({ tone, children, code, hint, codeA11y }: { tone: 'sun' | 'mint'; children: ReactNode; code: string; hint: string; codeA11y: string }) {
   return (
     <View style={[styles.qrFrame, { backgroundColor: tone === 'sun' ? c.sun : c.mint }]}>
-      <View style={styles.qrCard}>
+      <View style={[styles.qrCard, look && { borderWidth: 0 }]}>
         {children}
         <Text style={[t.code, styles.center]} accessibilityLabel={codeA11y}>
           {code}
         </Text>
         <Text style={[t.bodyS, styles.center]}>{hint}</Text>
       </View>
-      {tone === 'sun' ? (
+      {!sparkles ? null : tone === 'sun' ? (
         <Illo name="sparkle" size={44} style={styles.qrDecoLeft} />
       ) : (
         <Illo name="confetti" size={44} style={styles.qrDecoRight} />
@@ -342,7 +352,7 @@ export function GiftBanner({ title, body, onPress, a11yHint }: { title: string; 
   const content = (
     <>
       <View style={styles.giftArt}>
-        <Illo name="starburst" size={64} style={StyleSheet.absoluteFill} />
+        {sparkles ? <Illo name="starburst" size={64} style={StyleSheet.absoluteFill} /> : <View style={styles.giftDisc} />}
         <Illo name={giftArt} size={44} style={{ position: 'absolute', left: 10, top: 10 }} />
       </View>
       <View style={styles.flex}>
@@ -359,7 +369,7 @@ export function GiftBanner({ title, body, onPress, a11yHint }: { title: string; 
       accessibilityLabel={`${title} ${body}`}
       accessibilityHint={a11yHint}
       onPress={onPress}
-      style={({ pressed }) => [styles.giftBanner, pressed && { ...raised(1), transform: [{ translateY: 3 }] }]}
+      style={({ pressed }) => [styles.giftBanner, pressed && pressedStyle()]}
     >
       {content}
     </Pressable>
@@ -370,7 +380,7 @@ export function GiftBanner({ title, body, onPress, a11yHint }: { title: string; 
 export function Thumb({ name, size = 64, faded, tile: forced }: { name: string; size?: number; faded?: boolean; tile?: AccentColor }) {
   const tile = faded ? 'cream' : (forced ?? artTile(name));
   return (
-    <View style={[styles.thumb, { width: size, height: size, backgroundColor: accent(tile) }, faded && { opacity: 0.6 }]}>
+    <View style={[styles.thumb, look && styles.thumbFlat, { width: size, height: size, backgroundColor: accent(tile) }, faded && { opacity: 0.6 }]}>
       <Illo name={name} size={size * 0.8125} />
     </View>
   );
@@ -412,7 +422,7 @@ export function Group({ title, children }: { title?: string; children: ReactNode
     <View style={styles.groupWrap}>
       {title ? (
         <Text accessibilityRole="header" style={t.overline}>
-          {title}
+          {caps(title)}
         </Text>
       ) : null}
       <View style={styles.group}>{children}</View>
@@ -533,7 +543,7 @@ export function OtpField({
                 styles.otpCell,
                 shown > 6 && { width: 30 },
                 digit ? { borderColor: c.ink, borderWidth: 2.5 } : null,
-                active ? { borderColor: c.brand, borderWidth: 2.5 } : null,
+                active ? { borderColor: look ? c.brandText : c.brand, borderWidth: 2.5 } : null,
                 error ? { borderColor: c.error } : null,
               ]}
             >
@@ -661,8 +671,8 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: radius.pill,
-    borderWidth: 2,
-    borderColor: c.ink,
+    borderWidth: control.width,
+    borderColor: control.color,
     backgroundColor: c.surface,
     alignItems: 'center',
     justifyContent: 'center',
@@ -672,6 +682,8 @@ const styles = StyleSheet.create({
   progress: { gap: space[8], alignSelf: 'stretch' },
   track: { height: 14, borderRadius: 7, borderWidth: 2, borderColor: c.ink, backgroundColor: c.surface, overflow: 'hidden' },
   fill: { position: 'absolute', left: -2, top: -2, bottom: -2, borderRadius: 7, borderWidth: 2, borderColor: c.ink },
+  trackFlat: { height: 10, borderRadius: 5, borderWidth: 0, backgroundColor: c.sunken },
+  fillFlat: { left: 0, top: 0, bottom: 0, borderRadius: 5, borderWidth: 0 },
   ends: { flexDirection: 'row', justifyContent: 'space-between' },
   qrFrame: { alignSelf: 'stretch', borderRadius: radius.xl, padding: space[16], ...raised(4) },
   qrCard: {
@@ -700,36 +712,38 @@ const styles = StyleSheet.create({
     ...raised(4),
   },
   giftArt: { width: 64, height: 64 },
+  giftDisc: { position: 'absolute', left: 2, top: 2, width: 60, height: 60, borderRadius: 30, backgroundColor: c.surface },
   thumb: { borderRadius: radius.lg, borderWidth: 2, borderColor: c.ink, alignItems: 'center', justifyContent: 'center' },
+  thumbFlat: { borderRadius: radius.pill, borderWidth: 0 },
   card: { backgroundColor: c.surface, borderRadius: radius.lg, ...raised(4) },
-  notice: { flexDirection: 'row', gap: space[12], padding: space[12], borderRadius: radius.md, borderWidth: 2, borderColor: c.ink, alignItems: 'flex-start' },
+  notice: { flexDirection: 'row', gap: space[12], padding: space[12], borderRadius: radius.md, borderWidth: control.width, borderColor: look ? look.line.color : c.ink, alignItems: 'flex-start' },
   groupWrap: { gap: space[8], alignSelf: 'stretch' },
   group: { backgroundColor: c.surface, borderRadius: radius.lg, paddingHorizontal: 14, paddingVertical: 6, ...raised(4) },
   row: { flexDirection: 'row', alignItems: 'center', gap: space[12], minHeight: 56, paddingHorizontal: space[4], paddingVertical: space[8], borderRadius: radius.sm },
   rowIcon: { width: 40, height: 40, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
   rowValue: { color: c.muted, maxWidth: '50%' },
-  toggle: { width: 52, height: 32, borderRadius: radius.pill, borderWidth: 2, borderColor: c.ink, padding: 3, justifyContent: 'center' },
-  knob: { width: 22, height: 22, borderRadius: 11, borderWidth: 2, borderColor: c.ink },
+  toggle: { width: 52, height: 32, borderRadius: radius.pill, borderWidth: control.width, borderColor: control.color, padding: 3, justifyContent: 'center' },
+  knob: { width: 22, height: 22, borderRadius: 11, borderWidth: control.width, borderColor: control.color },
   field: { gap: space[8], alignSelf: 'stretch' },
   input: {
     ...font(500),
     minHeight: 56,
     paddingHorizontal: space[16],
     borderRadius: radius.md,
-    borderWidth: 2,
+    borderWidth: control.width,
     borderColor: c.border,
     backgroundColor: c.surface,
     color: c.ink,
     fontSize: 17,
   },
-  inputFocused: { borderColor: c.brand, boxShadow: `0 0 0 3px ${c.sun}` } as ViewStyle,
+  inputFocused: { borderColor: look ? c.brandText : c.brand, boxShadow: `0 0 0 3px ${look ? c.sunSoft : c.sun}` } as ViewStyle,
   otp: { alignSelf: 'stretch', height: 60 },
   otpRow: { flexDirection: 'row', justifyContent: 'space-between', height: 60 },
   otpCell: {
     width: 48,
     height: 60,
     borderRadius: radius.sm,
-    borderWidth: 2,
+    borderWidth: control.width,
     borderColor: c.border,
     backgroundColor: c.surface,
     alignItems: 'center',
@@ -738,15 +752,15 @@ const styles = StyleSheet.create({
   caret: { width: 2, height: 26, backgroundColor: c.brand },
   otpInput: { position: 'absolute', left: 0, top: 0, right: 0, bottom: 0, opacity: 0.02, color: 'transparent', fontSize: 1 },
   check: { flexDirection: 'row', gap: space[12], alignItems: 'flex-start', minHeight: 44, paddingVertical: space[8] },
-  box: { width: 28, height: 28, borderRadius: 8, borderWidth: 2, borderColor: c.ink, backgroundColor: c.surface, alignItems: 'center', justifyContent: 'center' },
+  box: { width: 28, height: 28, borderRadius: 8, borderWidth: control.width, borderColor: control.color, backgroundColor: c.surface, alignItems: 'center', justifyContent: 'center' },
   segmented: {
     flexDirection: 'row',
     gap: 4,
     height: 56,
     padding: 4,
     borderRadius: radius.pill,
-    borderWidth: 2,
-    borderColor: c.ink,
+    borderWidth: control.width,
+    borderColor: control.color,
     backgroundColor: c.surface,
     alignSelf: 'stretch',
   },
@@ -758,7 +772,7 @@ const styles = StyleSheet.create({
     backgroundColor: c.surface,
     borderTopLeftRadius: radius.xl,
     borderTopRightRadius: radius.xl,
-    borderWidth: 2,
+    borderWidth: look ? 0 : 2,
     borderBottomWidth: 0,
     borderColor: c.ink,
     alignItems: 'center',

@@ -11,11 +11,11 @@ import { formatPoints } from '../../lib/format';
 import { useSession } from '../../lib/session';
 import { tierName } from '../../lib/tiers';
 import { useRemote } from '../../lib/useRemote';
-import { rewardArt } from '../art';
+import { decorArt, rewardArt } from '../art';
 import { welcomePhoto } from '../brandAssets';
 import { FlowScreen } from '../chrome';
-import { c, radius, raised, space, t } from '../theme';
-import { Button, GiftBanner, Illo, Sticker, Thumb, TierSticker } from '../ui';
+import { c, caps, look, radius, raised, space, t } from '../theme';
+import { Button, GiftBanner, Illo, Sticker, Thumb, TierSticker, Wordmark } from '../ui';
 
 const tierIds = ['classic', 'gold', 'club'] as const;
 
@@ -46,14 +46,28 @@ export function IntroScreen({ notConfigured }: { notConfigured?: boolean }) {
         }
       >
         {notConfigured ? <NotConfigured /> : null}
-        <View style={styles.hero}>
-          <View style={styles.photoFrame}>
-            {welcomePhoto ? <Image source={welcomePhoto} style={styles.photo} contentFit="cover" accessible={false} /> : null}
+        {look ? (
+          // A brand's own look: the photo square to the page, the wordmark in a notch of the
+          // top-left corner and the tag on the lower edge (the brand's site hero).
+          <View style={styles.heroFlat}>
+            <View style={[styles.photoFlat, { borderRadius: look.photo.radius }]}>
+              {welcomePhoto ? <Image source={welcomePhoto} style={styles.photo} contentFit="cover" accessible={false} /> : null}
+            </View>
+            <View style={styles.notch}>
+              <Wordmark height={46} />
+            </View>
+            <Sticker label={tr('v2.welcome.sticker')} color="cream" outlined style={styles.heroTag} />
           </View>
-          <Sticker label={tr('v2.welcome.sticker')} color="coral" rotate={-6} style={styles.heroSticker} />
-          <Illo name="sparkle" size={48} style={styles.heroSparkle} />
-        </View>
-        <Text style={t.overline}>{brand.programName}</Text>
+        ) : (
+          <View style={styles.hero}>
+            <View style={styles.photoFrame}>
+              {welcomePhoto ? <Image source={welcomePhoto} style={styles.photo} contentFit="cover" accessible={false} /> : null}
+            </View>
+            <Sticker label={tr('v2.welcome.sticker')} color="coral" rotate={-6} style={styles.heroSticker} />
+            <Illo name="sparkle" size={48} style={styles.heroSparkle} />
+          </View>
+        )}
+        <Text style={t.overline}>{caps(brand.programName)}</Text>
         <Text accessibilityRole="header" style={t.displayL}>
           {tr('v2.welcome.title')}
         </Text>
@@ -80,10 +94,14 @@ export function IntroScreen({ notConfigured }: { notConfigured?: boolean }) {
           {tr('v2.how.title')}
         </Text>
         {(['v2.how.1', 'v2.how.2', 'v2.how.3'] as const).map((key, i) => (
-          <View key={key} style={styles.stepRow}>
-            <View style={[styles.number, { backgroundColor: [c.sun, c.coral, c.mint][i] }]}>
-              <Text style={t.title}>{i + 1}</Text>
-            </View>
+          <View key={key} style={[styles.stepRow, look && styles.stepBox]}>
+            {look && decorArt(`step${i + 1}` as 'step1') ? (
+              <Illo name={decorArt(`step${i + 1}` as 'step1')} size={52} />
+            ) : (
+              <View style={[styles.number, { backgroundColor: [c.sun, c.coral, c.mint][i] }]}>
+                <Text style={t.title}>{i + 1}</Text>
+              </View>
+            )}
             <Text style={[t.bodyM, styles.flex]}>{tr(key, { points: formatPoints(config.pointsPerEuro, locale) })}</Text>
           </View>
         ))}
@@ -188,6 +206,20 @@ const styles = StyleSheet.create({
   photo: { width: '100%', height: '100%' },
   heroSticker: { position: 'absolute', right: 0, top: 0 },
   heroSparkle: { position: 'absolute', left: 0, bottom: 12 },
+  heroFlat: { height: 300, marginBottom: space[8], marginTop: space[8] },
+  photoFlat: { position: 'absolute', left: 0, right: 0, top: 22, bottom: 0, overflow: 'hidden', backgroundColor: c.sunken },
+  notch: {
+    position: 'absolute',
+    left: -6,
+    top: 0,
+    paddingLeft: 6,
+    paddingRight: 14,
+    paddingBottom: 8,
+    backgroundColor: c.app,
+    borderBottomRightRadius: 28,
+  },
+  heroTag: { position: 'absolute', right: 10, bottom: 8, alignSelf: 'auto' },
+  stepBox: { borderRadius: radius.lg, padding: space[12], ...raised() },
   stepRow: { flexDirection: 'row', alignItems: 'center', gap: space[12] },
   number: { width: 44, height: 44, borderRadius: 22, borderWidth: 2, borderColor: c.ink, alignItems: 'center', justifyContent: 'center' },
   ladder: { backgroundColor: c.surface, borderRadius: radius.lg, paddingHorizontal: 14, paddingVertical: 6, ...raised(4) },

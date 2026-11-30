@@ -1,3 +1,4 @@
+import { Image } from 'expo-image';
 import { Linking, Platform, StyleSheet, Text, View } from 'react-native';
 
 import { RemoteContent } from '../../components/RemoteContent';
@@ -11,6 +12,7 @@ import { useRemote } from '../../lib/useRemote';
 import { AppScreen, TitleRow } from '../chrome';
 import { c, radius, raised, space, t } from '../theme';
 import { decorArt, storeLooks } from '../art';
+import { storePhoto } from '../brandAssets';
 import { Icon, IconButton, Illo } from '../ui';
 
 function hoursLabel(store: StoreRow, tr: Translate, now: Date): string {
@@ -48,16 +50,18 @@ export function StoresScreen() {
                 const store = localStore(row, locale);
                 const look = looks[i % looks.length]!;
                 const hours = hoursLabel(store, tr, now);
+                const photo = storePhoto(row.code);
                 return (
-                  <View key={store.id} style={styles.card}>
-                    <View style={[styles.top, { backgroundColor: look.fill === 'sun' ? c.sun : c.mint }]}>
+                  <View key={store.id} style={[styles.card, photo ? styles.cardPhoto : null]}>
+                    {photo ? <Image source={photo} style={styles.photo} contentFit="cover" accessible={false} /> : null}
+                    <View style={[styles.top, { backgroundColor: photo ? c.surface : look.fill === 'sun' ? c.sun : c.mint }, photo ? styles.topPhoto : null]}>
                       <View style={styles.flex}>
                         <Text accessibilityRole="header" style={t.displayS}>
                           {store.name}
                         </Text>
                         {store.address ? <Text style={t.bodySStrong}>{store.address}</Text> : null}
                       </View>
-                      <Illo name={look.art} size={56} style={{ transform: [{ rotate: '8deg' }] }} />
+                      {photo ? null : <Illo name={look.art} size={56} style={{ transform: [{ rotate: '8deg' }] }} />}
                     </View>
                     <View style={styles.details}>
                       <View style={styles.hours}>
@@ -113,6 +117,9 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: radius.lg - 2,
     borderTopRightRadius: radius.lg - 2,
   },
+  cardPhoto: { overflow: 'hidden' },
+  photo: { width: '100%', aspectRatio: 1.8 },
+  topPhoto: { borderTopLeftRadius: 0, borderTopRightRadius: 0, paddingBottom: 0 },
   details: { padding: space[16], gap: space[12] },
   hours: { flexDirection: 'row', alignItems: 'center', gap: space[8] },
   actions: { flexDirection: 'row', alignItems: 'center', gap: space[12] },

@@ -18,6 +18,13 @@ const files: Record<string, number> = {
   PlaypenSans_600SemiBold: require('../../assets/fonts/PlaypenSans_600SemiBold_latin-greek.ttf'),
   PlaypenSans_700Bold: require('../../assets/fonts/PlaypenSans_700Bold_latin-greek.ttf'),
   PlaypenSans_800ExtraBold: require('../../assets/fonts/PlaypenSans_800ExtraBold_latin-greek.ttf'),
+  // Commissioner (OFL), subset to Latin + Greek: assets/fonts/Commissioner-OFL.txt
+  Commissioner_400Regular: require('../../assets/fonts/Commissioner_400Regular_latin-greek.ttf'),
+  Commissioner_600SemiBold: require('../../assets/fonts/Commissioner_600SemiBold_latin-greek.ttf'),
+  Commissioner_700Bold: require('../../assets/fonts/Commissioner_700Bold_latin-greek.ttf'),
+  Commissioner_800ExtraBold: require('../../assets/fonts/Commissioner_800ExtraBold_latin-greek.ttf'),
+  // Roboto Condensed (OFL), subset to Latin + Greek: assets/fonts/RobotoCondensed-OFL.txt
+  RobotoCondensed_700Bold: require('../../assets/fonts/RobotoCondensed_700Bold_latin-greek.ttf'),
 };
 
 export const fontFamilies = [

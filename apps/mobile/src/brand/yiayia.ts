@@ -7,9 +7,8 @@ import { mark, wordmark } from './yiayiaPaths';
  * Υιάγια (Home of Meatballs, yiayiameatballs.gr): the site's palette (cream #fff3ea,
  * coral #f69893, coral-dark #e9827c, salmon #f9cec2, ink #231f20), the grandmother's
  * head as the mark and the «Υιάγια» wordmark (yiayiaPaths.ts). The coral is light, so
- * text on it is ink, and brand-coloured text uses a deeper rose (#a8323c, 6:1 on cream).
- * The site's fonts (Cooper Nouveau, Asty, DIN) are licensed: the app keeps the bundled
- * Manrope / M PLUS Rounded 1c / Playpen Sans.
+ * text on it is ink, and coral text uses a deeper coral (#b5433f, 5:1 on cream).
+ * Its own look (v2.look) follows the site and Instagram, not Koala's: see docs/yiayia/brand.md.
  */
 export const yiayia: BrandDefinition = {
   slug: 'yiayia',
@@ -26,32 +25,37 @@ export const yiayia: BrandDefinition = {
     scrim: 'rgba(35, 31, 32, 0.45)',
     header: '#f69893',
     onHeader: '#231f20',
-    card: '#f69893',
+    card: '#fbebdc',
     onCard: '#231f20',
     gift: '#f9cec2',
     onGift: '#231f20',
     primary: '#f69893',
     onPrimary: '#231f20',
     outline: '#231f20',
-    accent: '#a8323c',
+    accent: '#b5433f',
     pressed: '#e9827c',
     onPressed: '#231f20',
     logo: '#f69893',
     logoOnHeader: '#231f20',
     themeColor: '#f69893',
   },
-  shape: { borderWidth: 2, borderColor: '#231f20', offsetShadow: true, outlineWidth: 2 },
+  shape: { borderWidth: 1.5, borderColor: '#231f20', offsetShadow: false, outlineWidth: 1.5 },
+  // The site's faces (Asty, Cooper Nouveau, DIN Alternate) are licensed for the web only; the app
+  // uses the nearest free ones with Greek: Commissioner for Asty, Roboto Condensed for DIN.
   fonts: {
-    body: { 500: 'Manrope_500Medium', 700: 'Manrope_700Bold', 800: 'Manrope_800ExtraBold' },
-    display: { 500: 'MPLUSRounded1c_700Bold', 700: 'MPLUSRounded1c_700Bold', 800: 'MPLUSRounded1c_800ExtraBold' },
-    webBodyStack: 'Manrope, system-ui, sans-serif',
-    webDisplayStack: '"M PLUS Rounded 1c", system-ui, sans-serif',
+    body: { 500: 'Commissioner_400Regular', 700: 'Commissioner_700Bold', 800: 'Commissioner_800ExtraBold' },
+    display: { 500: 'Commissioner_600SemiBold', 700: 'Commissioner_700Bold', 800: 'Commissioner_700Bold' },
+    webBodyStack: 'Commissioner, "Helvetica Neue", Arial, sans-serif',
+    webDisplayStack: 'Commissioner, "Helvetica Neue", Arial, sans-serif',
   },
   logo: { mark, wordmark, wordmarkText: 'Υιάγια', widthScale: 1.6 },
   giftIcon: 'cup',
   // Legal entity: Yiayia's site gives the trade mark and address only; Dimos asks Yiayia (docs/yiayia/README.md).
   legal: { tradeName: 'Υιάγια — Home of Meatballs', company: null, address: null },
   v2: {
+    // The site's palette only: cream, coral, salmon, the card line and ink. Coral is light, so
+    // text on it is ink; coral text on the page uses a deeper coral (5:1 on cream, 5.5:1 on white).
+    // The accent roles of the shared screens (sun, coral, mint) map to the brand's pinks.
     colors: {
       app: '#fff3ea',
       surface: '#ffffff',
@@ -59,18 +63,18 @@ export const yiayia: BrandDefinition = {
       ink: '#231f20',
       muted: '#6b5a57',
       brand: '#f69893',
-      brandText: '#a8323c',
+      brandText: '#b5433f',
       brandPressed: '#e9827c',
       onBrand: '#231f20',
       onBrandSoft: '#231f20',
       border: '#8c7b78',
-      borderSubtle: '#f1dccf',
-      sun: '#f7d27a',
-      sunSoft: '#fcebbe',
-      coral: '#f69893',
-      coralSoft: '#f9cec2',
-      mint: '#a9d6b5',
-      mintSoft: '#e1f1e5',
+      borderSubtle: '#f6dfd2',
+      sun: '#f69893',
+      sunSoft: '#fde4dc',
+      coral: '#f9cec2',
+      coralSoft: '#fdeee8',
+      mint: '#fbebdc',
+      mintSoft: '#fff8f3',
       berry: '#e9827c',
       error: '#b42318',
       disabled: '#ead9cf',
@@ -79,56 +83,63 @@ export const yiayia: BrandDefinition = {
       scrim: 'rgba(35, 31, 32, 0.45)',
     },
     fonts: {
-      sticker: { 600: 'PlaypenSans_600SemiBold', 700: 'PlaypenSans_700Bold', 800: 'PlaypenSans_800ExtraBold' },
-      webStickerStack: '"Playpen Sans", "Comic Sans MS", system-ui, sans-serif',
-      displayBlack: 'MPLUSRounded1c_900Black',
+      // Labels, tags, buttons, prices and points: upper-case condensed, like the site's DIN.
+      sticker: { 600: 'RobotoCondensed_700Bold', 700: 'RobotoCondensed_700Bold', 800: 'RobotoCondensed_700Bold' },
+      webStickerStack: '"Roboto Condensed", "Arial Narrow", sans-serif',
+      displayBlack: 'RobotoCondensed_700Bold',
     },
     tiers: {
-      classic: { color: 'sun', icon: 'sparkle' },
-      gold: { color: 'mint', icon: 'leaf' },
-      club: { color: 'berry', icon: 'leaf' },
+      classic: { color: 'mint', icon: 'sparkle' },
+      gold: { color: 'coral', icon: 'leaf' },
+      club: { color: 'sun', icon: 'leaf' },
     },
     art: {
       byCategory: {
         'soft-drinks': 'soda',
-        desserts: 'rice-pudding',
+        desserts: 'dessert',
         sides: 'fries',
         salads: 'salad',
         kayianas: 'pan',
         keftedakia: 'meatballs',
         sandwiches: 'sandwich',
         pastas: 'pasta',
-        specials: 'pita',
+        specials: 'plate',
         kouvadakia: 'bucket',
       },
       fallback: 'meatballs',
-      tile: {
-        meatballs: 'sun',
-        bucket: 'mint',
-        sandwich: 'mint',
-        pasta: 'mint',
-        pita: 'coral',
-        pan: 'sun',
-        'rice-pudding': 'coral',
-        soda: 'sun',
-        fries: 'mint',
-        salad: 'coral',
-        heart: 'sun',
-      },
-      gift: 'rice-pudding',
+      // Every drawing sits on the same soft cream disc (the site's icons sit on the page).
+      tile: Object.fromEntries(
+        ['soda', 'dessert', 'fries', 'salad', 'pan', 'meatballs', 'sandwich', 'pasta', 'plate', 'bucket'].map((k) => [k, 'mint' as const]),
+      ),
+      gift: 'dessert',
       decor: {
         hero: 'meatballs',
-        treat: 'rice-pudding',
+        treat: 'plate',
         sprig: 'sprig',
-        sprigOnBrand: 'sprig-light',
-        steam: 'steam',
-        stores: [
-          { fill: 'sun', art: 'meatballs' },
-          { fill: 'mint', art: 'bucket' },
-        ],
+        sprigOnBrand: 'sprig-card',
+        steam: 'meatball',
+        signIn: 'phone',
+        step1: 'bag',
+        step2: 'meatball-cluster',
+        step3: 'chef-hat',
+        stores: [{ fill: 'mint', art: 'meatballs' }],
       },
     },
     lockup: { mark: '#231f20', wordmark: '#f69893', markOnBrand: '#231f20', wordmarkOnBrand: '#fff3ea' },
+    // yiayiameatballs.gr: flat cards with a thin coral line, ink-outlined pill buttons in upper
+    // case, coral headings, no tilt and no sparkles; the badge and the lace on the opening screen.
+    look: {
+      surface: 'line',
+      line: { width: 1.5, color: '#f69893' },
+      control: { width: 1.5, color: '#231f20' },
+      radius: 24,
+      stickers: 'flat',
+      buttonCase: 'upper',
+      headings: 'brand',
+      sparkles: false,
+      splash: 'badge',
+      photo: { radius: 32 },
+    },
   },
   copy: { el: yiayiaEl, en: yiayiaEn },
 };
