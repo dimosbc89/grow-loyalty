@@ -88,7 +88,8 @@ jobs:
       - uses: supabase/setup-cli@v1
         if: env.SUPABASE_ACCESS_TOKEN != ''
         with:
-          version: latest
+          # A fixed version: "latest" asks GitHub's API, which rate-limits (30 Nov 2026 deploy failed on it).
+          version: 3.4.0
       - name: Deploy Edge Functions
         if: env.SUPABASE_ACCESS_TOKEN != ''
         run: |
