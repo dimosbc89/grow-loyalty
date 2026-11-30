@@ -13,7 +13,8 @@ Studied on 30 Nov 2026 from yiayiameatballs.gr (site, `css/site.css`, `assets/sv
 | Buttons | pills: outlined in ink with ink caps (ORDER ONLINE, READ MORE), or coral filled (active tab) | Primary: coral pill, ink caps. Secondary: ink-outlined pill. Text links: underlined, sentence case |
 | Cards | flat, rounded (radius 30–40), thin coral outline (the "12+ εκδοχές" boxes) | Flat, radius 24, 1.5 px coral outline, no shadow |
 | Drawings | thin ink line, white fill, coral meatballs with ink curls and dashes (pan, bucket, plate, Yiayia on the phone, sprigs, icons) | The site's own drawings (`src/brand/yiayiaArt.ts`). Soda, dessert, fries, salad and pasta are ours, in the same style |
-| Patterns | lace border in white on coral (footer), round badge, the cursive loops of the bowls | Opening screen: coral, the badge, lace along the bottom (`apps/mobile/brands/yiayia/splash-*.png`) |
+| Patterns | lace border in white on coral (footer), round badge, the cursive loops of the bowls | Opening screen: coral, the badge, lace along the top (upside down) and the bottom (`apps/mobile/brands/yiayia/splash-*.png`) |
+| Lettering | Instagram posts (e.g. «Our heart belongs to keftedakia, but pasta»): solid condensed capitals, one big outlined word, a handwritten line in cream | Opening screen tagline: «ΜΙΚΡΕΣ ΜΠΟΥΚΙΕΣ, / ΜΕΓΑΛΑ (outlined) / ταξίδια.», pictures drawn from `apps/mobile/brands/yiayia/splash/lettering.html` by `render.mjs` (1 Dec 2026) |
 | Photos | coral bowls, the store front with the neon sign, big rounded corners | Welcome photo from the site hero, with the wordmark in a notch of the corner (as on the site). Store card: the store-front photo |
 
 Not used for Yiayia (Koala's look): 2 px ink outlines with a hard drop shadow, tilted stickers in a handwritten face, yellow and mint, sparkles, confetti, starbursts.
@@ -27,5 +28,6 @@ Each build carries only its own brand's drawings (`src/v2/art.ts` picks the set 
 ## Fonts and licences
 
 - Commissioner and Roboto Condensed: SIL Open Font License, subset to Latin + Greek (`apps/mobile/assets/fonts/*-OFL.txt`).
+- Opening-screen lettering: Fira Sans Extra Condensed Bold and Mynerve, SIL Open Font License (`apps/mobile/brands/yiayia/splash/fonts/`). They are drawn into the pictures, not loaded by the app. A new tagline (`v2.splash.tagline`) needs the words in `lettering.html` and a new `render.mjs` run; a test checks they match.
 - Yiayia's own faces (Asty CF, Cooper Nouveau, DIN Alternate) are licensed for their website. If Yiayia holds app licences, they can replace the free ones.
 - The drawings, badge, lace, photos and logo belong to Yiayia; they come from the site GROW built for them.

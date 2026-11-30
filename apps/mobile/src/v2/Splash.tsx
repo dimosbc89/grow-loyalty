@@ -31,14 +31,19 @@ export function Splash() {
 }
 
 function SplashOverlay() {
-  const { t: tr } = useI18n();
+  const { t: tr, locale } = useI18n();
   const { auth, member } = useSession();
   // The window size draws the first frame; the overlay's own size (onLayout) then wins,
   // since it is the area actually covered (e.g. without Android's navigation bar).
   const win = useWindowDimensions();
   const [measured, setMeasured] = useState<{ width: number; height: number } | null>(null);
   const size = measured ?? win;
-  const layout = splashLayout(size.width, size.height, brand.logo.mark.width / brand.logo.mark.height);
+  // A brand's own look (Yiayia): its badge, lace top and bottom, the tagline as lettering.
+  const art = look ? splashPictures : undefined;
+  const letters = art?.lettering?.[locale];
+  const lettered = Boolean(letters);
+  const markCentre = art?.badgeCentreY ?? splashMark.top + splashMark.height / 2;
+  const layout = splashLayout(size.width, size.height, brand.logo.mark.width / brand.logo.mark.height, markCentre);
 
   const intro = useRef(new Animated.Value(0)).current;
   const fade = useRef(new Animated.Value(1)).current;
@@ -53,7 +58,8 @@ function SplashOverlay() {
     const play = (reduceMotion: boolean) => {
       if (cancelled) return;
       if (reduceMotion) intro.setValue(1);
-      else Animated.timing(intro, { toValue: 1, duration: 650, delay: 100, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start();
+      // The lettering arrives line by line, so a brand with it gets a longer opening.
+      else Animated.timing(intro, { toValue: 1, duration: lettered ? 1000 : 650, delay: 100, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start();
     };
     AccessibilityInfo.isReduceMotionEnabled().then(play, () => play(true));
     const min = setTimeout(() => setMinDone(true), MIN_MS);
@@ -63,7 +69,7 @@ function SplashOverlay() {
       clearTimeout(min);
       clearTimeout(max);
     };
-  }, [intro]);
+  }, [intro, lettered]);
 
   useEffect(() => {
     if (!leave) return;
@@ -78,6 +84,11 @@ function SplashOverlay() {
   const appear = intro.interpolate({ inputRange: [0, 0.45, 1], outputRange: [0, 0, 1] });
   const pop = intro.interpolate({ inputRange: [0, 0.45, 1], outputRange: [0.6, 0.6, 1] });
   const markFade = intro.interpolate({ inputRange: [0, 0.5, 0.8], outputRange: [1, 1, 0] });
+  // The lace comes in from the edges; each line of lettering rises in after the one before.
+  const laceIn = intro.interpolate({ inputRange: [0, 0.6], outputRange: [1, 0], extrapolate: 'clamp' });
+  const lineIn = (i: number) => intro.interpolate({ inputRange: [0.45 + i * 0.13, 0.75 + i * 0.1], outputRange: [0, 1], extrapolate: 'clamp' });
+  const laceWidth = art ? size.width * art.patternScale : 0;
+  const laceHeight = art ? laceWidth / art.patternAspect : 0;
 
   return (
     <Animated.View
@@ -89,7 +100,7 @@ function SplashOverlay() {
       }}
       accessible
       accessibilityRole="image"
-      accessibilityLabel={brand.programName}
+      accessibilityLabel={letters ? `${brand.programName}. ${tr('v2.splash.tagline')}` : brand.programName}
     >
       <StatusBar style={isDark(c.onBrandSoft) ? 'dark' : 'light'} />
       {size.width > 0 && size.height > 0 ? (
@@ -98,10 +109,15 @@ function SplashOverlay() {
           accessibilityElementsHidden
           importantForAccessibility="no-hide-descendants"
         >
-          {look && splashPictures ? (
+          {art ? (
             // A brand's own look: its badge where the mark lands, the mark fading into it.
-            <Animated.View style={[styles.badge, { opacity: appear, transform: [{ scale: pop }] }]}>
-              <Image source={splashPictures.badge} style={styles.badgeImage} contentFit="contain" accessible={false} />
+            <Animated.View
+              style={[
+                styles.badge,
+                { left: (splashFrame.width - art.badgeSize) / 2, top: art.badgeCentreY - art.badgeSize / 2, opacity: appear, transform: [{ scale: pop }] },
+              ]}
+            >
+              <Image source={art.badge} style={{ width: art.badgeSize, height: art.badgeSize }} contentFit="contain" accessible={false} />
             </Animated.View>
           ) : null}
           {(look ? [] : splashDecos).map((d) => (
@@ -112,7 +128,7 @@ function SplashOverlay() {
               <Illo name={'role' in d ? decorArt(d.role) : d.name} size={d.size} />
             </Animated.View>
           ))}
-          <View style={styles.brand}>
+          <View style={[styles.brand, { top: markCentre - splashMark.height / 2 }]}>
             <Animated.View style={{ transform: [{ translateY: markTranslateY }, { scale: markScale }], opacity: look ? markFade : 1 }}>
               <LogoMark height={splashMark.height} color={brand.v2?.lockup?.markOnBrand ?? c.onBrandSoft} />
             </Animated.View>
@@ -130,14 +146,44 @@ function SplashOverlay() {
               </Animated.View>
             )}
           </View>
-          <Animated.Text style={[look ? [t.sticker, styles.taglineLabel] : t.hand, styles.tagline, { opacity: appear }]}>{look ? caps(tr('v2.splash.tagline')) : tr('v2.splash.tagline')}</Animated.Text>
+          {letters ? (
+            letters.map((p, i) => {
+              const shown = lineIn(i);
+              const rise = shown.interpolate({ inputRange: [0, 1], outputRange: [14, 0] });
+              return (
+                <Animated.View key={i} style={{ position: 'absolute', left: p.left, top: p.top, opacity: shown, transform: [{ translateY: rise }] }}>
+                  <Image source={p.source} style={{ width: p.width, height: p.height }} contentFit="contain" accessible={false} />
+                </Animated.View>
+              );
+            })
+          ) : (
+            <Animated.Text style={[look ? [t.sticker, styles.taglineLabel] : t.hand, styles.tagline, { opacity: appear }]}>
+              {look ? caps(tr('v2.splash.tagline')) : tr('v2.splash.tagline')}
+            </Animated.Text>
+          )}
         </View>
       ) : null}
-      {look && splashPictures && size.width > 0 ? (
-        // The brand's pattern along the bottom, edge to edge (its site footer).
-        <Animated.View style={[styles.pattern, { opacity: appear }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-          <Image source={splashPictures.pattern} style={{ width: size.width, height: size.width / splashPictures.patternAspect }} contentFit="fill" accessible={false} />
-        </Animated.View>
+      {art && size.width > 0 ? (
+        // The brand's lace (its site footer) along the bottom and, upside down, along the top,
+        // edge to edge on any screen, sliding in from the edges.
+        <>
+          <Animated.View
+            style={[styles.pattern, { bottom: 0, left: (size.width - laceWidth) / 2, opacity: appear, transform: [{ translateY: Animated.multiply(laceIn, laceHeight) }] }]}
+            accessibilityElementsHidden
+            importantForAccessibility="no-hide-descendants"
+          >
+            <Image source={art.pattern} style={{ width: laceWidth, height: laceHeight }} contentFit="fill" accessible={false} />
+          </Animated.View>
+          {art.patternTop ? (
+            <Animated.View
+              style={[styles.pattern, { top: 0, left: (size.width - laceWidth) / 2, opacity: appear, transform: [{ translateY: Animated.multiply(laceIn, -laceHeight) }] }]}
+              accessibilityElementsHidden
+              importantForAccessibility="no-hide-descendants"
+            >
+              <Image source={art.pattern} style={{ width: laceWidth, height: laceHeight, transform: [{ scaleY: -1 }] }} contentFit="fill" accessible={false} />
+            </Animated.View>
+          ) : null}
+        </>
       ) : null}
     </Animated.View>
   );
@@ -149,19 +195,15 @@ function isDark(hex: string): boolean {
   return 0.299 * r! + 0.587 * g! + 0.114 * b! < 128;
 }
 
-/** Size of the brand badge of a brand's own look, centred where the mark lands. */
-const splashBadge = 260;
-
 const styles = StyleSheet.create({
   root: { backgroundColor: c.brand, zIndex: 100, elevation: 100 },
   frame: { position: 'absolute', width: splashFrame.width, height: splashFrame.height },
-  brand: { position: 'absolute', left: 0, right: 0, top: splashMark.top, alignItems: 'center' },
+  brand: { position: 'absolute', left: 0, right: 0, alignItems: 'center' },
   wordmark: { marginTop: 10, color: c.onBrandSoft },
   wordmarkShape: { marginTop: 12 },
   sticker: { alignSelf: 'center' },
   tagline: { position: 'absolute', left: 16, right: 16, top: 766, textAlign: 'center', color: c.onBrandSoft },
   taglineLabel: { top: 640, fontSize: 18, lineHeight: 22, letterSpacing: 1.6 },
-  badge: { position: 'absolute', left: (splashFrame.width - splashBadge) / 2, top: splashMark.top + splashMark.height / 2 - splashBadge / 2 },
-  badgeImage: { width: splashBadge, height: splashBadge },
-  pattern: { position: 'absolute', left: 0, right: 0, bottom: 0 },
+  badge: { position: 'absolute' },
+  pattern: { position: 'absolute' },
 });

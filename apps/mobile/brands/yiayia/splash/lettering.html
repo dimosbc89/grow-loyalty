@@ -1,0 +1,46 @@
+<!doctype html>
+<!--
+  Yiayia's opening-screen lettering, in the style of the brand's Instagram posts:
+  a solid condensed line, one big outlined word, a handwritten line.
+  render.mjs draws each line to a transparent PNG (?lang=el|en) and writes
+  lettering.json with each picture's box in the 390 × 844 splash frame.
+  Fonts: Fira Sans Extra Condensed Bold and Mynerve (both SIL OFL 1.1, fonts/).
+-->
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: 'Fira X'; font-weight: 700; src: url(fonts/fira-sans-extra-condensed-greek-700-normal.woff2); unicode-range: U+0370-03FF, U+1F00-1FFF; }
+  @font-face { font-family: 'Fira X'; font-weight: 700; src: url(fonts/fira-sans-extra-condensed-latin-700-normal.woff2); unicode-range: U+0000-00FF, U+2000-206F; }
+  @font-face { font-family: 'Mynerve'; src: url(fonts/mynerve-greek-400-normal.woff2); unicode-range: U+0370-03FF, U+1F00-1FFF; }
+  @font-face { font-family: 'Mynerve'; src: url(fonts/mynerve-latin-400-normal.woff2); unicode-range: U+0000-00FF, U+2000-206F; }
+  html, body { margin: 0; background: transparent; }
+  .frame { position: relative; width: 390px; height: 844px; }
+  .line { position: absolute; padding: 4px 6px; color: #fff3ea; white-space: nowrap; }
+  .solid { font: 700 44px/1 'Fira X'; letter-spacing: 0.5px; }
+  .outline { font: 700 106px/1 'Fira X'; letter-spacing: 1px; color: transparent; -webkit-text-stroke: 1.6px #fff3ea; }
+  .hand { font: 44px/1.15 'Mynerve'; transform: rotate(-4deg); }
+</style>
+<div class="frame">
+  <div class="line solid" id="l1"></div>
+  <div class="line outline" id="l2"></div>
+  <div class="line hand" id="l3"></div>
+</div>
+<script>
+  // The tagline (v2.splash.tagline in src/brand/yiayia.<lang>.json), split for the lettering.
+  const words = {
+    el: ['ΜΙΚΡΕΣ ΜΠΟΥΚΙΕΣ,', 'ΜΕΓΑΛΑ', 'ταξίδια.'],
+    en: ['SMALL BITES,', 'BIG', 'journeys.'],
+  };
+  const lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'el';
+  const [l1, l2, l3] = ['l1', 'l2', 'l3'].map((id) => document.getElementById(id));
+  [l1.textContent, l2.textContent, l3.textContent] = words[lang];
+  document.fonts.ready.then(() => {
+    const centre = (el, top) => { el.style.top = top + 'px'; el.style.left = (390 - el.offsetWidth) / 2 + 'px'; };
+    centre(l1, 468);
+    centre(l2, 516);
+    // The handwriting tucks under the end of the outlined word and runs past it, as in the posts.
+    const right = l2.offsetLeft + l2.offsetWidth - 8;
+    l3.style.top = '610px';
+    l3.style.left = Math.max(24, Math.min(right - l3.offsetWidth * 0.6, 390 - 24 - l3.offsetWidth)) + 'px';
+    document.body.dataset.ready = '1';
+  });
+</script>

@@ -5,6 +5,10 @@ import { brands } from '../src/brand';
 import { koalaArt } from '../src/brand/koalaArt';
 import { yiayiaArt } from '../src/brand/yiayiaArt';
 import { nativeSplashMarkWidth, splashDecos, splashFrame, splashLayout, splashMark } from '../src/v2/splashLayout';
+import yiayiaLetteringHtml from '../brands/yiayia/splash/lettering.html?raw';
+import yiayiaLettering from '../brands/yiayia/splash/lettering.json';
+import yiayiaEl from '../src/brand/yiayia.el.json';
+import yiayiaEn from '../src/brand/yiayia.en.json';
 
 const native = import.meta.glob<{ iconBackground: string }>('../brands/*/native.json', { eager: true, import: 'default' });
 
@@ -59,5 +63,26 @@ describe('opening screen (Figma 01 Splash)', () => {
     for (const store of decor.stores ?? []) expect(yiayiaArt[store.art], store.art).toBeDefined();
     const v2 = brands.yiayia!.v2!;
     for (const name of [...Object.values(v2.art.byCategory), v2.art.fallback, v2.art.gift]) expect(yiayiaArt[name], name).toBeDefined();
+  });
+
+  it("lands the mark on a brand's badge when it has one", () => {
+    const l = splashLayout(390, 844, 1, 276);
+    expect(l.markStart.translateY).toBeCloseTo(422 - 276, 9);
+  });
+
+  it("draws Yiayia's tagline as lettering inside the frame, in both languages", () => {
+    // Same words as v2.splash.tagline (accents and case aside), so the pictures never drift from the copy.
+    const plain = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[.,]/g, '').replace(/\s+/g, ' ').trim().toUpperCase();
+    const tagline = { el: yiayiaEl['v2.splash.tagline'], en: yiayiaEn['v2.splash.tagline'] };
+    for (const lang of ['el', 'en'] as const) {
+      const words = new RegExp(`${lang}: \\[([^\\]]*)\\]`).exec(yiayiaLetteringHtml)![1]!.match(/'([^']*)'/g)!.map((w) => w.slice(1, -1));
+      expect(plain(words.join(' ')), lang).toBe(plain(tagline[lang]));
+      expect(yiayiaLettering[lang]).toHaveLength(3);
+      for (const b of yiayiaLettering[lang]) {
+        expect(b.left).toBeGreaterThanOrEqual(0);
+        expect(b.left + b.width).toBeLessThanOrEqual(splashFrame.width);
+        expect(b.top + b.height).toBeLessThanOrEqual(splashFrame.height);
+      }
+    }
   });
 });

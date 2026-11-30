@@ -40,10 +40,16 @@ export interface SplashLayout {
 
 /**
  * @param markAspect the mark's width / height (brand.logo.mark)
+ * @param markCentre where the mark lands in the frame (y of its centre); a brand with its
+ * own look lands it on its badge (SplashArt.badgeCentreY)
  */
-export function splashLayout(screenWidth: number, screenHeight: number, markAspect: number): SplashLayout {
+export function splashLayout(
+  screenWidth: number,
+  screenHeight: number,
+  markAspect: number,
+  markCentre: number = splashMark.top + splashMark.height / 2,
+): SplashLayout {
   const scale = Math.min(screenWidth / splashFrame.width, screenHeight / splashFrame.height);
-  const markCentre = splashMark.top + splashMark.height / 2;
   const markWidth = splashMark.height * markAspect * scale;
   return {
     scale,
