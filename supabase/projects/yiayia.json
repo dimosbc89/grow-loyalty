@@ -12,8 +12,8 @@
   "redirectUrls": [
     "https://club.yiayiameatballs.gr/**",
     "https://admin.yiayiameatballs.gr/**",
-    "https://yiayia-meatballs.pages.dev/**",
-    "https://yiayia-meatballs-admin.pages.dev/**",
+    "https://yiayia-club.pages.dev/**",
+    "https://yiayia-club-admin.pages.dev/**",
     "yiayiameatballs://**",
     "http://localhost:8081/**",
     "http://localhost:3000/**"
@@ -21,8 +21,8 @@
   "allowedOrigins": [
     "https://club.yiayiameatballs.gr",
     "https://admin.yiayiameatballs.gr",
-    "https://yiayia-meatballs.pages.dev",
-    "https://yiayia-meatballs-admin.pages.dev",
+    "https://yiayia-club.pages.dev",
+    "https://yiayia-club-admin.pages.dev",
     "http://localhost:8081",
     "http://localhost:3000"
   ],

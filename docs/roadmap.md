@@ -148,7 +148,8 @@ Legend: **D** = Dimos · **C** = Claude · ☐ open · ☑ done
 - ☑ C: brand layer in the apps and back office (palette, logo shapes, illustrations, copy in Greek and English, icons, Wallet images); platform options `brandText`, `lockup`, `art.decor`
 - ☑ C: Supabase project `yiayia-meatballs`
 - ☐ C: CI deploy to `yiayia-meatballs` (migrations, API, Auth, seed, jobs); D: `SUPABASE_ACCESS_TOKEN_YIAYIA` if the shared token can't reach it
-- ☐ C: Cloudflare Pages + DNS `club.` / `admin.yiayiameatballs.gr`; Resend domain and `RESEND_API_KEY_YIAYIA`
+- ☑ C: Cloudflare Pages `yiayia-club` / `yiayia-club-admin` + DNS `club.` / `admin.yiayiameatballs.gr` (30 Nov)
+- ☐ C + D: Resend domain and `RESEND_API_KEY_YIAYIA`
 - ☐ C + D: native: EAS project, App Store Connect and Play records, Firebase, Wallet certificates, `REVIEW_SIGN_IN_CODE_YIAYIA`
 - ☐ D: answers from Yiayia: legal entity, support email, catalog and copy approval, photography, authorization letter
 

@@ -10,7 +10,7 @@ Third brand on the platform. Dimos asked on 30 Nov 2026 for the same setup as Ko
 | Supabase project | `gstvoomtfkofyrdmbbfo` (yiayia-meatballs, eu-central-1, GROW Agency org), settings in `supabase/projects/yiayia.json` |
 | Data | `data/yiayia/` (brand, store, menu, rewards, wallet colours) → `supabase/seed/yiayia.sql`, applied by CI to the new project |
 | Logo | the client's SVGs in `assets/brand/yiayia/` (grandmother's head = mark, «Υιάγια» = wordmark); shapes for the apps in `apps/mobile/src/brand/yiayiaPaths.ts` (test: `brand-paths.test.ts`) |
-| Web app / back office (planned) | https://club.yiayiameatballs.gr / https://admin.yiayiameatballs.gr (DNS in GROW's Cloudflare); Pages projects `yiayia-meatballs` / `yiayia-meatballs-admin` |
+| Web app / back office (planned) | https://club.yiayiameatballs.gr / https://admin.yiayiameatballs.gr (DNS in GROW's Cloudflare); Pages projects `yiayia-club` / `yiayia-club-admin` (`yiayia-meatballs` is the client's own site, yiayiameatballs.gr) |
 | Native identity | `online.growagency.yiayia`, scheme `yiayiameatballs://`, Expo slug `yiayia-meatballs` (`apps/mobile/brands/yiayia/native.json`), EAS profiles `yiayia` / `yiayia-preview` |
 
 ## Programme
@@ -53,7 +53,7 @@ Value back on spend: 7 % (Εγγόνι), 11 % (Αγαπημένο), 15 % (Καμ
 
 - ☑ Brand data, seed, brand layer in the app and back office, icons, Wallet images, EAS profiles; all tests green.
 - ☑ Supabase project created (same org as Overoll and Koala). CI applies the migrations, the function, the Auth settings and the seed on the next push to `main`, with `SUPABASE_ACCESS_TOKEN_YIAYIA` if set, otherwise `SUPABASE_ACCESS_TOKEN`.
-- ☐ Cloudflare Pages `yiayia-meatballs` and `yiayia-meatballs-admin`, DNS `club.` and `admin.yiayiameatballs.gr`.
+- ☑ Cloudflare Pages `yiayia-club` (https://yiayia-club.pages.dev) and `yiayia-club-admin` (https://yiayia-club-admin.pages.dev), built from `main` (30 Nov); custom domains `club.` and `admin.yiayiameatballs.gr` added with their CNAMEs.
 - ☐ Sign-in emails: Resend domain `yiayiameatballs.gr` and `RESEND_API_KEY_YIAYIA`; then `email.enabled: true` in `supabase/projects/yiayia.json`.
 - ☐ Native: EAS project (`easProjectId` in `native.json`), App Store Connect and Play app records, Firebase app (`google-services.json`), review sign-in code `REVIEW_SIGN_IN_CODE_YIAYIA`.
 - ☐ Wallet: Pass Type ID certificate (`APPLE_PASS_P12_YIAYIA`), Google Wallet class (issuer `3388000000023239253`).
