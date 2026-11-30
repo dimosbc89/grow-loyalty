@@ -246,7 +246,10 @@ export async function awardPoints(sql: Db, raw: AwardPointsInput): Promise<Award
             ) values (
               ${brand.id}, ${member.id}, 'welcome', ${reward.id}, ${i.now}, ${welcomeGiftExpiresAt(i.now, config)}, ${entry.id}
             )
-            on conflict (member_id, kind) do nothing
+            -- No conflict target: works with the old unique (member_id, kind) index and with the
+            -- welcome-only one of the mini game migration (20261130170000), so neither order of
+            -- deploying the function and the migration breaks the first purchase.
+            on conflict do nothing
             returning id
           `;
           if (gift) {
