@@ -14,6 +14,7 @@ The zone is managed by GROW in Cloudflare, so records are added there directly. 
 | 7 | TXT | `resend._domainkey` | `p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCkmn+SAb1v+V6esxohbFaz3MO1yxGtDhjfExin+5RWzGr0nJeIgDBVDEeS+MCwfDxGLAIWAg3eX7+DnRzkdvLLN/LeNoLPse+Cu+FumNfc25m9/VbKQux38RoSH2vdo74lI/FBxDDuEKj3Rc6EC+Usfy/1kpmQKoEVeE7PpWzRGwIDAQAB` | | DKIM for the sign-in emails from `app@koalacoffee.gr` (Resend, team growagency, eu-west-1) | added 12 Nov, Resend verified 12 Nov |
 | 8 | CNAME | `rsend` | `rsend-euw1.forge.rmta.net` | DNS only | Resend sending | added 12 Nov, Resend verified 12 Nov |
 | 9 | CNAME | `send` | `send.forge.rmta.net` | DNS only | Resend return path (its own SPF, separate from the root SPF) | added 12 Nov, Resend verified 12 Nov |
+| 10 | A | `webmail` | `176.119.210.91` | DNS only | Roundcube webmail on GROW's mail server, so store staff can read the till sign-in codes (Let's Encrypt certificate from Plesk, renewed automatically) | added 1 Dec |
 
 Not set on purpose:
 - Nothing on the root `koalacoffee.gr` or `www`: free for Koala's website later.
