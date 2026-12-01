@@ -60,7 +60,8 @@ The site's game (https://yiayiameatballs.gr/meatball-catcher/) as a fifth tab, �
 - ☑ Supabase project created (same org as Overoll and Koala). CI applies the migrations, the function, the Auth settings and the seed on the next push to `main`, with `SUPABASE_ACCESS_TOKEN_YIAYIA` if set, otherwise `SUPABASE_ACCESS_TOKEN`.
 - ☑ Cloudflare Pages `yiayia-club` (https://yiayia-club.pages.dev) and `yiayia-club-admin` (https://yiayia-club-admin.pages.dev), built from `main` (30 Nov); custom domains `club.` and `admin.yiayiameatballs.gr` added with their CNAMEs.
 - ☐ Sign-in emails: Resend domain `yiayiameatballs.gr` and `RESEND_API_KEY_YIAYIA`; then `email.enabled: true` in `supabase/projects/yiayia.json`.
-- ☐ Native: EAS project (`easProjectId` in `native.json`), App Store Connect and Play app records, Firebase app (`google-services.json`), review sign-in code `REVIEW_SIGN_IN_CODE_YIAYIA`.
+- ☑ Native: EAS project `yiayia-meatballs` on GROW's Expo account (grow-agency-lp), ID `3a4baade-4240-468d-ae22-543ea02a7adc` in `native.json` (1 Dec 2026); first store builds and an Android test APK started the same day from the "Native builds" workflow.
+- ☐ Native: App Store Connect and Play app records, Firebase app (`google-services.json`), push key linked on expo.dev, review sign-in code `REVIEW_SIGN_IN_CODE_YIAYIA`.
 - ☐ Wallet: Pass Type ID certificate (`APPLE_PASS_P12_YIAYIA`), Google Wallet class (issuer `3388000000023239253`).
 
 ## Questions for Yiayia (through Dimos)
