@@ -77,6 +77,10 @@ What the app collects, checked in the code: email, first name, account/member ID
 - [x] efood orders do **not** earn points; the tills use tablets and phones (Dimos, 13 Nov 2026).
 - [ ] Signed authorization letter for publishing (the App Review notes say it is available on request) the app from GROW AGENCY's store accounts.
 
+## Till devices and back-office access
+
+Added in the back office (Προσωπικό) on 1 Dec 2026, one till device per store: `agiosdimitrios@koalacoffee.gr` (Άγιος Δημήτριος) and `argyroupoli@koalacoffee.gr` (Αργυρούπολη). Each signs in once at https://admin.koalacoffee.gr/console with a code sent to that address, so both need a mailbox (or a forwarder) for `koalacoffee.gr` on GROW's mail server (Plesk, `cloud.growagency.online`) before the first sign-in; GROW's earlier test device `hello@growagency.online` stays on Άγιος Δημήτριος until removed. Still to add: Koala's HQ admins and store managers (emails from Koala), and the cashiers with PINs in Αργυρούπολη (Άγιος Δημήτριος has one test cashier). There are no passwords: everyone signs in with a code by email.
+
 ## Wallet passes
 
 Built 12 Nov 2026 (API contract v0.7). Google Wallet: GROW's issuer `3388000000023239253` (shared by the brands, each with its own loyalty class), service account `wallet-issuer@grow-wallet-514520.iam.gserviceaccount.com`, key in the GitHub secret `GOOGLE_WALLET_SERVICE_ACCOUNT` (12 Nov). Publishing access requested on 12 Nov (2–3 days); until then only users of the Pay & Wallet Console (ads@growdigital.gr) can save a pass. Apple Wallet: waits for the Pass Type ID `pass.online.growagency.koala` and its certificate (`APPLE_PASS_P12_KOALA`, `APPLE_PASS_P12_PASSWORD_KOALA`).
