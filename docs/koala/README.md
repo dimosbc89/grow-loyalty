@@ -84,7 +84,7 @@ Added in the back office (Προσωπικό) on 1 Dec 2026, one till device per
 
 ## Wallet passes
 
-Built 12 Nov 2026 (API contract v0.7). Google Wallet: GROW's issuer `3388000000023239253` (shared by the brands, each with its own loyalty class), service account `wallet-issuer@grow-wallet-514520.iam.gserviceaccount.com`, key in the GitHub secret `GOOGLE_WALLET_SERVICE_ACCOUNT` (12 Nov). Publishing access requested on 12 Nov (2–3 days); until then only users of the Pay & Wallet Console (ads@growdigital.gr) can save a pass. Apple Wallet: waits for the Pass Type ID `pass.online.growagency.koala` and its certificate (`APPLE_PASS_P12_KOALA`, `APPLE_PASS_P12_PASSWORD_KOALA`).
+Built 12 Nov 2026 (API contract v0.7). Google Wallet: GROW's issuer `3388000000023239253` (shared by the brands, each with its own loyalty class), service account `wallet-issuer@grow-wallet-514520.iam.gserviceaccount.com`, key in the GitHub secret `GOOGLE_WALLET_SERVICE_ACCOUNT` (12 Nov). Publishing access requested on 12 Nov; Dimos confirmed on 4 Dec 2026 that Google Wallet is live for Koala. Apple Wallet: live since 13 Nov 2026 (Pass Type ID `pass.online.growagency.koala`, certificate in `APPLE_PASS_P12_KOALA` / `APPLE_PASS_P12_PASSWORD_KOALA`; see Apple Wallet below).
 
 ## Push notifications
 
