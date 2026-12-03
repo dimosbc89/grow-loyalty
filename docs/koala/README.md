@@ -10,6 +10,7 @@ Second brand on the platform. Dimos decided on 11 Nov 2026 to build it for launc
 | Design | Figma `MHtMmw4vUc80oY5PuaBytx` (Koala Club — loyalty app concept), official logo mark `assets/brand/koala/` |
 | Pitch deck | https://claude.ai/artifact/3rpyBDM6n5R9CPucpx3TWH |
 | Web app / back office | https://club.koalacoffee.gr / https://admin.koalacoffee.gr (live 12 Nov 2026); `koala-club.pages.dev` / `koala-club-admin.pages.dev` still work |
+| App download page | https://club.koalacoffee.gr/app/ (for social media bios and posts): the App Store and Google Play buttons, the visitor's store first, Greek/English, a QR code on computers; static files in `apps/mobile/public-brands/koala/app/`, share image `app/img/og.jpg` |
 
 ## Programme
 

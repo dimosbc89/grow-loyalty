@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Koala Club · Κατέβασε το app</title>
+<meta name="description" content="Μάζευε πόντους σε κάθε Koala και κερνιέσαι καφέ, χειροποίητες ζύμες και γλυκά. Χειροποίητη ζύμη δώρο με την πρώτη αγορά.">
+<meta name="theme-color" content="#f8f1de">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://club.koalacoffee.gr/app/">
+<meta property="og:title" content="Koala Club · Κάθε καφές μετράει">
+<meta property="og:description" content="Κατέβασε το app, μάζευε πόντους και κερνιέσαι καφέ, χειροποίητες ζύμες και γλυκά.">
+<meta property="og:image" content="https://club.koalacoffee.gr/app/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6834007568">
+<link rel="preload" href="fonts/mplus-900.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: 'MPR'; font-weight: 900; font-display: swap; src: url(fonts/mplus-900.woff2) format('woff2'); }
+  @font-face { font-family: 'Comm'; font-weight: 400; font-display: swap; src: url(fonts/comm-400.woff2) format('woff2'); }
+  @font-face { font-family: 'Comm'; font-weight: 600; font-display: swap; src: url(fonts/comm-600.woff2) format('woff2'); }
+  @font-face { font-family: 'Comm'; font-weight: 700; font-display: swap; src: url(fonts/comm-700.woff2) format('woff2'); }
+  @font-face { font-family: 'Playpen'; font-weight: 700; font-display: swap; src: url(fonts/playpen-700.woff2) format('woff2'); }
+  :root { --green: #014a3a; --green2: #026852; --yellow: #ffc93c; --cream: #f8f1de; --paper: #fffcf4; --ink: #18261f; --muted: #4b5a52; --mint: #9eddc0; --line: #e6dac0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { font-family: 'Comm', system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--cream); line-height: 1.45; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 0 20px; }
+  [data-l] { display: none; } html[lang="el"] [data-l="el"], html[lang="en"] [data-l="en"] { display: revert; }
+
+  header { display: flex; align-items: center; justify-content: space-between; padding: calc(14px + env(safe-area-inset-top)) 0 6px; }
+  header .logo { height: 26px; width: auto; display: block; }
+  .lang { display: flex; border: 2px solid var(--green); border-radius: 999px; overflow: hidden; }
+  .lang button { all: unset; cursor: pointer; font: 700 13px 'Comm', sans-serif; padding: 5px 11px; color: var(--green); }
+  .lang button[aria-pressed="true"] { background: var(--green); color: var(--cream); }
+
+  .hero { padding: 20px 0 8px; text-align: center; }
+  .sticker { display: inline-block; font-family: 'Playpen', sans-serif; font-weight: 700; font-size: 15px; background: var(--yellow); color: var(--ink); border: 2px solid var(--ink); border-radius: 999px; padding: 6px 14px; transform: rotate(-2.5deg); box-shadow: 3px 3px 0 var(--ink); }
+  h1 { font-family: 'MPR', sans-serif; font-weight: 900; color: var(--green); font-size: clamp(38px, 11vw, 50px); line-height: 1.04; letter-spacing: -.01em; margin: 18px 0 12px; }
+  .lede { font-size: 17px; color: var(--muted); max-width: 360px; margin: 0 auto; }
+
+  .stores { display: grid; gap: 12px; margin: 22px 0 10px; }
+  .store { display: flex; align-items: center; gap: 14px; text-decoration: none; background: var(--ink); color: #fff; border-radius: 18px; padding: 12px 20px; min-height: 66px; box-shadow: 0 4px 0 #0d1612; transition: transform .08s; -webkit-tap-highlight-color: transparent; }
+  .store:active { transform: translateY(3px); box-shadow: 0 1px 0 #0d1612; }
+  .store.primary { background: var(--green2); box-shadow: 0 4px 0 var(--green); }
+  .store svg { flex: none; width: 30px; height: 30px; }
+  .store .t { display: flex; flex-direction: column; text-align: left; line-height: 1.1; }
+  .store .t small { font-size: 12.5px; font-weight: 600; opacity: .85; }
+  .store .t b { font-size: 22px; font-weight: 700; letter-spacing: -.01em; }
+  .store .arrow { margin-left: auto; font-size: 22px; opacity: .7; }
+  .meta { font-size: 13.5px; color: var(--muted); text-align: center; }
+
+  .phones { position: relative; height: 430px; margin: 26px auto 0; max-width: 380px; }
+  .phones .disc { position: absolute; left: 50%; top: 60px; width: 330px; height: 330px; margin-left: -165px; border-radius: 50%; background: var(--mint); }
+  .phone { position: absolute; width: 178px; border-radius: 30px; padding: 6px; background: var(--ink); box-shadow: 0 24px 50px rgba(1,74,58,.28); }
+  .phone img { display: block; width: 100%; height: auto; border-radius: 24px; aspect-ratio: 1206 / 2622; }
+  .phone.a { left: 50%; margin-left: -168px; top: 22px; transform: rotate(-6deg); }
+  .phone.b { left: 50%; margin-left: -6px; top: 46px; transform: rotate(5deg); }
+  .gift { position: absolute; right: -4px; top: 0; width: 132px; font-family: 'Playpen', sans-serif; font-weight: 700; font-size: 14px; line-height: 1.2; background: var(--yellow); border: 2px solid var(--ink); border-radius: 18px; padding: 10px 12px; transform: rotate(6deg); box-shadow: 3px 3px 0 var(--ink); z-index: 2; text-align: left; }
+
+  section.card { background: var(--paper); border: 2px solid var(--ink); border-radius: 26px; box-shadow: 4px 4px 0 var(--ink); padding: 22px; margin: 28px 0 0; }
+  h2 { font-family: 'MPR', sans-serif; font-weight: 900; color: var(--green); font-size: 26px; line-height: 1.1; margin-bottom: 14px; }
+  ol.steps { list-style: none; display: grid; gap: 14px; counter-reset: s; }
+  ol.steps li { display: flex; gap: 14px; align-items: flex-start; font-size: 16px; }
+  ol.steps li::before { counter-increment: s; content: counter(s); flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--green); color: var(--cream); font: 700 16px 'Playpen', sans-serif; display: flex; align-items: center; justify-content: center; margin-top: -2px; }
+  .tiers { display: grid; gap: 10px; }
+  .tier { display: flex; align-items: center; gap: 12px; border-radius: 16px; padding: 12px 14px; background: var(--cream); border: 2px solid var(--line); }
+  .tier b { font-family: 'Playpen', sans-serif; font-size: 17px; min-width: 76px; }
+  .tier span { font-size: 14.5px; color: var(--muted); }
+  .tier.local { background: #fff3cf; border-color: var(--yellow); }
+  .tier.legend { background: var(--green2); border-color: var(--green2); color: var(--cream); }
+  .tier.legend span { color: #d8eee3; }
+  .web { margin-top: 24px; text-align: center; font-size: 15px; color: var(--muted); }
+  .web a { color: var(--green2); font-weight: 700; }
+
+  footer { margin-top: 36px; padding: 28px 0 calc(110px + env(safe-area-inset-bottom)); background: var(--green); color: var(--cream); text-align: center; }
+  footer .logo { height: 24px; margin: 0 auto 14px; display: block; }
+  footer p { font-size: 14px; opacity: .9; }
+  footer .links { margin-top: 12px; font-size: 13px; }
+  footer .links a { color: var(--mint); margin: 0 8px; }
+
+  .sticky { position: fixed; left: 0; right: 0; bottom: 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(248,241,222,.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--line); transform: translateY(110%); transition: transform .25s ease; z-index: 10; }
+  .sticky.show { transform: none; }
+  .sticky .store { max-width: 448px; margin: 0 auto; min-height: 56px; }
+
+  .qr { display: none; }
+  @media (min-width: 900px) {
+    body { padding-top: 24px; }
+    .wrap { max-width: 1040px; display: grid; grid-template-columns: 1fr 420px; column-gap: 64px; align-items: start; }
+    header { grid-column: 1 / -1; }
+    .hero { text-align: left; padding-top: 40px; }
+    .lede { margin: 0; max-width: 460px; }
+    .stores { grid-template-columns: 1fr 1fr; max-width: 520px; }
+    .meta { text-align: left; }
+    .phones { grid-row: 2 / span 2; grid-column: 2; margin-top: 50px; height: 520px; transform: scale(1.15); transform-origin: top center; }
+    .qr { display: flex; gap: 16px; align-items: center; margin-top: 22px; background: var(--paper); border: 2px solid var(--ink); border-radius: 20px; padding: 14px; max-width: 520px; box-shadow: 4px 4px 0 var(--ink); }
+    .qr img { width: 96px; height: 96px; }
+    .qr p { font-size: 15px; color: var(--muted); }
+    .qr p b { color: var(--ink); display: block; font-size: 17px; }
+    .more { grid-column: 1; }
+    .sticky { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="logo" src="img/lockup.svg" alt="Koala Coffee" width="205" height="28">
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set="el" aria-pressed="true">ΕΛ</button><button type="button" data-set="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <main class="hero" id="top">
+    <span class="sticker"><span data-l="el">Δωρεάν · Koala Club</span><span data-l="en">Free · Koala Club</span></span>
+    <h1><span data-l="el">Κάθε καφές μετράει.</span><span data-l="en">Every coffee counts.</span></h1>
+    <p class="lede"><span data-l="el">Κατέβασε το Koala Club, μάζευε πόντους σε κάθε αγορά και κερνιέσαι καφέ, χειροποίητες ζύμες και γλυκά.</span><span data-l="en">Get the Koala Club app, collect points every time you buy and swap them for coffee, handmade pastries and sweets.</span></p>
+
+    <div class="stores" id="stores">
+      <a class="store" data-os="ios" href="https://apps.apple.com/gr/app/koala-club/id6834007568" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.73c-.02-2.24 1.83-3.32 1.91-3.37-1.04-1.52-2.66-1.73-3.24-1.75-1.38-.14-2.69.81-3.39.81-.7 0-1.78-.79-2.92-.77-1.5.02-2.89.87-3.66 2.22-1.56 2.71-.4 6.72 1.12 8.92.74 1.08 1.63 2.29 2.79 2.24 1.12-.04 1.54-.72 2.89-.72s1.73.72 2.92.7c1.2-.02 1.97-1.1 2.71-2.18.85-1.25 1.2-2.46 1.22-2.52-.03-.01-2.33-.9-2.35-3.58zM14.15 6.16c.62-.75 1.03-1.79.92-2.83-.89.04-1.97.59-2.6 1.34-.57.66-1.07 1.72-.94 2.74.99.08 2-.5 2.62-1.25z"/></svg>
+        <span class="t"><small data-l="el">Λήψη από το</small><small data-l="en">Download on the</small><b>App Store</b></span><span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="store" data-os="android" href="https://play.google.com/store/apps/details?id=online.growagency.koala&amp;referrer=utm_source%3Dlanding%26utm_medium%3Dsocial" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 2.2c-.2.2-.3.6-.3 1v17.6c0 .4.1.8.3 1l9.7-9.8z"/><path fill="#FBBC04" d="M16.5 15.2l-3.2-3.2 3.2-3.2 3.9 2.2c1.1.6 1.1 1.6 0 2.2z"/><path fill="#EA4335" d="M16.5 15.2L13.3 12l-9.7 9.8c.4.4 1 .4 1.7 0z"/><path fill="#4285F4" d="M16.5 8.8L5.3 2.2c-.7-.4-1.3-.4-1.7 0l9.7 9.8z"/></svg>
+        <span class="t"><small data-l="el">Διαθέσιμο στο</small><small data-l="en">Get it on</small><b>Google Play</b></span><span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+    <p class="meta" data-l="el">Δωρεάν · Χωρίς κωδικό πρόσβασης · Ελληνικά &amp; English</p>
+    <p class="meta" data-l="en">Free · No password · Greek &amp; English</p>
+
+    <div class="qr">
+      <img src="img/qr.svg" alt="QR" width="96" height="96">
+      <p data-l="el"><b>Είσαι σε υπολογιστή;</b>Σκάναρε τον κωδικό με το κινητό σου για να κατεβάσεις το app.</p>
+      <p data-l="en"><b>On a computer?</b>Scan the code with your phone to get the app.</p>
+    </div>
+  </main>
+
+  <div class="phones" aria-hidden="true">
+    <div class="disc"></div>
+    <div class="phone a"><img data-src="card" src="img/card-el.webp" alt="" width="560" height="1218"></div>
+    <div class="phone b"><img data-src="rewards" src="img/rewards-el.webp" alt="" width="560" height="1218" loading="lazy"></div>
+    <div class="gift"><span data-l="el">Χειροποίητη ζύμη δώρο με την πρώτη αγορά!</span><span data-l="en">A handmade pastry on us after your first purchase!</span></div>
+  </div>
+
+  <div class="more">
+    <section class="card">
+      <h2><span data-l="el">Πώς δουλεύει</span><span data-l="en">How it works</span></h2>
+      <ol class="steps">
+        <li><span data-l="el">Γίνε μέλος δωρεάν με το email σου, χωρίς κωδικό πρόσβασης.</span><span data-l="en">Join for free with your email. No password needed.</span></li>
+        <li><span data-l="el">Δείξε την κάρτα σου στο ταμείο: <b>10 πόντοι για κάθε 1 €</b>.</span><span data-l="en">Show your card at the till: <b>10 points for every €1</b>.</span></li>
+        <li><span data-l="el">Εξαργύρωσε τους πόντους σε καφέ, χειροποίητες ζύμες, γλυκά, ακόμα και merch του Koala.</span><span data-l="en">Spend your points on coffee, handmade pastries, sweets, even Koala merch.</span></li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2><span data-l="el">Όσο έρχεσαι, τόσο κερδίζεις</span><span data-l="en">The more you visit, the more you get</span></h2>
+      <div class="tiers">
+        <div class="tier"><b>Regular</b><span data-l="el">Από εκεί ξεκινάς.</span><span data-l="en">Where everyone starts.</span></div>
+        <div class="tier local"><b>Local</b><span data-l="el">1.500 πόντοι σε 12 μήνες: +25% πόντοι, δώρα με 20% λιγότερους.</span><span data-l="en">1,500 points in 12 months: 25% more points, rewards for 20% fewer.</span></div>
+        <div class="tier legend"><b>Legend</b><span data-l="el">4.000 πόντοι σε 12 μήνες: +50% πόντοι, δώρα με 30% λιγότερους.</span><span data-l="en">4,000 points in 12 months: 50% more points, rewards for 30% fewer.</span></div>
+      </div>
+    </section>
+
+    <p class="web"><span data-l="el">Δεν θες να κατεβάσεις app; Η κάρτα σου δουλεύει και στον browser:</span><span data-l="en">Rather not download an app? Your card also works in the browser:</span><br><a href="https://club.koalacoffee.gr/">club.koalacoffee.gr</a></p>
+  </div>
+</div>
+
+<footer>
+  <img class="logo" src="img/lockup-cream.svg" alt="Koala Coffee" width="205" height="28">
+  <p><span data-l="el">Koala Άγιος Δημήτριος · Koala Αργυρούπολη</span><span data-l="en">Koala Agios Dimitrios · Koala Argyroupoli</span></p>
+  <p>#freshcupsandbakes <span data-l="el">από το 1993</span><span data-l="en">since 1993</span></p>
+  <p class="links"><a href="/privacy"><span data-l="el">Απόρρητο</span><span data-l="en">Privacy</span></a><a href="/terms"><span data-l="el">Όροι</span><span data-l="en">Terms</span></a></p>
+</footer>
+
+<div class="sticky" id="sticky" aria-hidden="true"></div>
+
+<script>
+(() => {
+  const html = document.documentElement;
+  const ua = navigator.userAgent || '';
+  const os = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ? 'ios' : /Android/i.test(ua) ? 'android' : '';
+  // Language: ?lang=, then a saved choice, then the browser
+  const q = new URLSearchParams(location.search).get('lang');
+  let saved = null; try { saved = localStorage.getItem('koala_landing_lang'); } catch {}
+  const setLang = (l, keep) => {
+    html.lang = l;
+    document.querySelectorAll('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.set === l)));
+    document.querySelectorAll('img[data-src]').forEach((im) => { im.src = `img/${im.dataset.src}-${l}.webp`; });
+    document.title = l === 'en' ? 'Koala Club · Get the app' : 'Koala Club · Κατέβασε το app';
+    if (keep) { try { localStorage.setItem('koala_landing_lang', l); } catch {} }
+  };
+  setLang(q === 'en' || q === 'el' ? q : saved || (/^el\b/i.test(navigator.language || 'el') ? 'el' : 'en'));
+  document.querySelectorAll('.lang button').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.set, true)));
+
+  // The visitor's store first and highlighted; the other one stays below
+  const stores = document.getElementById('stores');
+  const mine = os && stores.querySelector(`[data-os="${os}"]`);
+  if (mine) { mine.classList.add('primary'); stores.prepend(mine); }
+  else stores.firstElementChild.classList.add('primary');
+
+  // Sticky button on phones once the store buttons scroll away
+  const sticky = document.getElementById('sticky');
+  const pick = mine || stores.firstElementChild;
+  const clone = pick.cloneNode(true); clone.classList.add('primary'); sticky.appendChild(clone);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => { const show = !e.isIntersecting && e.boundingClientRect.top < 0; sticky.classList.toggle('show', show); sticky.setAttribute('aria-hidden', String(!show)); }).observe(stores);
+  }
+})();
+</script>
+</body>
+</html>
