@@ -149,7 +149,7 @@ Legend: **D** = Dimos · **C** = Claude · ☐ open · ☑ done
 - ☑ C: Supabase project `yiayia-meatballs`
 - ☐ C: CI deploy to `yiayia-meatballs` (migrations, API, Auth, seed, jobs); D: `SUPABASE_ACCESS_TOKEN_YIAYIA` if the shared token can't reach it
 - ☑ C: Cloudflare Pages `yiayia-club` / `yiayia-club-admin` + DNS `club.` / `admin.yiayiameatballs.gr` (30 Nov)
-- ☐ C + D: Resend domain and `RESEND_API_KEY_YIAYIA`
+- ☑ C + D: Resend domain and `RESEND_API_KEY_YIAYIA` (sign-in emails from app@yiayiameatballs.gr since 9 Dec 2026, tested: arrived in the Gmail inbox within seconds)
 - ☐ C + D: native: EAS project, App Store Connect and Play records, Firebase, Wallet certificates, `REVIEW_SIGN_IN_CODE_YIAYIA`
 - ☐ D: answers from Yiayia: legal entity, support email, catalog and copy approval, photography, authorization letter
 - ☑ C: mini game tab: the site's Meatball Catcher in the app, shared leaderboard with the site, prize for the first 3 places when it resets (30 Nov)
