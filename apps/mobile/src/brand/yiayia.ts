@@ -16,6 +16,9 @@ export const yiayia: BrandDefinition = {
   brandName: 'Yiayia',
   // GROW's support address until Yiayia gives its own.
   supportEmail: 'club-support@growagency.online',
+  // Apple Wallet: certificate "Yiayia Meatballs pass" in the function since 9 Dec 2026. Google Wallet: GROW's
+  // issuer has publishing access (live for Koala since 4 Dec 2026); Yiayia's class is created by the first save.
+  walletInApp: { apple: true, google: true },
   colors: {
     background: '#fff3ea',
     surface: '#ffffff',
