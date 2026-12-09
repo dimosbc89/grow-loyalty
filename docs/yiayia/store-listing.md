@@ -2,6 +2,8 @@
 
 What App Store Connect and Google Play Console show for Yiayia Meatballs (drafted 9 Dec 2026, Wallet buttons in the apps; catalog, welcome dessert and the game still to be approved by Yiayia, so nothing goes for review before that). Change it here first, then in both consoles. Counts are characters.
 
+Filled in both consoles on 9 Dec 2026 (App Store Connect version 1.0.0: Greek and English (U.K.); Play: Greek default plus en-GB and en-US) and saved there, not sent for review. Declarations: [README](README.md#store-declarations-filled-9-dec-2026).
+
 Images: `apps/mobile/public-brands/yiayia/store/` (also served at https://club.yiayiameatballs.gr/store/). Screenshots come from the live web app with a demo member («Μαρία» / "Maria", 930 points, the welcome dessert waiting), taken with Playwright: public reads (brand, catalog, store) from the live project, the member's data answered by the script, nothing written. `ios-*` 1206×2622 ("iPhone with Dynamic Island (medium display)", the size App Store Connect asks for), `and-*` 1080×1920 for Play; each shows only its own Wallet button, as in the store builds. Play icon 512×512 from `apps/mobile/brands/yiayia/icon.png`; feature graphic 1024×500 (`feature-graphic.png` Greek, `feature-graphic-en.png` English).
 
 Screens, in order: 1 card (QR, points, tier, welcome dessert), 2 rewards, 3 reward code at the till, 4 history, 5 the store.

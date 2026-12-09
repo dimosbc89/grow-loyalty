@@ -153,7 +153,9 @@ Legend: **D** = Dimos · **C** = Claude · ☐ open · ☑ done
 - ☑ C + D: native: EAS project, iOS credentials, App Store Connect and Play records, Firebase, iOS 1.0.0 (2) in TestFlight (9 Dec)
 - ☑ D: FCM V1 key on expo.dev (9 Dec)
 - ☑ C + D: Play internal testing 4 (1.0.0) with push (9 Dec)
-- ☐ C + D: Wallet (Apple Pass Type ID certificate, Google Wallet class, `walletInApp`), `REVIEW_SIGN_IN_CODE_YIAYIA`, store listings and declarations, then review
+- ☑ C + D: Wallet: Apple Pass Type ID certificate (9 Dec), Google Wallet on GROW's issuer, `walletInApp` in the apps (builds 1.0.0 (3) iOS / (5) Android); still to test on phones
+- ☑ C: store listings and declarations in App Store Connect and Play Console (9 Dec, saved, not sent)
+- ☐ C + D: `REVIEW_SIGN_IN_CODE_YIAYIA` (Dimos types it in both consoles), Android 1.0.0 (5) to internal testing, privacy policy to mention the game, then review with Dimos's OK
 - ☐ D: answers from Yiayia: legal entity, support email, catalog and copy approval, photography, authorization letter
 - ☑ C: mini game tab: the site's Meatball Catcher in the app, shared leaderboard with the site, prize for the first 3 places when it resets (30 Nov)
 - ☐ D: approve the game tab, its texts and the prize with Yiayia; native builds with the web view
