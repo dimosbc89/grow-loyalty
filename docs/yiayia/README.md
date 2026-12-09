@@ -66,7 +66,9 @@ The site's game (https://yiayiameatballs.gr/meatball-catcher/) as a fifth tab, �
 - ☑ Google Play app "Yiayia Meatballs" (`online.growagency.yiayia`, default language Greek, free) in GROW's Play account, app ID 4975118009814476474 (9 Dec 2026); internal testers: email list "Yiayia Meatballs" (dimos@growagency.online).
 - ☑ Firebase project `yiayia-meatballs` (GROW's organisation growagency.online, no Analytics, no Gemini), Android app `online.growagency.yiayia`; its `google-services.json` in `apps/mobile/brands/yiayia/`. Android store build with Firebase: EAS `fa4a40fa` (9 Dec 2026).
 - ☑ FCM V1 service account key on expo.dev (Credentials → Android → FCM V1), generated in Firebase → Service accounts and uploaded by Dimos on 9 Dec 2026 (private key ID 604b17f9…, firebase-adminsdk-fbsvc@yiayia-meatballs); never in the repo.
-- ☐ First upload to Play internal testing, review sign-in code `REVIEW_SIGN_IN_CODE_YIAYIA`, store listings.
+- ☑ Play internal testing: release 4 (1.0.0) (EAS `fa4a40fa`, with Firebase push) available to the list "Yiayia Meatballs" since 9 Dec 2026 12:05; testers join at https://play.google.com/apps/internaltest/4699527605714610889. Play App Signing on (Google-managed key).
+- ☐ Wallet in the apps: the store builds show no Wallet button until `walletInApp` is set in `apps/mobile/src/brand/yiayia.ts` (store review refuses buttons that do not work). Needs the Pass Type ID certificate and the Google Wallet class first (below), then new builds.
+- ☐ Review sign-in code `REVIEW_SIGN_IN_CODE_YIAYIA`, store listings (texts, screenshots, icon, feature graphic), App Privacy / Data safety, age and content ratings, then App Review and Play review (with Dimos's OK).
 - ☐ Wallet: Pass Type ID certificate (`APPLE_PASS_P12_YIAYIA`), Google Wallet class (issuer `3388000000023239253`).
 
 ## Questions for Yiayia (through Dimos)

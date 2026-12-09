@@ -152,7 +152,8 @@ Legend: **D** = Dimos · **C** = Claude · ☐ open · ☑ done
 - ☑ C + D: Resend domain and `RESEND_API_KEY_YIAYIA` (sign-in emails from app@yiayiameatballs.gr since 9 Dec 2026, tested: arrived in the Gmail inbox within seconds)
 - ☑ C + D: native: EAS project, iOS credentials, App Store Connect and Play records, Firebase, iOS 1.0.0 (2) in TestFlight (9 Dec)
 - ☑ D: FCM V1 key on expo.dev (9 Dec)
-- ☐ C + D: first Play internal testing upload, Wallet certificates, `REVIEW_SIGN_IN_CODE_YIAYIA`, store listings
+- ☑ C + D: Play internal testing 4 (1.0.0) with push (9 Dec)
+- ☐ C + D: Wallet (Apple Pass Type ID certificate, Google Wallet class, `walletInApp`), `REVIEW_SIGN_IN_CODE_YIAYIA`, store listings and declarations, then review
 - ☐ D: answers from Yiayia: legal entity, support email, catalog and copy approval, photography, authorization letter
 - ☑ C: mini game tab: the site's Meatball Catcher in the app, shared leaderboard with the site, prize for the first 3 places when it resets (30 Nov)
 - ☐ D: approve the game tab, its texts and the prize with Yiayia; native builds with the web view
