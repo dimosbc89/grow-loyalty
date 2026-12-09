@@ -65,6 +65,15 @@
         "sku": "koala-club",
         "ascAppId": "6834007568"
       }
+    },
+    "yiayia": {
+      "ios": {
+        "appleTeamId": "JUVGRB24Q6",
+        "language": "el",
+        "appName": "Yiayia Meatballs",
+        "sku": "yiayia-meatballs",
+        "ascAppId": "6844921331"
+      }
     }
   }
 }
