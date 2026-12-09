@@ -38,8 +38,8 @@
     "email": "appreview@growagency.online"
   },
   "email": {
-    "$comment": "Resend domain yiayiameatballs.gr (to verify: records go into Cloudflare). Until then Supabase sends the sign-in codes itself (low hourly limit). CI connects Supabase Auth to Resend SMTP with the GitHub secret RESEND_API_KEY_YIAYIA once enabled.",
-    "enabled": false,
+    "$comment": "Resend domain yiayiameatballs.gr (team growagency), already verified before the project started. CI connects Supabase Auth to Resend SMTP with the GitHub secret RESEND_API_KEY_YIAYIA (Resend key yiayia-club: sending access, yiayiameatballs.gr only), switched on 9 Dec 2026.",
+    "enabled": true,
     "senderName": "Yiayia Meatballs",
     "senderEmail": "app@yiayiameatballs.gr",
     "smtpHost": "smtp.resend.com",
