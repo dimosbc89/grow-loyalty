@@ -69,7 +69,8 @@ The site's game (https://yiayiameatballs.gr/meatball-catcher/) as a fifth tab, �
 - ☑ Play internal testing: release 4 (1.0.0) (EAS `fa4a40fa`, with Firebase push) available to the list "Yiayia Meatballs" since 9 Dec 2026 12:05; testers join at https://play.google.com/apps/internaltest/4699527605714610889. Play App Signing on (Google-managed key).
 - ☐ Wallet in the apps: the store builds show no Wallet button until `walletInApp` is set in `apps/mobile/src/brand/yiayia.ts` (store review refuses buttons that do not work). Needs the Pass Type ID certificate and the Google Wallet class first (below), then new builds.
 - ☐ Review sign-in code `REVIEW_SIGN_IN_CODE_YIAYIA`, store listings (texts, screenshots, icon, feature graphic), App Privacy / Data safety, age and content ratings, then App Review and Play review (with Dimos's OK).
-- ☐ Wallet: Pass Type ID certificate (`APPLE_PASS_P12_YIAYIA`), Google Wallet class (issuer `3388000000023239253`).
+- ☑ Apple Wallet (9 Dec 2026): Pass Type ID `pass.online.growagency.yiayia` ("Yiayia Meatballs loyalty card") and its certificate "Yiayia Meatballs pass" (expires 8 Jan 2028: renew before then, or passes stop updating). CSR from Dimos's Mac (login keychain), .p12 exported there and put in the GitHub secrets `APPLE_PASS_P12_YIAYIA` (base64) and `APPLE_PASS_P12_PASSWORD_YIAYIA`; CI hands it to the Edge Function.
+- ☐ Google Wallet: nothing to register. GROW's issuer `3388000000023239253` already has publishing access (Koala), CI gives Yiayia's function the shared `GOOGLE_WALLET_SERVICE_ACCOUNT`, and the class `3388000000023239253.yiayia-club` is created by the first save (`reviewStatus: UNDER_REVIEW`, approved automatically). To check with a real member from the web app.
 
 ## Questions for Yiayia (through Dimos)
 
