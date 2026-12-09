@@ -40,6 +40,10 @@ Built from the menu on the site (prices in `data/yiayia/menu.json`); points from
 
 Value back on spend: 7 % (Εγγόνι), 11 % (Αγαπημένο), 15 % (Καμάρι). Once live, changes go through the back office (Δώρα), as for Koala.
 
+## Store listings
+
+Texts and images for App Store Connect and Google Play: [store-listing.md](store-listing.md).
+
 ## Design
 
 Yiayia's own look, from its site and Instagram: [brand.md](brand.md). Cream and coral, Commissioner and Roboto Condensed (free stand-ins for Asty and DIN), flat cards with a thin coral line, ink-outlined pills, the site's own drawings, and on the opening screen the badge with the lace. The first version (30 Nov) reused Koala's look; Dimos asked for the brand's own the same day.
