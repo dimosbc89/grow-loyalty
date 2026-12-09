@@ -147,10 +147,12 @@ Legend: **D** = Dimos · **C** = Claude · ☐ open · ☑ done
 - ☑ C: brand data from the site (1 store, menu, proposed catalog, welcome dessert), seed
 - ☑ C: brand layer in the apps and back office (palette, logo shapes, illustrations, copy in Greek and English, icons, Wallet images); platform options `brandText`, `lockup`, `art.decor`
 - ☑ C: Supabase project `yiayia-meatballs`
-- ☐ C: CI deploy to `yiayia-meatballs` (migrations, API, Auth, seed, jobs); D: `SUPABASE_ACCESS_TOKEN_YIAYIA` if the shared token can't reach it
+- ☑ C + D: CI deploy to `yiayia-meatballs` (migrations, API, Auth, seed, jobs) with `SUPABASE_ACCESS_TOKEN_YIAYIA` (9 Dec)
 - ☑ C: Cloudflare Pages `yiayia-club` / `yiayia-club-admin` + DNS `club.` / `admin.yiayiameatballs.gr` (30 Nov)
 - ☑ C + D: Resend domain and `RESEND_API_KEY_YIAYIA` (sign-in emails from app@yiayiameatballs.gr since 9 Dec 2026, tested: arrived in the Gmail inbox within seconds)
-- ☐ C + D: native: EAS project, App Store Connect and Play records, Firebase, Wallet certificates, `REVIEW_SIGN_IN_CODE_YIAYIA`
+- ☑ C + D: native: EAS project, iOS credentials, App Store Connect and Play records, Firebase, iOS 1.0.0 (2) in TestFlight (9 Dec)
+- ☑ D: FCM V1 key on expo.dev (9 Dec)
+- ☐ C + D: first Play internal testing upload, Wallet certificates, `REVIEW_SIGN_IN_CODE_YIAYIA`, store listings
 - ☐ D: answers from Yiayia: legal entity, support email, catalog and copy approval, photography, authorization letter
 - ☑ C: mini game tab: the site's Meatball Catcher in the app, shared leaderboard with the site, prize for the first 3 places when it resets (30 Nov)
 - ☐ D: approve the game tab, its texts and the prize with Yiayia; native builds with the web view
