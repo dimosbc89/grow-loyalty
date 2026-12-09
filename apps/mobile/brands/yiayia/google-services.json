@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1093190793722",
+    "project_id": "yiayia-meatballs",
+    "storage_bucket": "yiayia-meatballs.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1093190793722:android:ddf5b194601cfd37860c43",
+        "android_client_info": {
+          "package_name": "online.growagency.yiayia"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDRcqq9NlwxZMaVoLAc3ptJUJM7iKf-SDY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
